@@ -1,0 +1,75 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include <vector>\n#include <algorithm>\nusing"}
+{"delta": " namespace std;\n\nvoid bubbleSort(vector<int>& arr) {\n"}
+{"delta": "    int n = arr.size();  //@ @guide {"}
+{"delta": "n} @tts [next] 進入泡沫排序"}
+{"delta": "函式，先取得陣列長度"}
+{"delta": " n，等於 {n} @layout sidebar:50"}
+{"delta": " open:callgraph,locals\n    for (int"}
+{"delta": " i = 0; i < n; i++) {"}
+{"delta": "  //@ @guide {i} @tts [next]"}
+{"delta": " 開始外層迴圈，每一"}
+{"delta": "輪都會把目前最大的數字推到"}
+{"delta": "右邊 | @2 [next] "}
+{"delta": "這一輪結束，看看還有"}
+{"delta": "沒有下一輪 @layout sidebar:50"}
+{"delta": " open:callgraph,locals\n        for (int j"}
+{"delta": " = 0; j < n - i - 1"}
+{"delta": "; j++) {  //@ @guide {i"}
+{"delta": "} {j} @tts [next] 開始"}
+{"delta": "內層迴圈，從左到"}
+{"delta": "右檢查相鄰的兩個"}
+{"delta": "數字 | @2 [next] "}
+{"delta": "繼續檢查下一對相鄰"}
+{"delta": "數字 @layout sidebar:50 open:callgraph,locals\n"}
+{"delta": "            if (arr[j] > arr[j + 1"}
+{"delta": "]) {  //@ @guide {arr[j]} {arr"}
+{"delta": "[j + 1]} @tts [next]"}
+{"delta": " 比較第 {j} 格的"}
+{"delta": " {arr[j]} 和第 {j} 格"}
+{"delta": "後一格的 {arr[j + 1]}，"}
+{"delta": "前面比較大嗎 | @2"}
+{"delta": " [next] 再比較一次相鄰"}
+{"delta": "兩格 @layout sidebar:50 open:call"}
+{"delta": "graph,locals\n                swap(arr[j], arr[j +"}
+{"delta": " 1]);  //@ @guide {arr[j]} {"}
+{"delta": "arr[j + 1]} @tts [next] "}
+{"delta": "前面比後面大，交換這"}
+{"delta": "兩格，讓較大的數字往"}
+{"delta": "右移動 @layout sidebar:50 open:callgraph"}
+{"delta": ",locals\n            }\n        }\n    }\n}"}
+{"delta": "  //@ @tts [next] 泡沫排序完成"}
+{"delta": "，準備回到主程式 @layout sidebar:"}
+{"delta": "50 open:callgraph\n\nint main() {\n    vector<int"}
+{"delta": "> arr = {3, 1, 2};"}
+{"delta": "  //@ @guide {arr} @tts [next]"}
+{"delta": " 建立三個數字的陣列，初始"}
+{"delta": "內容是 {arr}，接著"}
+{"delta": "觀察泡沫排序 @layout sidebar:55 open:container close"}
+{"delta": ":locals\n    bubbleSort(arr);  //@ @guide"}
+{"delta": " {arr} @tts [step-in] 呼叫"}
+{"delta": "泡沫排序函式，進入函式"}
+{"delta": "觀察每一輪的比較與交換"}
+{"delta": " | @2 [next] 排序函式"}
+{"delta": "已經結束，回到主程式，陣列"}
+{"delta": "內容是 {arr} @layout sidebar"}
+{"delta": ":55 open:container,callgraph\n    cout"}
+{"delta": " << \"排序後：\";  //@ @guide"}
+{"delta": " {arr} @tts [next] 排序"}
+{"delta": "完成，現在輸出排序後的結果"}
+{"delta": " @layout sidebar:55 open:container\n    for"}
+{"delta": " (int x : arr) cout << x << \" \";"}
+{"delta": "  //@ @guide {arr} {x} @tts ["}
+{"delta": "next] 逐一輸出陣列"}
+{"delta": "元素，目前輸出 {x} | @"}
+{"delta": "2 [next] 繼續輸出"}
+{"delta": "下一個元素 @layout sidebar:55 open:container\n"}
+{"delta": "    cout << endl;  //@ @guide {arr}"}
+{"delta": " @tts [next] 換行，排序"}
+{"delta": "後的陣列是 {arr} @"}
+{"delta": "layout sidebar:55 open:container\n    return 0"}
+{"delta": ";  //@ @guide {arr} @tts"}
+{"delta": " [continue] 主程式回傳零"}
+{"delta": "，程式正常結束 @layout sidebar:55 open:container"}
+{"delta": "\n}"}
+{"done": true, "code": "// 教案：泡沫排序（Bubble Sort）—— 相鄰兩個比一比，比錯順序就交換\n//\n// 核心動作只有一個：從左走到右，每次看相鄰兩格，前面比後面大就交換。\n// 走完一輪，最大的數字一定會被「推」到最右邊；走 n 輪整個陣列就排好了。\n// 陣列故意用 3 個數字，走一輪半就能看完一次交換、一次不交換、排序完成。\n#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nvoid bubbleSort(vector<int>& arr) {\n    int n = arr.size();  //@ @guide {n} @tts [next] 進入泡沫排序函式，先取得陣列長度 n，等於 {n} @layout sidebar:50 open:callgraph,locals\n    for (int i = 0; i < n; i++) {  //@ @guide {i} @tts [next] 開始外層迴圈，每一輪都會把目前最大的數字推到右邊 | @2 [next] 這一輪結束，看看還有沒有下一輪 @layout sidebar:50 open:callgraph,locals\n        for (int j = 0; j < n - i - 1; j++) {  //@ @guide {i} {j} @tts [next] 開始內層迴圈，從左到右檢查相鄰的兩個數字 | @2 [next] 繼續檢查下一對相鄰數字 @layout sidebar:50 open:callgraph,locals\n            if (arr[j] > arr[j + 1]) {  //@ @guide {arr[j]} {arr[j + 1]} @tts [next] 比較第 {j} 格的 {arr[j]} 和第 {j} 格後一格的 {arr[j + 1]}，前面比較大嗎 | @2 [next] 再比較一次相鄰兩格 @layout sidebar:50 open:callgraph,locals\n                swap(arr[j], arr[j + 1]);  //@ @guide {arr[j]} {arr[j + 1]} @tts [next] 前面比後面大，交換這兩格，讓較大的數字往右移動 @layout sidebar:50 open:callgraph,locals\n            }\n        }\n    }\n}  //@ @tts [next] 泡沫排序完成，準備回到主程式 @layout sidebar:50 open:callgraph\n\nint main() {\n    vector<int> arr = {3, 1, 2};  //@ @guide {arr} @tts [next] 建立三個數字的陣列，初始內容是 {arr}，接著觀察泡沫排序 @layout sidebar:55 open:container close:locals\n    bubbleSort(arr);  //@ @guide {arr} @tts [step-in] 呼叫泡沫排序函式，進入函式觀察每一輪的比較與交換 | @2 [next] 排序函式已經結束，回到主程式，陣列內容是 {arr} @layout sidebar:55 open:container,callgraph\n    cout << \"排序後：\";  //@ @guide {arr} @tts [next] 排序完成，現在輸出排序後的結果 @layout sidebar:55 open:container\n    for (int x : arr) cout << x << \" \";  //@ @guide {arr} {x} @tts [next] 逐一輸出陣列元素，目前輸出 {x} | @2 [next] 繼續輸出下一個元素 @layout sidebar:55 open:container\n    cout << endl;  //@ @guide {arr} @tts [next] 換行，排序後的陣列是 {arr} @layout sidebar:55 open:container\n    return 0;  //@ @guide {arr} @tts [continue] 主程式回傳零，程式正常結束 @layout sidebar:55 open:container\n}", "warnings": ["模型刪掉了 5 行 // 註解或空行，已放回原位"], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 5, "breakpoints": []}

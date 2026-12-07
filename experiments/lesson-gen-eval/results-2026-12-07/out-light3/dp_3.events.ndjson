@@ -1,0 +1,361 @@
+{"delta": "//"}
+{"delta": " 教案："}
+{"delta": "DP 課"}
+{"delta": " ②——"}
+{"delta": "兩層"}
+{"delta": "迴圈"}
+{"delta": "把一張"}
+{"delta": "表填"}
+{"delta": "滿\n"}
+{"delta": "// 跟"}
+{"delta": "第 ①"}
+{"delta": " 課比"}
+{"delta": "只多一"}
+{"delta": "件事："}
+{"delta": "格子從"}
+{"delta": "一列"}
+{"delta": "變成一"}
+{"delta": "張表，"}
+{"delta": "所以編號要"}
+{"delta": "兩個（"}
+{"delta": "列 i、"}
+{"delta": "行 w）。\n"}
+{"delta": "// 這"}
+{"delta": "張表的"}
+{"delta": "大小（"}
+{"delta": "4 列"}
+{"delta": " 7 行"}
+{"delta": "）和第"}
+{"delta": " ③"}
+{"delta": " 課的背"}
+{"delta": "包表一"}
+{"delta": "模一"}
+{"delta": "樣，中"}
+{"delta": "間的公"}
+{"delta": "式故意"}
+{"delta": "寫得"}
+{"delta": "很笨"}
+{"delta": "。\n#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <vector"}
+{"delta": ">\n\nint main"}
+{"delta": "() {\n   "}
+{"delta": " std::vector"}
+{"delta": "<std::vector"}
+{"delta": "<int>> table"}
+{"delta": "(4,"}
+{"delta": " std::vector"}
+{"delta": "<int>(7"}
+{"delta": ", 0"}
+{"delta": ")); "}
+{"delta": " //@ @"}
+{"delta": "guide"}
+{"delta": " [開"}
+{"delta": "啟表"}
+{"delta": "格#"}
+{"delta": "blue] {"}
+{"delta": "table} @"}
+{"delta": "tts ["}
+{"delta": "next"}
+{"delta": "] 我"}
+{"delta": "們有一"}
+{"delta": "張 "}
+{"delta": "4 列"}
+{"delta": " 7 行"}
+{"delta": "的表格"}
+{"delta": "，現在"}
+{"delta": "開始"}
+{"delta": "填它 @"}
+{"delta": "layout"}
+{"delta": " sidebar:5"}
+{"delta": "5 open:"}
+{"delta": "container close:"}
+{"delta": "locals\n"}
+{"delta": "    for ("}
+{"delta": "int i ="}
+{"delta": " 1;"}
+{"delta": " i <= "}
+{"delta": "3; ++"}
+{"delta": "i) {"}
+{"delta": "  //@"}
+{"delta": " @guide {"}
+{"delta": "table} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "開始第一"}
+{"delta": "層迴"}
+{"delta": "圈，"}
+{"delta": "i={i"}
+{"delta": "} @layout"}
+{"delta": " open"}
+{"delta": ":container"}
+{"delta": "\n       "}
+{"delta": " for (int"}
+{"delta": " w = "}
+{"delta": "0; w"}
+{"delta": " <= 6"}
+{"delta": "; ++w"}
+{"delta": ") { "}
+{"delta": " //@ @"}
+{"delta": "guide {table"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 開始"}
+{"delta": "第二層"}
+{"delta": "迴圈"}
+{"delta": "，w={"}
+{"delta": "w} @"}
+{"delta": "layout open:"}
+{"delta": "container\n           "}
+{"delta": " int value ="}
+{"delta": " i * "}
+{"delta": "10 +"}
+{"delta": " w; "}
+{"delta": " //@ @"}
+{"delta": "guide {value"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 算"}
+{"delta": "出來的"}
+{"delta": "值是 {"}
+{"delta": "value} @"}
+{"delta": "layout"}
+{"delta": " open"}
+{"delta": ":container\n"}
+{"delta": "            table[i"}
+{"delta": "][w]"}
+{"delta": " = value;"}
+{"delta": "  //@"}
+{"delta": " @guide"}
+{"delta": " {table}"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 把 {"}
+{"delta": "value} 放"}
+{"delta": "進第"}
+{"delta": " {i}"}
+{"delta": " 列第"}
+{"delta": " {w}"}
+{"delta": " 欄 @"}
+{"delta": "layout open:"}
+{"delta": "container pop"}
+{"delta": ":table\n"}
+{"delta": "        }\n   "}
+{"delta": " }\n    int"}
+{"delta": " corner = table"}
+{"delta": "[3]["}
+{"delta": "6]; "}
+{"delta": " //@ @"}
+{"delta": "guide {"}
+{"delta": "cor"}
+{"delta": "ner} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "最後算"}
+{"delta": "出來的"}
+{"delta": "角落值"}
+{"delta": "是 {cor"}
+{"delta": "ner} @"}
+{"delta": "layout open"}
+{"delta": ":container\n"}
+{"delta": "    std"}
+{"delta": "::cout <"}
+{"delta": "< corner << \"\\"}
+{"delta": "n\"; "}
+{"delta": " //@ @"}
+{"delta": "tts ["}
+{"delta": "continue] "}
+{"delta": "印"}
+{"delta": "出來，"}
+{"delta": "教"}
+{"delta": "案"}
+{"delta": "結束 @"}
+{"delta": "layout sidebar:"}
+{"delta": "60 open"}
+{"delta": ":watch_table"}
+{"delta": "\n    return"}
+{"delta": " 0;"}
+{"delta": "  //@"}
+{"delta": " @tt"}
+{"delta": "s [continue"}
+{"delta": "] 程"}
+{"delta": "式結束"}
+{"delta": " @layout sidebar"}
+{"delta": ":0"}
+{"delta": "\n"}
+{"delta": "]"}
+{"status": "檢查發現 1 個問題，自動修正一輪…"}
+{"reset": true}
+{"delta": "//"}
+{"delta": " 教案："}
+{"delta": "DP 課"}
+{"delta": " ②——"}
+{"delta": "兩層"}
+{"delta": "迴圈"}
+{"delta": "把一張"}
+{"delta": "表填"}
+{"delta": "滿\n"}
+{"delta": "// 跟"}
+{"delta": "第 ①"}
+{"delta": " 課比"}
+{"delta": "只多一"}
+{"delta": "件事："}
+{"delta": "格子從"}
+{"delta": "一列"}
+{"delta": "變成一"}
+{"delta": "張表，"}
+{"delta": "所以編號要"}
+{"delta": "兩個（"}
+{"delta": "列 i、"}
+{"delta": "行 w）。\n"}
+{"delta": "// 這"}
+{"delta": "張表的"}
+{"delta": "大小（"}
+{"delta": "4 列"}
+{"delta": " 7 行"}
+{"delta": "）和第"}
+{"delta": " ③"}
+{"delta": " 課的背"}
+{"delta": "包表一"}
+{"delta": "模一"}
+{"delta": "樣，中"}
+{"delta": "間的公"}
+{"delta": "式故意"}
+{"delta": "寫得"}
+{"delta": "很笨"}
+{"delta": "。\n#include "}
+{"delta": "<iostream>\n#include"}
+{"delta": " <vector>\n\n"}
+{"delta": "int main()"}
+{"delta": " {\n    std"}
+{"delta": "::vector<std"}
+{"delta": "::vector<int"}
+{"delta": ">> table("}
+{"delta": "4, std"}
+{"delta": "::vector<int"}
+{"delta": ">(7,"}
+{"delta": " 0));"}
+{"delta": "  //@"}
+{"delta": " @guide"}
+{"delta": " [開"}
+{"delta": "啟表格"}
+{"delta": "#blue]"}
+{"delta": " {table}"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 我們"}
+{"delta": "有一張 "}
+{"delta": "4 列"}
+{"delta": " 7 行"}
+{"delta": "的表格"}
+{"delta": "，現在開始"}
+{"delta": "填它"}
+{"delta": " @layout sidebar"}
+{"delta": ":55"}
+{"delta": " open:container"}
+{"delta": " close:loc"}
+{"delta": "als\n   "}
+{"delta": " for (int"}
+{"delta": " i = "}
+{"delta": "1; i"}
+{"delta": " <= 3"}
+{"delta": "; ++i"}
+{"delta": ") { "}
+{"delta": " //@ @"}
+{"delta": "guide {table"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 開始"}
+{"delta": "第一層"}
+{"delta": "迴圈"}
+{"delta": "，i={"}
+{"delta": "i} @"}
+{"delta": "layout open:"}
+{"delta": "container\n       "}
+{"delta": " for (int"}
+{"delta": " w = "}
+{"delta": "0; w"}
+{"delta": " <= 6"}
+{"delta": "; ++w"}
+{"delta": ") { "}
+{"delta": " //@ @"}
+{"delta": "guide {table"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 開始"}
+{"delta": "第二層"}
+{"delta": "迴圈"}
+{"delta": "，w={"}
+{"delta": "w} @"}
+{"delta": "layout open:"}
+{"delta": "container\n           "}
+{"delta": " int value ="}
+{"delta": " i * "}
+{"delta": "10 +"}
+{"delta": " w; "}
+{"delta": " //@ @"}
+{"delta": "guide {value"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 算"}
+{"delta": "出來的"}
+{"delta": "值是 {"}
+{"delta": "value} @"}
+{"delta": "layout open:"}
+{"delta": "container\n           "}
+{"delta": " table[i]["}
+{"delta": "w] ="}
+{"delta": " value; "}
+{"delta": " //@ @"}
+{"delta": "guide {table"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "]"}
+{"delta": " 把 {value"}
+{"delta": "} 放進"}
+{"delta": "第 {i"}
+{"delta": "} 列"}
+{"delta": "第 {w"}
+{"delta": "} 欄"}
+{"delta": " @layout open"}
+{"delta": ":container pop"}
+{"delta": ":table\n"}
+{"delta": "        }\n   "}
+{"delta": " }\n    int"}
+{"delta": " corner = table"}
+{"delta": "[3]["}
+{"delta": "6]; "}
+{"delta": " //@ @"}
+{"delta": "guide {cor"}
+{"delta": "ner} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "最後算出"}
+{"delta": "來的角"}
+{"delta": "落值是"}
+{"delta": " {corner"}
+{"delta": "} @layout"}
+{"delta": " open:container"}
+{"delta": "\n    std"}
+{"delta": "::cout <"}
+{"delta": "< corner << \"\\"}
+{"delta": "n\"; "}
+{"delta": " //@ @"}
+{"delta": "tts ["}
+{"delta": "continue] "}
+{"delta": "印出來"}
+{"delta": "，教案"}
+{"delta": "結束 @"}
+{"delta": "layout sidebar:"}
+{"delta": "60 open"}
+{"delta": ":watch_table"}
+{"delta": "\n    return"}
+{"delta": " 0;"}
+{"delta": "  //@"}
+{"delta": " @tts"}
+{"delta": " [continue]"}
+{"delta": " 程式"}
+{"delta": "結束 @"}
+{"delta": "layout sidebar:"}
+{"delta": "0\n}"}
+{"done": true, "code": "// 教案：DP 課 ②——兩層迴圈把一張表填滿\n// 跟第 ① 課比只多一件事：格子從一列變成一張表，所以編號要兩個（列 i、行 w）。\n// 這張表的大小（4 列 7 行）和第 ③ 課的背包表一模一樣，中間的公式故意寫得很笨。\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<std::vector<int>> table(4, std::vector<int>(7, 0));  //@ @guide [開啟表格#blue] {table} @tts [next] 我們有一張 4 列 7 行的表格，現在開始填它 @layout sidebar:55 open:container close:locals\n    for (int i = 1; i <= 3; ++i) {  //@ @guide {table} @tts [next] 開始第一層迴圈，i={i} @layout open:container\n        for (int w = 0; w <= 6; ++w) {  //@ @guide {table} @tts [next] 開始第二層迴圈，w={w} @layout open:container\n            int value = i * 10 + w;  //@ @guide {value} @tts [next] 算出來的值是 {value} @layout open:container\n            table[i][w] = value;  //@ @guide {table} @tts [next] 把 {value} 放進第 {i} 列第 {w} 欄 @layout open:container pop:table\n        }\n    }\n    int corner = table[3][6];  //@ @guide {corner} @tts [next] 最後算出來的角落值是 {corner} @layout open:container\n    std::cout << corner << \"\\n\";  //@ @tts [continue] 印出來，教案結束 @layout sidebar:60 open:watch_table\n    return 0;  //@ @tts [continue] 程式結束 @layout sidebar:0\n}", "warnings": [], "repaired": true, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": [{"line": 17, "why": "[continue] 之後的落腳行"}]}

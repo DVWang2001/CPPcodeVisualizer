@@ -1,0 +1,113 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include <vector"}
+{"delta": ">\n\nint main() {\n   "}
+{"delta": " std::vector<std::vector"}
+{"delta": "<int>> table(4,"}
+{"delta": " std::vector<int>(7"}
+{"delta": ", 0));  //"}
+{"delta": "@ @guide 宣告"}
+{"delta": "一張 4 "}
+{"delta": "列 7 行的表"}
+{"delta": "，全部"}
+{"delta": "先"}
+{"delta": "填 0 @tt"}
+{"delta": "s [next"}
+{"delta": "] 我們先"}
+{"delta": "宣告一張 4"}
+{"delta": " 列 7 行的"}
+{"delta": "表，全部先填"}
+{"delta": " 0 @layout sidebar:"}
+{"delta": "55 open:container\n"}
+{"delta": "    for (int i ="}
+{"delta": " 1; i <= "}
+{"delta": "3; ++i) {"}
+{"delta": "  //@ @guide 外"}
+{"delta": "層迴圈："}
+{"delta": "一列一列往下"}
+{"delta": "填 @tts ["}
+{"delta": "next] 開始一列"}
+{"delta": "一列"}
+{"delta": "填 | @2 [next"}
+{"delta": "] 這一列"}
+{"delta": "填完了，看"}
+{"delta": "還有沒有下"}
+{"delta": "一列 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container\n       "}
+{"delta": " for (int w = "}
+{"delta": "0; w <= 6"}
+{"delta": "; ++w) { "}
+{"delta": " //@ @guide 內"}
+{"delta": "層迴圈："}
+{"delta": "同"}
+{"delta": "一列內"}
+{"delta": "一"}
+{"delta": "格"}
+{"delta": "一格往右填"}
+{"delta": " @tts [next]"}
+{"delta": " 這"}
+{"delta": "一列"}
+{"delta": "裡，一格一格"}
+{"delta": "往右填 | @"}
+{"delta": "2 [next] 這"}
+{"delta": "一格填完了"}
+{"delta": "，看還有"}
+{"delta": "沒有下一格 @"}
+{"delta": "layout sidebar:55 open"}
+{"delta": ":container\n            int value"}
+{"delta": " = i * 10"}
+{"delta": " + w;  //@"}
+{"delta": " @guide 算"}
+{"delta": "出這一格的值"}
+{"delta": "：{value"}
+{"delta": "} @tts [next"}
+{"delta": "] 這"}
+{"delta": "一格的值是 "}
+{"delta": "列號"}
+{"delta": "乘 "}
+{"delta": "10 加行"}
+{"delta": "號，等"}
+{"delta": "於 {value}"}
+{"delta": " @layout sidebar:55"}
+{"delta": " open:container\n            table"}
+{"delta": "[i][w] = value"}
+{"delta": ";  //@ @guide"}
+{"delta": " {table[i][w]:"}
+{"delta": "lightblue} 寫"}
+{"delta": "進第"}
+{"delta": " {i} 列第"}
+{"delta": " {w} 行 @"}
+{"delta": "tts [next]"}
+{"delta": " 把 {value} "}
+{"delta": "寫進第 {i}"}
+{"delta": " 列第 {w}"}
+{"delta": " 行 ["}
+{"delta": "anim]這"}
+{"delta": "就是"}
+{"delta": "這"}
+{"delta": "一格的答案 @layout"}
+{"delta": " pop:table:"}
+{"delta": "lightblue\n        }\n"}
+{"delta": "    }\n    int corner ="}
+{"delta": " table[3][6];"}
+{"delta": "  //@ @guide "}
+{"delta": "取出右下角的"}
+{"delta": "值：{cor"}
+{"delta": "ner} @tts ["}
+{"delta": "next] 最後"}
+{"delta": "取出右下角的"}
+{"delta": "值，是"}
+{"delta": " {corner} @layout"}
+{"delta": " sidebar:55 open:"}
+{"delta": "container\n    std::cout"}
+{"delta": " << corner << \"\\n\";"}
+{"delta": "  //@ @guide"}
+{"delta": " 輸出答案"}
+{"delta": " @tts [continue"}
+{"delta": "] 輸出答案"}
+{"delta": "，程式結束 @"}
+{"delta": "layout sidebar:6"}
+{"delta": "0 open:watch_table\n"}
+{"delta": "   "}
+{"delta": " return 0;\n}"}
+{"done": true, "code": "// 教案：DP 課 ②——兩層迴圈把一張表填滿\n// 跟第 ① 課比只多一件事：格子從一列變成一張表，所以編號要兩個（列 i、行 w）。\n// 這張表的大小（4 列 7 行）和第 ③ 課的背包表一模一樣，中間的公式故意寫得很笨。\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<std::vector<int>> table(4, std::vector<int>(7, 0));  //@ @tts [next] 我們先宣告一張 4 列 7 行的表，全部先填 0 @layout sidebar:55 open:container\n    for (int i = 1; i <= 3; ++i) {  //@ @tts [next] 開始一列一列填 | @2 [next] 這一列填完了，看還有沒有下一列 @layout sidebar:55 open:container\n        for (int w = 0; w <= 6; ++w) {  //@ @tts [next] 這一列裡，一格一格往右填 | @2 [next] 這一格填完了，看還有沒有下一格 @layout sidebar:55 open:container\n            int value = i * 10 + w;  //@ @guide 算出這一格的值：{value} @tts [next] 這一格的值是 列號乘 10 加行號，等於 {value} @layout sidebar:55 open:container\n            table[i][w] = value;  //@ @guide {table[i][w]:lightblue} 寫進第 {i} 列第 {w} 行 @tts [next] 把 {value} 寫進第 {i} 列第 {w} 行 [anim]這就是這一格的答案 @layout pop:table:lightblue\n        }\n    }\n    int corner = table[3][6];  //@ @guide 取出右下角的值：{corner} @tts [next] 最後取出右下角的值，是 {corner} @layout sidebar:55 open:container\n    std::cout << corner << \"\\n\";  //@ @tts [continue] 輸出答案，程式結束 @layout sidebar:60 open:watch_table\n    return 0;\n}", "warnings": ["模型刪掉了 3 行 // 註解或空行，已放回原位", "沒有呼叫圖的程式，已移除 4 行純敘述的 @guide（敘述請放 @tts）"], "repaired": false, "prose_guides_dropped": 4, "comments_restored": 3, "breakpoints": []}

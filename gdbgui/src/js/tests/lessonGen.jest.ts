@@ -1,4 +1,4 @@
-import { PRESETS, defaultCfg, applyPreset, buildRequestBody, takeCompleteLines, toFrontendBreakpoints } from "../lessonGen";
+import { PRESETS, defaultCfg, applyPreset, buildRequestBody, loadCfg, takeCompleteLines, toFrontendBreakpoints } from "../lessonGen";
 
 describe("applyPreset", () => {
   test("switching to google fills the Gemini OpenAI-compatible endpoint", () => {
@@ -61,7 +61,38 @@ describe("預設要指向能用伺服器金鑰的那一家", () => {
     // 而那個訊息完全看不出真正的原因。
     expect(defaultCfg().preset).toBe("nvidia");
     expect(defaultCfg().baseUrl).toBe("https://integrate.api.nvidia.com/v1");
-    expect(defaultCfg().model).toBe("deepseek-ai/deepseek-v4.1-flash");
+    expect(defaultCfg().model).toBe("nvidia/nemotron-3.5-super-vl-120b-a12b");
+  });
+});
+
+describe("loadCfg — 存著已下架模型的設定改用現在的預設", () => {
+  const LS_KEY = "gdbgui_lesson_ai_config";
+  afterEach(() => localStorage.removeItem(LS_KEY));
+
+  test("存的是已下架的 deepseek-v4.1-flash：換成現在的預設，其餘欄位不動", () => {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      preset: "nvidia", baseUrl: "https://integrate.api.nvidia.com/v1",
+      model: "deepseek-ai/deepseek-v4.1-flash", apiKey: "sk-9",
+    }));
+    const cfg = loadCfg();
+    expect(cfg.model).not.toBe("deepseek-ai/deepseek-v4.1-flash");
+    expect(cfg.model).toBe(PRESETS.nvidia.model);
+    expect(cfg.apiKey).toBe("sk-9");
+  });
+
+  test("使用者自己填的其他 NVIDIA 模型不動", () => {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      preset: "nvidia", baseUrl: "https://integrate.api.nvidia.com/v1",
+      model: "nvidia/nemotron-3-ultra-550b-a55b", apiKey: "",
+    }));
+    expect(loadCfg().model).toBe("nvidia/nemotron-3-ultra-550b-a55b");
+  });
+
+  test("別家服務即使模型名稱相同也不動", () => {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      preset: "custom", baseUrl: "https://example.org/v1", model: "deepseek-ai/deepseek-v4.1-flash", apiKey: "k",
+    }));
+    expect(loadCfg().model).toBe("deepseek-ai/deepseek-v4.1-flash");
   });
 });
 

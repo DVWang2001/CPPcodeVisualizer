@@ -1,0 +1,130 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include <vector"}
+{"delta": ">\nusing namespace std;\n\nint"}
+{"delta": " main() {\n    int n"}
+{"delta": " = 12;        "}
+{"delta": " //@ @guide n"}
+{"delta": "={n} @tts"}
+{"delta": " [next] 我們"}
+{"delta": "要"}
+{"delta": "找出 "}
+{"delta": "12 的所有"}
+{"delta": "因數，先"}
+{"delta": "宣"}
+{"delta": "告 n "}
+{"delta": "等於 12 @"}
+{"delta": "layout sidebar:40 open"}
+{"delta": ":container\n    int"}
+{"delta": " sum = 0;       "}
+{"delta": " //@ @guide sum"}
+{"delta": "={sum} @tts"}
+{"delta": " [next] 宣告"}
+{"delta": " sum 為"}
+{"delta": " 0，用"}
+{"delta": "來累加所有因數"}
+{"delta": " @layout sidebar:4"}
+{"delta": "0 open:container\n   "}
+{"delta": " vector<int> factors; //"}
+{"delta": "@ @guide "}
+{"delta": "目前向量內容："}
+{"delta": "{factors} @tt"}
+{"delta": "s [next] 宣"}
+{"delta": "告一個空"}
+{"delta": "向"}
+{"delta": "量 factors，用來"}
+{"delta": "儲存"}
+{"delta": "找到的因數 @layout"}
+{"delta": " sidebar:5"}
+{"delta": "5 open:container\n   "}
+{"delta": " for (int i = "}
+{"delta": "1; i <= n;"}
+{"delta": " i++) { "}
+{"delta": " //@ @guide 外"}
+{"delta": "層迴圈："}
+{"delta": "i"}
+{"delta": " 從 1 "}
+{"delta": "遞增到 {"}
+{"delta": "n} @tts ["}
+{"delta": "next] 開始"}
+{"delta": "迴圈，i"}
+{"delta": " 從 1 開始"}
+{"delta": "一"}
+{"delta": "路"}
+{"delta": "檢查到 {n}"}
+{"delta": " | @2 [next]"}
+{"delta": " 這一輪"}
+{"delta": "檢查結"}
+{"delta": "束，看"}
+{"delta": "還有沒有下"}
+{"delta": "一個 i @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container\n       "}
+{"delta": " if (n % i =="}
+{"delta": " 0) {  //"}
+{"delta": "@ @guide "}
+{"delta": "判斷 {"}
+{"delta": "n} %"}
+{"delta": " {i} =="}
+{"delta": " 0 @"}
+{"delta": "tts [next]"}
+{"delta": " 檢查 {i"}
+{"delta": "} "}
+{"delta": "是不是 {n} 的因數"}
+{"delta": "，"}
+{"delta": "也就是"}
+{"delta": " {"}
+{"delta": "n} 除以 {"}
+{"delta": "i}"}
+{"delta": " 餘數"}
+{"delta": "是否為 0 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container\n           "}
+{"delta": " sum += i;     "}
+{"delta": " //@ @guide sum"}
+{"delta": " "}
+{"delta": "累加 {i}"}
+{"delta": " → sum={sum} @"}
+{"delta": "tts [next] {"}
+{"delta": "i} 是因數"}
+{"delta": "，加"}
+{"delta": "到"}
+{"delta": " sum"}
+{"delta": " 裡，目前"}
+{"delta": " sum 變成 {"}
+{"delta": "sum} @layout sidebar:"}
+{"delta": "55 open:container\n"}
+{"delta": "            factors.push_back(i"}
+{"delta": "); "}
+{"delta": " //@ @guide 向"}
+{"delta": "量加"}
+{"delta": "入 {i} →"}
+{"delta": " {factors} @tt"}
+{"delta": "s [next] 同時"}
+{"delta": "把 {i} 放進"}
+{"delta": " factors"}
+{"delta": " 向量尾端，"}
+{"delta": "目前向量內容："}
+{"delta": "{factors} @layout"}
+{"delta": " sidebar:55 open:"}
+{"delta": "container\n        }\n"}
+{"delta": "    }\n    return 0"}
+{"delta": ";          "}
+{"delta": " //@ @guide "}
+{"delta": "程式結束，總"}
+{"delta": "和 sum"}
+{"delta": "={sum}，"}
+{"delta": "因數個"}
+{"delta": "數 {"}
+{"delta": "factors.size()} @tt"}
+{"delta": "s [continue"}
+{"delta": "] 迴圈結"}
+{"delta": "束，所有因數"}
+{"delta": "找完了，總和"}
+{"delta": "是"}
+{"delta": " {sum}，共有"}
+{"delta": " {factors.size()}"}
+{"delta": " 個因數，程式結"}
+{"delta": "束 @layout sidebar:6"}
+{"delta": "0 open:container\n"}
+{"delta": "}"}
+{"done": true, "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 12;         //@ @guide n={n} @tts [next] 我們要找出 12 的所有因數，先宣告 n 等於 12 @layout sidebar:40 open:container\n    int sum = 0;        //@ @guide sum={sum} @tts [next] 宣告 sum 為 0，用來累加所有因數 @layout sidebar:40 open:container\n    vector<int> factors; //@ @guide 目前向量內容：{factors} @tts [next] 宣告一個空向量 factors，用來儲存找到的因數 @layout sidebar:55 open:container\n    for (int i = 1; i <= n; i++) {  //@ @guide 外層迴圈：i 從 1 遞增到 {n} @tts [next] 開始迴圈，i 從 1 開始一路檢查到 {n} | @2 [next] 這一輪檢查結束，看還有沒有下一個 i @layout sidebar:55 open:container\n        if (n % i == 0) {  //@ @guide 判斷 {n} % {i} == 0 @tts [next] 檢查 {i} 是不是 {n} 的因數，也就是 {n} 除以 {i} 餘數是否為 0 @layout sidebar:55 open:container\n            sum += i;      //@ @guide sum 累加 {i} → sum={sum} @tts [next] {i} 是因數，加到 sum 裡，目前 sum 變成 {sum} @layout sidebar:55 open:container\n            factors.push_back(i);  //@ @guide 向量加入 {i} → {factors} @tts [next] 同時把 {i} 放進 factors 向量尾端，目前向量內容：{factors} @layout sidebar:55 open:container\n        }\n    }\n    return 0;           //@ @guide 程式結束，總和 sum={sum}，因數個數 {factors.size()} @tts [continue] 迴圈結束，所有因數找完了，總和是 {sum}，共有 {factors.size()} 個因數，程式結束 @layout sidebar:60 open:container\n}", "warnings": [], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": []}

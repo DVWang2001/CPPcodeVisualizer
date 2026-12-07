@@ -1,0 +1,161 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <vector"}
+{"delta": ">\nusing namespace"}
+{"delta": " std;\n\n"}
+{"delta": "int main()"}
+{"delta": " {\n    int"}
+{"delta": " n = "}
+{"delta": "12;"}
+{"delta": " "}
+{"delta": " //@ @"}
+{"delta": "guide 宣"}
+{"delta": "告"}
+{"delta": "變數 n"}
+{"delta": "，值"}
+{"delta": "為 {n"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 宣"}
+{"delta": "告"}
+{"delta": "變數 n"}
+{"delta": "，值為"}
+{"delta": " {n}"}
+{"delta": " @layout sidebar"}
+{"delta": ":40"}
+{"delta": " open:container"}
+{"delta": "\n   "}
+{"delta": " int sum ="}
+{"delta": " 0;"}
+{"delta": "  //@"}
+{"delta": " @guide "}
+{"delta": "宣告"}
+{"delta": "變數 sum"}
+{"delta": "，值為"}
+{"delta": " {sum}"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 宣告"}
+{"delta": "變數"}
+{"delta": " sum，值"}
+{"delta": "為 {sum"}
+{"delta": "} @layout"}
+{"delta": " sidebar:4"}
+{"delta": "0 open:"}
+{"delta": "container\n   "}
+{"delta": " vector<int>"}
+{"delta": " factors; "}
+{"delta": " //@ @"}
+{"delta": "guide 目前"}
+{"delta": "向量內"}
+{"delta": "容：{"}
+{"delta": "factors}"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 目前向"}
+{"delta": "量內"}
+{"delta": "容為空"}
+{"delta": " @layout sidebar"}
+{"delta": ":55"}
+{"delta": " open:container"}
+{"delta": " close:loc"}
+{"delta": "als\n   "}
+{"delta": " for (int"}
+{"delta": " i = "}
+{"delta": "1; i"}
+{"delta": " <= n;"}
+{"delta": " i++) {"}
+{"delta": "  //@"}
+{"delta": " @guide "}
+{"delta": "目前"}
+{"delta": "迴圈"}
+{"delta": "變數 i"}
+{"delta": " "}
+{"delta": "為 {i"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 開始"}
+{"delta": "迴圈"}
+{"delta": "，i "}
+{"delta": "為 {i"}
+{"delta": "} @layout"}
+{"delta": " sidebar:5"}
+{"delta": "0 open:"}
+{"delta": "container\n"}
+{"delta": "       "}
+{"delta": " if (n"}
+{"delta": " % i =="}
+{"delta": " 0)"}
+{"delta": " {  //"}
+{"delta": "@ @guide"}
+{"delta": " 檢查 n"}
+{"delta": " % i "}
+{"delta": "等於 "}
+{"delta": "0 @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 檢查"}
+{"delta": " n % i"}
+{"delta": " 是"}
+{"delta": "否等於"}
+{"delta": " 0 @"}
+{"delta": "layout sidebar:"}
+{"delta": "50 open"}
+{"delta": ":container\n"}
+{"delta": "            sum +="}
+{"delta": " i; "}
+{"delta": " //@ @"}
+{"delta": "guide "}
+{"delta": "更新 sum，"}
+{"delta": "新"}
+{"delta": "值為 {"}
+{"delta": "sum} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "將 i"}
+{"delta": " 加到 sum"}
+{"delta": "，現在"}
+{"delta": " sum 是"}
+{"delta": " {sum}"}
+{"delta": " @layout sidebar"}
+{"delta": ":5"}
+{"delta": "0 open:"}
+{"delta": "container\n           "}
+{"delta": " factors.push_back"}
+{"delta": "(i); "}
+{"delta": " //@ @"}
+{"delta": "guide 將"}
+{"delta": " i 加入"}
+{"delta": "向"}
+{"delta": "量 @tt"}
+{"delta": "s [next"}
+{"delta": "] 將"}
+{"delta": " i 加入"}
+{"delta": "向量尾"}
+{"delta": "端 @layout"}
+{"delta": " sidebar:5"}
+{"delta": "0 open:"}
+{"delta": "container\n       "}
+{"delta": " }\n    }\n"}
+{"delta": "    return "}
+{"delta": "0; "}
+{"delta": " //@ @"}
+{"delta": "guide 回"}
+{"delta": "傳 "}
+{"delta": "0 ←"}
+{"delta": " 主"}
+{"delta": "程式結"}
+{"delta": "束 @tt"}
+{"delta": "s [continue"}
+{"delta": "] 主"}
+{"delta": "程式結"}
+{"delta": "束，"}
+{"delta": "直接"}
+{"delta": "繼續"}
+{"delta": "執行 @"}
+{"delta": "layout"}
+{"delta": " sidebar:6"}
+{"delta": "0 open:"}
+{"delta": "watch_table\n"}
+{"delta": "}"}
+{"done": true, "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 12;  //@ @guide 宣告變數 n，值為 {n} @tts [next] 宣告變數 n，值為 {n} @layout sidebar:40 open:container\n    int sum = 0;  //@ @guide 宣告變數 sum，值為 {sum} @tts [next] 宣告變數 sum，值為 {sum} @layout sidebar:40 open:container\n    vector<int> factors;  //@ @guide 目前向量內容：{factors} @tts [next] 目前向量內容為空 @layout sidebar:55 open:container close:locals\n    for (int i = 1; i <= n; i++) {  //@ @guide 目前迴圈變數 i 為 {i} @tts [next] 開始迴圈，i 為 {i} @layout sidebar:50 open:container\n        if (n % i == 0) {  //@ @tts [next] 檢查 n % i 是否等於 0 @layout sidebar:50 open:container\n            sum += i;  //@ @guide 更新 sum，新值為 {sum} @tts [next] 將 i 加到 sum，現在 sum 是 {sum} @layout sidebar:50 open:container\n            factors.push_back(i);  //@ @tts [next] 將 i 加入向量尾端 @layout sidebar:50 open:container\n        }\n    }\n    return 0;  //@ @tts [continue] 主程式結束，直接繼續執行 @layout sidebar:60 open:watch_table\n}", "warnings": ["沒有呼叫圖的程式，已移除 3 行純敘述的 @guide（敘述請放 @tts）"], "repaired": false, "prose_guides_dropped": 3, "comments_restored": 0, "breakpoints": []}

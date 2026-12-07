@@ -1,0 +1,163 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include <vector"}
+{"delta": ">\n#include <algorithm>\nusing"}
+{"delta": " namespace std;\n\n"}
+{"delta": "void bubbleSort(vector<int>&"}
+{"delta": " arr) {\n    int n"}
+{"delta": " = arr.size();  //"}
+{"delta": "@ @guide "}
+{"delta": "陣列長"}
+{"delta": "度 n"}
+{"delta": "={n} @tts"}
+{"delta": " [next] 取"}
+{"delta": "得陣列長度"}
+{"delta": " n 是"}
+{"delta": " {n} @layout sidebar"}
+{"delta": ":40 open:container"}
+{"delta": " close"}
+{"delta": ":locals\n    for"}
+{"delta": " (int i = 0"}
+{"delta": "; i < n; i"}
+{"delta": "++) {  //@ @"}
+{"delta": "guide 外層迴"}
+{"delta": "圈：第 {i}"}
+{"delta": " 輪，把"}
+{"delta": "最大的推"}
+{"delta": "到第"}
+{"delta": " {n -"}
+{"delta": " i - 1} "}
+{"delta": "位 @tts [next"}
+{"delta": "] 開始第 {i"}
+{"delta": "} 輪，目"}
+{"delta": "標把"}
+{"delta": "最大的推到第 {"}
+{"delta": "n - i - 1"}
+{"delta": "} 位 | @2"}
+{"delta": " [next] 第"}
+{"delta": " {i} 輪"}
+{"delta": "結束，看還"}
+{"delta": "有"}
+{"delta": "沒有下一輪 @"}
+{"delta": "layout sidebar:50 open"}
+{"delta": ":container\n        for ("}
+{"delta": "int j = 0;"}
+{"delta": " j < n - i -"}
+{"delta": " 1; j++) {"}
+{"delta": "  //@ @guide "}
+{"delta": "內層"}
+{"delta": "迴圈：從左往"}
+{"delta": "右比較相"}
+{"delta": "鄰兩"}
+{"delta": "格 @tts [next"}
+{"delta": "] 內"}
+{"delta": "層"}
+{"delta": "迴圈開始"}
+{"delta": "，從左往右比"}
+{"delta": "較相鄰兩"}
+{"delta": "格 | @2 [next"}
+{"delta": "] 這一輪比"}
+{"delta": "較結"}
+{"delta": "束 @"}
+{"delta": "layout sidebar:50 open"}
+{"delta": ":container\n            if ("}
+{"delta": "arr[j] > arr[j"}
+{"delta": " + 1]) { "}
+{"delta": " //@ @guide 比"}
+{"delta": "較 arr[{"}
+{"delta": "j}]={arr[j]}"}
+{"delta": " 與 arr[{"}
+{"delta": "j+1}]={arr"}
+{"delta": "[j+1]} @tt"}
+{"delta": "s [next] 比"}
+{"delta": "較 arr[{j}]"}
+{"delta": " 是"}
+{"delta": " {arr[j]}、"}
+{"delta": "arr[{j+1}]"}
+{"delta": " 是 {arr[j+1"}
+{"delta": "]}，前面比"}
+{"delta": "較大嗎？ |"}
+{"delta": " @2 [next] 不"}
+{"delta": "用"}
+{"delta": "交換，"}
+{"delta": "繼續下"}
+{"delta": "一對"}
+{"delta": " @layout sidebar:55"}
+{"delta": " open:container pop"}
+{"delta": ":arr:"}
+{"delta": "orange,lime\n                swap"}
+{"delta": "(arr[j], arr[j +"}
+{"delta": " 1]);  //@"}
+{"delta": " @guide "}
+{"delta": "交換 arr[{j"}
+{"delta": "}]"}
+{"delta": " 與 arr[{j+1"}
+{"delta": "}]，目前"}
+{"delta": "陣列：{arr}"}
+{"delta": " @tts [next]"}
+{"delta": " 交換 arr[{"}
+{"delta": "j}] 和 arr[{j"}
+{"delta": "+1}]，"}
+{"delta": "陣列"}
+{"delta": "變成 {arr} @"}
+{"delta": "layout sidebar:55 open"}
+{"delta": ":container pop:arr:"}
+{"delta": "orange,lime\n            }\n"}
+{"delta": "        }\n    }\n}\n\n"}
+{"delta": "int main() {\n    vector"}
+{"delta": "<int> arr = {3"}
+{"delta": ", 1, 2"}
+{"delta": "};  //@ @guide"}
+{"delta": " 初始"}
+{"delta": "陣列：{arr"}
+{"delta": "} @tts [next"}
+{"delta": "] 宣告"}
+{"delta": "陣列，初始值"}
+{"delta": "是 {arr"}
+{"delta": "} @layout sidebar:5"}
+{"delta": "5 open:container close"}
+{"delta": ":locals\n    bubble"}
+{"delta": "Sort(arr);  //@"}
+{"delta": " @guide"}
+{"delta": " 呼叫 bubbleSort"}
+{"delta": " 排序 @tts ["}
+{"delta": "step-in]"}
+{"delta": " 呼叫 bubbleSort，"}
+{"delta": "讓我們進"}
+{"delta": "去看排"}
+{"delta": "序過程 |"}
+{"delta": " @2 [next"}
+{"delta": "] 排序完成，"}
+{"delta": "回到 main，"}
+{"delta": "陣列是"}
+{"delta": " {arr} @layout sidebar"}
+{"delta": ":50 open:call"}
+{"delta": "graph,container\n    cout"}
+{"delta": " << \"排序後："}
+{"delta": "\";  //@ @tt"}
+{"delta": "s [next] 印"}
+{"delta": "出排序結果 @"}
+{"delta": "layout sidebar:40 open"}
+{"delta": ":container"}
+{"delta": "\n    for (int x"}
+{"delta": " : arr) cout"}
+{"delta": " << x << \" \"; "}
+{"delta": " //@ @guide"}
+{"delta": " 依"}
+{"delta": "序輸出：{"}
+{"delta": "arr} @tts ["}
+{"delta": "next] 依序印"}
+{"delta": "出"}
+{"delta": "陣列元素 {arr"}
+{"delta": "} @layout sidebar:4"}
+{"delta": "0 open:container\n   "}
+{"delta": " cout << endl;  //"}
+{"delta": "@ @tts [next"}
+{"delta": "] 程式結束"}
+{"delta": " @layout sidebar:4"}
+{"delta": "0 close:container\n   "}
+{"delta": " return 0;  //"}
+{"delta": "@ @tts [continue"}
+{"delta": "] 程式結束"}
+{"delta": " @layout sidebar:0"}
+{"delta": "\n}"}
+{"done": true, "code": "// 教案：泡沫排序（Bubble Sort）—— 相鄰兩個比一比，比錯順序就交換\n//\n// 核心動作只有一個：從左走到右，每次看相鄰兩格，前面比後面大就交換。\n// 走完一輪，最大的數字一定會被「推」到最右邊；走 n 輪整個陣列就排好了。\n// 陣列故意用 3 個數字，走一輪半就能看完一次交換、一次不交換、排序完成。\n#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nvoid bubbleSort(vector<int>& arr) {\n    int n = arr.size();  //@ @guide 陣列長度 n={n} @tts [next] 取得陣列長度 n 是 {n} @layout sidebar:40 open:container close:locals\n    for (int i = 0; i < n; i++) {  //@ @guide 外層迴圈：第 {i} 輪，把最大的推到第 {n - i - 1} 位 @tts [next] 開始第 {i} 輪，目標把最大的推到第 {n - i - 1} 位 | @2 [next] 第 {i} 輪結束，看還有沒有下一輪 @layout sidebar:50 open:container\n        for (int j = 0; j < n - i - 1; j++) {  //@ @guide 內層迴圈：從左往右比較相鄰兩格 @tts [next] 內層迴圈開始，從左往右比較相鄰兩格 | @2 [next] 這一輪比較結束 @layout sidebar:50 open:container\n            if (arr[j] > arr[j + 1]) {  //@ @guide 比較 arr[{j}]={arr[j]} 與 arr[{j+1}]={arr[j+1]} @tts [next] 比較 arr[{j}] 是 {arr[j]}、arr[{j+1}] 是 {arr[j+1]}，前面比較大嗎？ | @2 [next] 不用交換，繼續下一對 @layout sidebar:55 open:container pop:arr:orange,lime\n                swap(arr[j], arr[j + 1]);  //@ @guide 交換 arr[{j}] 與 arr[{j+1}]，目前陣列：{arr} @tts [next] 交換 arr[{j}] 和 arr[{j+1}]，陣列變成 {arr} @layout sidebar:55 open:container pop:arr:orange,lime\n            }\n        }\n    }\n}\n\nint main() {\n    vector<int> arr = {3, 1, 2};  //@ @guide 初始陣列：{arr} @tts [next] 宣告陣列，初始值是 {arr} @layout sidebar:55 open:container close:locals\n    bubbleSort(arr);  //@ @guide 呼叫 bubbleSort 排序 @tts [step-in] 呼叫 bubbleSort，讓我們進去看排序過程 | @2 [next] 排序完成，回到 main，陣列是 {arr} @layout sidebar:50 open:callgraph,container\n    cout << \"排序後：\";  //@ @tts [next] 印出排序結果 @layout sidebar:40 open:container\n    for (int x : arr) cout << x << \" \";  //@ @guide 依序輸出：{arr} @tts [next] 依序印出陣列元素 {arr} @layout sidebar:40 open:container\n    cout << endl;  //@ @tts [next] 程式結束 @layout sidebar:40 close:container\n    return 0;  //@ @tts [continue] 程式結束 @layout sidebar:0\n}", "warnings": ["模型刪掉了 5 行 // 註解或空行，已放回原位"], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 5, "breakpoints": []}

@@ -1,0 +1,188 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <vector"}
+{"delta": ">\nusing namespace"}
+{"delta": " std;\n\nint"}
+{"delta": " main() {\n"}
+{"delta": " "}
+{"delta": " int n ="}
+{"delta": " 12"}
+{"delta": "; "}
+{"delta": " //@ @"}
+{"delta": "guide 宣"}
+{"delta": "告"}
+{"delta": "變數 n"}
+{"delta": "，值為"}
+{"delta": " {n}"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 宣告"}
+{"delta": "變數 n"}
+{"delta": "，值為"}
+{"delta": " {n}"}
+{"delta": " @layout sidebar"}
+{"delta": ":40"}
+{"delta": " open:container"}
+{"delta": "\n  int"}
+{"delta": " sum = "}
+{"delta": "0; "}
+{"delta": " //@ @"}
+{"delta": "guide 宣"}
+{"delta": "告變"}
+{"delta": "數 sum，"}
+{"delta": "值為 {"}
+{"delta": "sum} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "宣告"}
+{"delta": "變數 sum"}
+{"delta": "，值為"}
+{"delta": " {sum}"}
+{"delta": " @layout sidebar"}
+{"delta": ":4"}
+{"delta": "0 open:"}
+{"delta": "container\n "}
+{"delta": " vector<int>"}
+{"delta": " factors; "}
+{"delta": " //@ @"}
+{"delta": "guide 目前"}
+{"delta": "向量內"}
+{"delta": "容：{"}
+{"delta": "factors}"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 目前向"}
+{"delta": "量內"}
+{"delta": "容為空"}
+{"delta": " @layout sidebar"}
+{"delta": ":55"}
+{"delta": " open:container"}
+{"delta": " close:loc"}
+{"delta": "als\n "}
+{"delta": " for (int"}
+{"delta": " i = "}
+{"delta": "1; i"}
+{"delta": " <= n;"}
+{"delta": " i++) {"}
+{"delta": "  //@"}
+{"delta": " @guide "}
+{"delta": "開始"}
+{"delta": "檢查因數"}
+{"delta": "迴圈，"}
+{"delta": "i={i"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 開始"}
+{"delta": "檢查"}
+{"delta": "因數迴"}
+{"delta": "圈，"}
+{"delta": "i={i"}
+{"delta": "} @layout"}
+{"delta": " sidebar:5"}
+{"delta": "0 open:"}
+{"delta": "container\n"}
+{"delta": "   "}
+{"delta": " if (n"}
+{"delta": " % i =="}
+{"delta": " 0)"}
+{"delta": " {  //"}
+{"delta": "@ @guide"}
+{"delta": " n"}
+{"delta": " 能被 i"}
+{"delta": " 整除 @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 檢查"}
+{"delta": " n"}
+{"delta": " 是否能"}
+{"delta": "被 i"}
+{"delta": " 整除 @"}
+{"delta": "layout sidebar:"}
+{"delta": "50 open"}
+{"delta": ":container\n"}
+{"delta": "      sum"}
+{"delta": " += i;"}
+{"delta": "  //@"}
+{"delta": " @guide sum"}
+{"delta": " 加上"}
+{"delta": " i"}
+{"delta": "，sum"}
+{"delta": "={"}
+{"delta": "sum} @"}
+{"delta": "tts ["}
+{"delta": "next] sum"}
+{"delta": " 加上 i"}
+{"delta": "，結果"}
+{"delta": "為"}
+{"delta": " {sum}"}
+{"delta": " @layout sidebar"}
+{"delta": ":5"}
+{"delta": "0 open:"}
+{"delta": "container\n     "}
+{"delta": " factors.push_back"}
+{"delta": "(i); "}
+{"delta": " //@ @"}
+{"delta": "guide "}
+{"delta": "將 i 加"}
+{"delta": "入向"}
+{"delta": "量尾"}
+{"delta": "端"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 將 i"}
+{"delta": " 加入向"}
+{"delta": "量尾"}
+{"delta": "端 @layout"}
+{"delta": " sidebar:5"}
+{"delta": "5 open:"}
+{"delta": "container\n   "}
+{"delta": " }\n"}
+{"delta": "  }\n"}
+{"delta": "  return "}
+{"delta": "0; "}
+{"delta": " //@ @"}
+{"delta": "guide 回"}
+{"delta": "傳 "}
+{"delta": "0 @tt"}
+{"delta": "s [continue"}
+{"delta": "] 程"}
+{"delta": "式結束"}
+{"delta": "，回"}
+{"delta": "傳 "}
+{"delta": "0 @layout"}
+{"delta": " sidebar:6"}
+{"delta": "0 open:"}
+{"delta": "watch_table\n"}
+{"delta": "}"}
+{"status": "檢查發現 1 個問題，自動修正一輪…"}
+{"reset": true}
+{"delta": "#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <vector"}
+{"delta": ">\nusing namespace"}
+{"delta": " std;\n\nint"}
+{"delta": " main() {\n"}
+{"delta": "    int n"}
+{"delta": " = 1"}
+{"delta": "2;\n   "}
+{"delta": " int sum ="}
+{"delta": " 0;\n"}
+{"delta": "    vector<int"}
+{"delta": "> factors;\n"}
+{"delta": "    for ("}
+{"delta": "int i ="}
+{"delta": " 1;"}
+{"delta": " i <= n"}
+{"delta": "; i++)"}
+{"delta": " {\n        if"}
+{"delta": " (n %"}
+{"delta": " i == "}
+{"delta": "0) {\n"}
+{"delta": "            sum +="}
+{"delta": " i;\n           "}
+{"delta": " factors.push_back"}
+{"delta": "(i);\n       "}
+{"delta": " }\n    }\n"}
+{"delta": "    return "}
+{"delta": "0;\n}"}
+{"done": true, "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 12;\n    int sum = 0;\n    vector<int> factors;\n    for (int i = 1; i <= n; i++) {\n        if (n % i == 0) {\n            sum += i;\n            factors.push_back(i);\n        }\n    }\n    return 0;\n}", "warnings": [], "repaired": true, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": []}

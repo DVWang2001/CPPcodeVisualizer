@@ -1,0 +1,158 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include <vector"}
+{"delta": ">\n#include <algorithm>\nusing"}
+{"delta": " namespace std;\n\n"}
+{"delta": "void bubbleSort(vector<int>&"}
+{"delta": " arr) {\n    int n"}
+{"delta": " = arr.size();  //"}
+{"delta": "@ @guide "}
+{"delta": "陣列長"}
+{"delta": "度 n"}
+{"delta": "={n} @tts"}
+{"delta": " [next] 取"}
+{"delta": "得陣列長度"}
+{"delta": " n={n}"}
+{"delta": " @layout sidebar:40"}
+{"delta": " open:callgraph\n   "}
+{"delta": " for (int i = "}
+{"delta": "0; i < n;"}
+{"delta": " i++) {  //@"}
+{"delta": " @guide 外層"}
+{"delta": "迴圈：第 {i"}
+{"delta": "} 輪，把"}
+{"delta": "最大的推"}
+{"delta": "到第"}
+{"delta": " {n-i-"}
+{"delta": "1} 位 @"}
+{"delta": "tts [next] "}
+{"delta": "開始第 {i}"}
+{"delta": " 輪，目"}
+{"delta": "標把"}
+{"delta": "最大的推到第 {"}
+{"delta": "n-i-1} "}
+{"delta": "位 | @2 [next"}
+{"delta": "] 第"}
+{"delta": " {i} 輪"}
+{"delta": "結束，看還"}
+{"delta": "有"}
+{"delta": "沒有下一輪 @"}
+{"delta": "layout sidebar:55"}
+{"delta": " open:container close"}
+{"delta": ":locals\n        for"}
+{"delta": " (int j = 0"}
+{"delta": "; j < n - i"}
+{"delta": " - 1; j++)"}
+{"delta": " {  //@ @guide"}
+{"delta": " 內層迴"}
+{"delta": "圈：從左走到"}
+{"delta": "右，"}
+{"delta": "比較相"}
+{"delta": "鄰兩"}
+{"delta": "格 @tts [next"}
+{"delta": "] 內"}
+{"delta": "層"}
+{"delta": "迴圈開始"}
+{"delta": "，從"}
+{"delta": "左走到右比"}
+{"delta": "較相鄰兩格"}
+{"delta": " | @2 [next]"}
+{"delta": " 這一輪"}
+{"delta": "比完"}
+{"delta": "了，看還有"}
+{"delta": "沒有下一輪"}
+{"delta": "\n"}
+{"delta": "            if (arr[j]"}
+{"delta": " > arr[j + 1"}
+{"delta": "]) {  //@ @"}
+{"delta": "guide 比"}
+{"delta": "較 arr"}
+{"delta": "[{"}
+{"delta": "j}]={arr[j]}"}
+{"delta": " 與 arr[{"}
+{"delta": "j+1}]={arr"}
+{"delta": "[j+1]} @tt"}
+{"delta": "s [next] 比"}
+{"delta": "較 arr[{j}]"}
+{"delta": "={arr[j]} 與"}
+{"delta": " arr[{j+1}]"}
+{"delta": "={arr[j+1]}"}
+{"delta": " |"}
+{"delta": " @2"}
+{"delta": " [next] 比"}
+{"delta": "較 arr"}
+{"delta": "[{j}]={arr[j"}
+{"delta": "]} 與 arr[{j"}
+{"delta": "+1}]={arr[j"}
+{"delta": "+1]}"}
+{"delta": " @layout pop:arr:"}
+{"delta": "orange,lime\n                swap"}
+{"delta": "(arr[j], arr[j +"}
+{"delta": " 1]);  //@"}
+{"delta": " @guide "}
+{"delta": "交換 arr"}
+{"delta": "[{j}]"}
+{"delta": " 與 arr[{j+1"}
+{"delta": "}]，目前"}
+{"delta": "陣列：{arr}"}
+{"delta": " @tts [next]"}
+{"delta": " 前面比"}
+{"delta": "較大，交換"}
+{"delta": " arr"}
+{"delta": "[{j}] 和 arr[{"}
+{"delta": "j+1}] @"}
+{"delta": "layout pull"}
+{"delta": ":arr:orange,lime"}
+{"delta": "->lightblue\n            }\n"}
+{"delta": "        }\n    }\n}\n\n"}
+{"delta": "int main() {\n    vector"}
+{"delta": "<int> arr = {3"}
+{"delta": ", 1, 2"}
+{"delta": "};  //@ @guide"}
+{"delta": " 初始陣列："}
+{"delta": "{arr} @tts"}
+{"delta": " [next] 宣"}
+{"delta": "告"}
+{"delta": "陣列，初始值"}
+{"delta": "為 "}
+{"delta": "3、"}
+{"delta": "1、2 @layout sidebar"}
+{"delta": ":5"}
+{"delta": "5 open:container close"}
+{"delta": ":loc"}
+{"delta": "als\n    bubbleSort(arr"}
+{"delta": ");  //@ @guide"}
+{"delta": " [排"}
+{"delta": "序開始"}
+{"delta": "#blue] 呼"}
+{"delta": "叫 bubbleSort @tts"}
+{"delta": " [step-in] 從"}
+{"delta": " main"}
+{"delta": " 出發，呼叫 bubble"}
+{"delta": "Sort"}
+{"delta": " 排序 | @2 ["}
+{"delta": "next] "}
+{"delta": "遞迴全部結束"}
+{"delta": "，回到 main @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:callgraph,"}
+{"delta": "container\n    cout << \""}
+{"delta": "排序後：\"; "}
+{"delta": " //@ @tts ["}
+{"delta": "next] 印出排"}
+{"delta": "序後的"}
+{"delta": "陣列\n    for ("}
+{"delta": "int x : arr) cout"}
+{"delta": " << x << \" \"; "}
+{"delta": " //@ @guide"}
+{"delta": " 最終結果"}
+{"delta": "：{arr} @tt"}
+{"delta": "s [next] 依"}
+{"delta": "序印"}
+{"delta": "出每"}
+{"delta": "個元素\n    cout"}
+{"delta": " << endl;  //@"}
+{"delta": " @tts [continue"}
+{"delta": "] 程式結束"}
+{"delta": "\n   "}
+{"delta": " return 0;\n}"}
+{"done": true, "code": "// 教案：泡沫排序（Bubble Sort）—— 相鄰兩個比一比，比錯順序就交換\n//\n// 核心動作只有一個：從左走到右，每次看相鄰兩格，前面比後面大就交換。\n// 走完一輪，最大的數字一定會被「推」到最右邊；走 n 輪整個陣列就排好了。\n// 陣列故意用 3 個數字，走一輪半就能看完一次交換、一次不交換、排序完成。\n#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nvoid bubbleSort(vector<int>& arr) {\n    int n = arr.size();  //@ @guide 陣列長度 n={n} @tts [next] 取得陣列長度 n={n} @layout sidebar:40 open:callgraph\n    for (int i = 0; i < n; i++) {  //@ @guide 外層迴圈：第 {i} 輪，把最大的推到第 {n-i-1} 位 @tts [next] 開始第 {i} 輪，目標把最大的推到第 {n-i-1} 位 | @2 [next] 第 {i} 輪結束，看還有沒有下一輪 @layout sidebar:55 open:container close:locals\n        for (int j = 0; j < n - i - 1; j++) {  //@ @guide 內層迴圈：從左走到右，比較相鄰兩格 @tts [next] 內層迴圈開始，從左走到右比較相鄰兩格 | @2 [next] 這一輪比完了，看還有沒有下一輪\n            if (arr[j] > arr[j + 1]) {  //@ @guide 比較 arr[{j}]={arr[j]} 與 arr[{j+1}]={arr[j+1]} @tts [next] 比較 arr[{j}]={arr[j]} 與 arr[{j+1}]={arr[j+1]} | @2 [next] 比較 arr[{j}]={arr[j]} 與 arr[{j+1}]={arr[j+1]} @layout pop:arr:orange,lime\n                swap(arr[j], arr[j + 1]);  //@ @guide 交換 arr[{j}] 與 arr[{j+1}]，目前陣列：{arr} @tts [next] 前面比較大，交換 arr[{j}] 和 arr[{j+1}] @layout pull:arr:orange,lime->lightblue\n            }\n        }\n    }\n}\n\nint main() {\n    vector<int> arr = {3, 1, 2};  //@ @guide 初始陣列：{arr} @tts [next] 宣告陣列，初始值為 3、1、2 @layout sidebar:55 open:container close:locals\n    bubbleSort(arr);  //@ @guide [排序開始#blue] 呼叫 bubbleSort @tts [step-in] 從 main 出發，呼叫 bubbleSort 排序 | @2 [next] 遞迴全部結束，回到 main @layout sidebar:50 open:callgraph,container\n    cout << \"排序後：\";  //@ @tts [next] 印出排序後的陣列\n    for (int x : arr) cout << x << \" \";  //@ @guide 最終結果：{arr} @tts [next] 依序印出每個元素\n    cout << endl;  //@ @tts [continue] 程式結束\n    return 0;\n}", "warnings": ["模型刪掉了 5 行 // 註解或空行，已放回原位"], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 5, "breakpoints": []}

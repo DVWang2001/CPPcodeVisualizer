@@ -1,0 +1,239 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <vector"}
+{"delta": ">\nusing namespace"}
+{"delta": " std;\n\n"}
+{"delta": "int main()"}
+{"delta": " {\n "}
+{"delta": " int n ="}
+{"delta": " 6;"}
+{"delta": " "}
+{"delta": " //@ @"}
+{"delta": "guide 宣"}
+{"delta": "告"}
+{"delta": "變數 n"}
+{"delta": "，初值"}
+{"delta": " {"}
+{"delta": "n} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "宣告"}
+{"delta": "變數 n"}
+{"delta": "，初值"}
+{"delta": " {n}"}
+{"delta": " @layout sidebar"}
+{"delta": ":40"}
+{"delta": " open:container"}
+{"delta": "\n  vector"}
+{"delta": "<int> sequence"}
+{"delta": ";  //"}
+{"delta": "@ @guide"}
+{"delta": " 目前向"}
+{"delta": "量內"}
+{"delta": "容：{"}
+{"delta": "sequence} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "目前向量"}
+{"delta": "是"}
+{"delta": "空的 @"}
+{"delta": "layout sidebar:"}
+{"delta": "55 open"}
+{"delta": ":container close"}
+{"delta": ":locals"}
+{"delta": "\n  sequence"}
+{"delta": ".push_back(n"}
+{"delta": ");  //"}
+{"delta": "@ @guide"}
+{"delta": " {"}
+{"delta": "sequence"}
+{"delta": "} @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 把 n={"}
+{"delta": "n} 放"}
+{"delta": "進向"}
+{"delta": "量尾"}
+{"delta": "端 @layout"}
+{"delta": " sidebar:5"}
+{"delta": "5 open:"}
+{"delta": "container\n"}
+{"delta": "  while"}
+{"delta": " (n !="}
+{"delta": " 1)"}
+{"delta": " {  //"}
+{"delta": "@ @guide"}
+{"delta": " "}
+{"delta": "迴圈條"}
+{"delta": "件"}
+{"delta": "檢查，"}
+{"delta": "目前"}
+{"delta": " n={n"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "]"}
+{"delta": " 檢查"}
+{"delta": " n 是"}
+{"delta": "否等於"}
+{"delta": " 1，"}
+{"delta": "目前"}
+{"delta": " n={n"}
+{"delta": "} @layout"}
+{"delta": " sidebar:4"}
+{"delta": "0 open:"}
+{"delta": "container\n   "}
+{"delta": " if (n"}
+{"delta": " % 2"}
+{"delta": " == 0"}
+{"delta": ") { "}
+{"delta": " //@ @"}
+{"delta": "guide"}
+{"delta": " 檢查 n"}
+{"delta": " 是否能"}
+{"delta": "被 2"}
+{"delta": " 整除"}
+{"delta": " @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 檢查"}
+{"delta": " n 是否"}
+{"delta": "能被 "}
+{"delta": "2 整"}
+{"delta": "除 @layout"}
+{"delta": " sidebar:4"}
+{"delta": "0 open:"}
+{"delta": "container\n     "}
+{"delta": " n"}
+{"delta": " = n /"}
+{"delta": " 2;"}
+{"delta": "  //@"}
+{"delta": " @guide n"}
+{"delta": " "}
+{"delta": "除"}
+{"delta": "以 2"}
+{"delta": " 後"}
+{"delta": "的"}
+{"delta": "值 {n"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] n "}
+{"delta": "除以 "}
+{"delta": "2，n"}
+{"delta": " "}
+{"delta": "變成"}
+{"delta": " {n}"}
+{"delta": " @layout sidebar"}
+{"delta": ":40"}
+{"delta": " open:container"}
+{"delta": "\n    }"}
+{"delta": " else {"}
+{"delta": "  //@"}
+{"delta": " @guide"}
+{"delta": " n"}
+{"delta": " 為"}
+{"delta": "奇"}
+{"delta": "數，"}
+{"delta": "執行 "}
+{"delta": "3n+"}
+{"delta": "1 @"}
+{"delta": "tts ["}
+{"delta": "next] n"}
+{"delta": " 為奇"}
+{"delta": "數，"}
+{"delta": "執行 "}
+{"delta": "3n+"}
+{"delta": "1 @"}
+{"delta": "layout sidebar:"}
+{"delta": "40 open"}
+{"delta": ":container\n"}
+{"delta": "      n ="}
+{"delta": " 3 *"}
+{"delta": " n + "}
+{"delta": "1; "}
+{"delta": " //@ @"}
+{"delta": "guide n "}
+{"delta": "經"}
+{"delta": "過"}
+{"delta": " 3n"}
+{"delta": "+1 "}
+{"delta": "後的值"}
+{"delta": " {n}"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " n "}
+{"delta": "變成 {"}
+{"delta": "n} @"}
+{"delta": "layout sidebar:"}
+{"delta": "40 open"}
+{"delta": ":container\n"}
+{"delta": "    }\n   "}
+{"delta": " sequence.push_back"}
+{"delta": "(n); "}
+{"delta": " //@ @"}
+{"delta": "guide {sequence"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 把"}
+{"delta": "新"}
+{"delta": "的 n={"}
+{"delta": "n} 放"}
+{"delta": "進向量"}
+{"delta": "尾端 @"}
+{"delta": "layout sidebar:"}
+{"delta": "55 open"}
+{"delta": ":container\n"}
+{"delta": "  }\n "}
+{"delta": " return 0"}
+{"delta": ";  //"}
+{"delta": "@ @guide"}
+{"delta": " "}
+{"delta": "迴圈結"}
+{"delta": "束，回"}
+{"delta": "傳 "}
+{"delta": "0 @tt"}
+{"delta": "s [continue"}
+{"delta": "] "}
+{"delta": "迴圈結"}
+{"delta": "束，結"}
+{"delta": "束程"}
+{"delta": "式 @layout"}
+{"delta": " sidebar:6"}
+{"delta": "0 open:"}
+{"delta": "watch_table\n"}
+{"delta": "}"}
+{"status": "檢查發現 1 個問題，自動修正一輪…"}
+{"reset": true}
+{"delta": "#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <vector"}
+{"delta": ">\nusing namespace"}
+{"delta": " std;\n\nint"}
+{"delta": " main() {\n"}
+{"delta": "    int n"}
+{"delta": " = 6"}
+{"delta": ";\n    vector"}
+{"delta": "<int> sequence"}
+{"delta": ";\n    sequence"}
+{"delta": ".push_back(n"}
+{"delta": ");\n    while"}
+{"delta": " (n !="}
+{"delta": " 1)"}
+{"delta": " {\n        if"}
+{"delta": " (n %"}
+{"delta": " 2 =="}
+{"delta": " 0)"}
+{"delta": " {\n            n"}
+{"delta": " = n /"}
+{"delta": " 2;\n"}
+{"delta": "        } else"}
+{"delta": " {\n            n"}
+{"delta": " = 3"}
+{"delta": " * n +"}
+{"delta": " 1;\n"}
+{"delta": "        }\n       "}
+{"delta": " sequence.push_back"}
+{"delta": "(n);\n   "}
+{"delta": " }\n    return"}
+{"delta": " 0;\n"}
+{"delta": "}"}
+{"done": true, "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 6;\n    vector<int> sequence;\n    sequence.push_back(n);\n    while (n != 1) {\n        if (n % 2 == 0) {\n            n = n / 2;\n        } else {\n            n = 3 * n + 1;\n        }\n        sequence.push_back(n);\n    }\n    return 0;\n}", "warnings": [], "repaired": true, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": []}

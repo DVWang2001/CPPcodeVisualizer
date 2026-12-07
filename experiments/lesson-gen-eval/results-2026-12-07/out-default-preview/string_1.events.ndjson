@@ -1,0 +1,294 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <string>\n#include"}
+{"delta": " <algorithm>\nusing"}
+{"delta": " namespace std;\n\nbool"}
+{"delta": " isPalindrome(string"}
+{"delta": " s) {\n   "}
+{"delta": " int left = "}
+{"delta": "0;        "}
+{"delta": " //@ @guide"}
+{"delta": " [初始化"}
+{"delta": "#blue"}
+{"delta": "] left={"}
+{"delta": "left} right"}
+{"delta": "={right} @"}
+{"delta": "tts [next"}
+{"delta": "] 進入"}
+{"delta": " isPalindrome，"}
+{"delta": "先把"}
+{"delta": " left "}
+{"delta": "設為 0"}
+{"delta": "，right 設"}
+{"delta": "為字"}
+{"delta": "串長"}
+{"delta": "度減一 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:call"}
+{"delta": "graph,container close"}
+{"delta": ":locals\n"}
+{"delta": "    int right ="}
+{"delta": " s.length() -"}
+{"delta": " 1;  "}
+{"delta": " //@ @guide"}
+{"delta": " [初始化"}
+{"delta": "#blue] left"}
+{"delta": "={left} right"}
+{"delta": "={right} @"}
+{"delta": "tts [next"}
+{"delta": "] right 現在"}
+{"delta": "等"}
+{"delta": "於字"}
+{"delta": "串長度"}
+{"delta": "減一，也就是"}
+{"delta": "最後"}
+{"delta": "一個字元"}
+{"delta": "的索引 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:call"}
+{"delta": "graph,container close"}
+{"delta": ":locals\n"}
+{"delta": "    \n    while"}
+{"delta": " (left < right"}
+{"delta": ") {     "}
+{"delta": " //@ @guide"}
+{"delta": " [迴圈"}
+{"delta": "條件#orange"}
+{"delta": "] left={left"}
+{"delta": "} right={right"}
+{"delta": "} @tts"}
+{"delta": " [next] "}
+{"delta": "只要 left 小"}
+{"delta": "於 right"}
+{"delta": "，就繼"}
+{"delta": "續比對兩"}
+{"delta": "端字"}
+{"delta": "元 | @2"}
+{"delta": " [next] left"}
+{"delta": "={"}
+{"delta": "left} right={"}
+{"delta": "right}，這"}
+{"delta": "一"}
+{"delta": "輪還要"}
+{"delta": "繼續比"}
+{"delta": "對 | @5"}
+{"delta": " [continue"}
+{"delta": "] left"}
+{"delta": " 已經不小"}
+{"delta": "於 right，"}
+{"delta": "迴圈結束"}
+{"delta": " @layout sidebar:"}
+{"delta": "50 open:"}
+{"delta": "callgraph,container"}
+{"delta": " close:locals"}
+{"delta": "\n        if ("}
+{"delta": "s[left]"}
+{"delta": " != s[right"}
+{"delta": "]) {      //"}
+{"delta": "@ @guide ["}
+{"delta": "比對#"}
+{"delta": "red"}
+{"delta": "] s[left"}
+{"delta": "]={s["}
+{"delta": "left]} s["}
+{"delta": "right]={s"}
+{"delta": "[right]} @"}
+{"delta": "tts [next"}
+{"delta": "] 比對第"}
+{"delta": " {left}"}
+{"delta": " 個字元和"}
+{"delta": "第 {right}"}
+{"delta": " 個字元"}
+{"delta": "，"}
+{"delta": "看是"}
+{"delta": "否相同 |"}
+{"delta": " @2 [next"}
+{"delta": "] s[left"}
+{"delta": "]={s["}
+{"delta": "left]} s["}
+{"delta": "right]={s"}
+{"delta": "[right]}，"}
+{"delta": "兩"}
+{"delta": "端"}
+{"delta": "字元不同"}
+{"delta": "，"}
+{"delta": "直接回傳"}
+{"delta": " false @layout sidebar"}
+{"delta": ":50 open"}
+{"delta": ":callgraph,"}
+{"delta": "container close:loc"}
+{"delta": "als\n            return"}
+{"delta": " false;   //"}
+{"delta": "@ @guide ["}
+{"delta": "回傳#"}
+{"delta": "red] result"}
+{"delta": " ←"}
+{"delta": " false @tt"}
+{"delta": "s [next]"}
+{"delta": " 兩端字"}
+{"delta": "元不同"}
+{"delta": "，這"}
+{"delta": "不是回文，"}
+{"delta": "回傳 false"}
+{"delta": " @layout sidebar:"}
+{"delta": "40 open:"}
+{"delta": "callgraph close"}
+{"delta": ":container"}
+{"delta": "\n        }\n"}
+{"delta": "        left++;    "}
+{"delta": " //@ @guide"}
+{"delta": " ["}
+{"delta": "縮小"}
+{"delta": "範圍"}
+{"delta": "#green] left"}
+{"delta": "={left} right"}
+{"delta": "={right} @"}
+{"delta": "tts [next"}
+{"delta": "] 字元"}
+{"delta": "相同，left"}
+{"delta": " 往右移"}
+{"delta": "一格"}
+{"delta": "，"}
+{"delta": "right 往左"}
+{"delta": "移一格，"}
+{"delta": "繼續往"}
+{"delta": "中"}
+{"delta": "間比對 |"}
+{"delta": " @2 [next"}
+{"delta": "] left={left"}
+{"delta": "} right={right"}
+{"delta": "}，繼續"}
+{"delta": "往"}
+{"delta": "中間收"}
+{"delta": "縮 @layout"}
+{"delta": " sidebar:50"}
+{"delta": " open:callgraph"}
+{"delta": ",container close:"}
+{"delta": "locals\n       "}
+{"delta": " right--;   "}
+{"delta": " //@ @guide"}
+{"delta": " [縮小"}
+{"delta": "範圍"}
+{"delta": "#green] left"}
+{"delta": "={left} right"}
+{"delta": "={right} @"}
+{"delta": "tts [next"}
+{"delta": "] right 往"}
+{"delta": "左移一格"}
+{"delta": " @layout sidebar:"}
+{"delta": "50 open:"}
+{"delta": "callgraph,container"}
+{"delta": " close:locals"}
+{"delta": "\n    }\n   "}
+{"delta": " return"}
+{"delta": " true;   "}
+{"delta": " //@ @guide"}
+{"delta": " [回傳"}
+{"delta": "#green] result"}
+{"delta": " ← true @tt"}
+{"delta": "s [next]"}
+{"delta": " 迴圈"}
+{"delta": "結束都"}
+{"delta": "沒"}
+{"delta": "找到不同的"}
+{"delta": "字元，這"}
+{"delta": "是回文，"}
+{"delta": "回傳 true"}
+{"delta": " @layout sidebar:"}
+{"delta": "40 open:"}
+{"delta": "callgraph close:"}
+{"delta": "container\n}\n\nint"}
+{"delta": " main() {\n   "}
+{"delta": " string s;      "}
+{"delta": " //@ @guide"}
+{"delta": " [讀取"}
+{"delta": "#"}
+{"delta": "blue] s={"}
+{"delta": "s} @tt"}
+{"delta": "s [continue"}
+{"delta": "] 讀"}
+{"delta": "入"}
+{"delta": "一個字"}
+{"delta": "串 @"}
+{"delta": "layout sidebar:4"}
+{"delta": "0 open:call"}
+{"delta": "graph close:container"}
+{"delta": "\n    while ("}
+{"delta": "cin >> s)"}
+{"delta": " {      //@"}
+{"delta": " @guide ["}
+{"delta": "讀取#blue"}
+{"delta": "] s={s"}
+{"delta": "} @tts"}
+{"delta": " [next] "}
+{"delta": "讀入字"}
+{"delta": "串 s={"}
+{"delta": "s}，"}
+{"delta": "準備判"}
+{"delta": "斷是否"}
+{"delta": "為回文 |"}
+{"delta": " @2 [next"}
+{"delta": "] 讀"}
+{"delta": "入下一個"}
+{"delta": "字串 s"}
+{"delta": "={s} @"}
+{"delta": "layout sidebar:4"}
+{"delta": "0 open:call"}
+{"delta": "graph close:container"}
+{"delta": "\n        if ("}
+{"delta": "isPalindrome(s"}
+{"delta": ")) cout << \""}
+{"delta": "Yes\" << endl"}
+{"delta": ";   //@"}
+{"delta": " @guide [判"}
+{"delta": "斷#blue"}
+{"delta": "] s={s"}
+{"delta": "} @tts"}
+{"delta": " [step-in]"}
+{"delta": " 呼叫"}
+{"delta": " isPalindrome(s"}
+{"delta": ")，看"}
+{"delta": "看 s"}
+{"delta": "={s} "}
+{"delta": "是不是回文 |"}
+{"delta": " @2 [step"}
+{"delta": "-in]"}
+{"delta": " 再次呼"}
+{"delta": "叫 isPalindrome"}
+{"delta": "(s)，s"}
+{"delta": "={s} @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:call"}
+{"delta": "graph,container close"}
+{"delta": ":locals\n"}
+{"delta": "        else cout <"}
+{"delta": "< \"No\" <"}
+{"delta": "< endl;   "}
+{"delta": " //@ @guide"}
+{"delta": " [判斷"}
+{"delta": "#blue] s"}
+{"delta": "={s} @"}
+{"delta": "tts [next"}
+{"delta": "] s={s"}
+{"delta": "} 不是回"}
+{"delta": "文，輸"}
+{"delta": "出 No @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:callgraph"}
+{"delta": " close:container\n"}
+{"delta": "    }\n    return"}
+{"delta": " 0;  "}
+{"delta": " //@ @guide"}
+{"delta": " [結束]"}
+{"delta": " @tts ["}
+{"delta": "continue] "}
+{"delta": "所有輸入"}
+{"delta": "處"}
+{"delta": "理完畢"}
+{"delta": "，程式結"}
+{"delta": "束 @layout sidebar"}
+{"delta": ":4"}
+{"delta": "0 open:call"}
+{"delta": "graph close:container"}
+{"delta": "\n}"}
+{"done": true, "code": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nbool isPalindrome(string s) {\n    int left = 0;         //@ @guide [初始化#blue] left={left} right={right} @tts [next] 進入 isPalindrome，先把 left 設為 0，right 設為字串長度減一 @layout sidebar:50 open:callgraph,container close:locals\n    int right = s.length() - 1;   //@ @guide [初始化#blue] left={left} right={right} @tts [next] right 現在等於字串長度減一，也就是最後一個字元的索引 @layout sidebar:50 open:callgraph,container close:locals\n    \n    while (left < right) {      //@ @guide [迴圈條件#orange] left={left} right={right} @tts [next] 只要 left 小於 right，就繼續比對兩端字元 | @2 [next] left={left} right={right}，這一輪還要繼續比對 | @5 [continue] left 已經不小於 right，迴圈結束 @layout sidebar:50 open:callgraph,container close:locals\n        if (s[left] != s[right]) {      //@ @guide [比對#red] s[left]={s[left]} s[right]={s[right]} @tts [next] 比對第 {left} 個字元和第 {right} 個字元，看是否相同 | @2 [next] s[left]={s[left]} s[right]={s[right]}，兩端字元不同，直接回傳 false @layout sidebar:50 open:callgraph,container close:locals\n            return false;   //@ @guide [回傳#red] result ← false @tts [next] 兩端字元不同，這不是回文，回傳 false @layout sidebar:40 open:callgraph close:container\n        }\n        left++;     //@ @guide [縮小範圍#green] left={left} right={right} @tts [next] 字元相同，left 往右移一格，right 往左移一格，繼續往中間比對 | @2 [next] left={left} right={right}，繼續往中間收縮 @layout sidebar:50 open:callgraph,container close:locals\n        right--;    //@ @guide [縮小範圍#green] left={left} right={right} @tts [next] right 往左移一格 @layout sidebar:50 open:callgraph,container close:locals\n    }\n    return true;    //@ @guide [回傳#green] result ← true @tts [next] 迴圈結束都沒找到不同的字元，這是回文，回傳 true @layout sidebar:40 open:callgraph close:container\n}\n\nint main() {\n    string s;       //@ @guide [讀取#blue] s={s} @tts [continue] 讀入一個字串 @layout sidebar:40 open:callgraph close:container\n    while (cin >> s) {      //@ @guide [讀取#blue] s={s} @tts [next] 讀入字串 s={s}，準備判斷是否為回文 | @2 [next] 讀入下一個字串 s={s} @layout sidebar:40 open:callgraph close:container\n        if (isPalindrome(s)) cout << \"Yes\" << endl;   //@ @guide [判斷#blue] s={s} @tts [step-in] 呼叫 isPalindrome(s)，看看 s={s} 是不是回文 | @2 [step-in] 再次呼叫 isPalindrome(s)，s={s} @layout sidebar:50 open:callgraph,container close:locals\n        else cout << \"No\" << endl;    //@ @guide [判斷#blue] s={s} @tts [next] s={s} 不是回文，輸出 No @layout sidebar:40 open:callgraph close:container\n    }\n    return 0;   //@ @guide [結束] @tts [continue] 所有輸入處理完畢，程式結束 @layout sidebar:40 open:callgraph close:container\n}", "warnings": [], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": [{"line": 22, "why": "[continue] 之後的落腳行"}]}

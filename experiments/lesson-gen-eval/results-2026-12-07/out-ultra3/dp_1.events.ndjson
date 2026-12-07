@@ -1,0 +1,115 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include <vector"}
+{"delta": ">\n\nint main() {\n   "}
+{"delta": " std::vector<std::vector"}
+{"delta": "<int>> table(4,"}
+{"delta": " std::vector<int>(7"}
+{"delta": ", 0));  //"}
+{"delta": "@ @guide 宣告"}
+{"delta": " "}
+{"delta": "4 列 7 行"}
+{"delta": "的表"}
+{"delta": "格"}
+{"delta": "，全部"}
+{"delta": "先"}
+{"delta": "填 0\\n"}
+{"delta": "{table} @tts ["}
+{"delta": "next] 我們先"}
+{"delta": "開"}
+{"delta": "一張 4 列"}
+{"delta": " 7 行的表格"}
+{"delta": "，所有"}
+{"delta": "格"}
+{"delta": "子先填 0"}
+{"delta": " @layout sidebar:55"}
+{"delta": " open:container\n    for"}
+{"delta": " (int i = 1"}
+{"delta": "; i <= 3;"}
+{"delta": " ++i) {  //"}
+{"delta": "@ @guide 外層"}
+{"delta": "迴圈：一列"}
+{"delta": "一列往下填"}
+{"delta": " @tts [next]"}
+{"delta": " 開始一列一列"}
+{"delta": "填 |"}
+{"delta": " @2 [next] "}
+{"delta": "這一列填完"}
+{"delta": "了，看還有"}
+{"delta": "沒有下一列"}
+{"delta": " @layout sidebar:55"}
+{"delta": " open:container\n       "}
+{"delta": " for"}
+{"delta": " (int w = 0"}
+{"delta": "; w <= 6;"}
+{"delta": " ++w) {  //"}
+{"delta": "@ @guide "}
+{"delta": "內層迴圈"}
+{"delta": "：同"}
+{"delta": "一列內"}
+{"delta": "一"}
+{"delta": "格"}
+{"delta": "一格往右填"}
+{"delta": " @tts [next]"}
+{"delta": " 這"}
+{"delta": "一列"}
+{"delta": "裡，一格一格"}
+{"delta": "往右填 | @"}
+{"delta": "2 [next] 這"}
+{"delta": "一格填完了"}
+{"delta": "，看還有"}
+{"delta": "沒有下一格 @"}
+{"delta": "layout sidebar:55 open"}
+{"delta": ":container\n            int value"}
+{"delta": " = i * 10"}
+{"delta": " + w;  //@"}
+{"delta": " @guide 這一"}
+{"delta": "格的值 = {"}
+{"delta": "i} ×"}
+{"delta": " 10 + {w"}
+{"delta": "} = {value} @"}
+{"delta": "tts [next] 第"}
+{"delta": " {i} 列第"}
+{"delta": " {w} 行"}
+{"delta": "，"}
+{"delta": "值是 {"}
+{"delta": "i} "}
+{"delta": "乘 10 加"}
+{"delta": " {w} "}
+{"delta": "等於 {value}\n           "}
+{"delta": " table[i][w] ="}
+{"delta": " value;  //@ @"}
+{"delta": "guide {table[i][w"}
+{"delta": "]:lightblue} "}
+{"delta": "寫進"}
+{"delta": "表格 @tt"}
+{"delta": "s [next]"}
+{"delta": " 把 {value}"}
+{"delta": " 填進"}
+{"delta": "第"}
+{"delta": " {i} 列第"}
+{"delta": " {w} 行 @"}
+{"delta": "layout pop:table:"}
+{"delta": "lightblue\n        }\n   "}
+{"delta": " }\n    int corner = table"}
+{"delta": "[3][6]; "}
+{"delta": " //@ @guide 右"}
+{"delta": "下角的"}
+{"delta": "值 = {cor"}
+{"delta": "ner} @tts ["}
+{"delta": "next] 最後看"}
+{"delta": "右下角 table"}
+{"delta": "[3][6]，值"}
+{"delta": "是 {corner}\n   "}
+{"delta": " std::cout << corner <"}
+{"delta": "< \"\\n\";  //@"}
+{"delta": " @guide"}
+{"delta": " 輸出 {"}
+{"delta": "corner} @tts"}
+{"delta": " [continue"}
+{"delta": "] "}
+{"delta": "印出答案"}
+{"delta": " {"}
+{"delta": "corner}，"}
+{"delta": "程式結束\n   "}
+{"delta": " return 0;\n}"}
+{"done": true, "code": "// 教案：DP 課 ②——兩層迴圈把一張表填滿\n// 跟第 ① 課比只多一件事：格子從一列變成一張表，所以編號要兩個（列 i、行 w）。\n// 這張表的大小（4 列 7 行）和第 ③ 課的背包表一模一樣，中間的公式故意寫得很笨。\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<std::vector<int>> table(4, std::vector<int>(7, 0));  //@ @guide 宣告 4 列 7 行的表格，全部先填 0\\n{table} @tts [next] 我們先開一張 4 列 7 行的表格，所有格子先填 0 @layout sidebar:55 open:container\n    for (int i = 1; i <= 3; ++i) {  //@ @tts [next] 開始一列一列填 | @2 [next] 這一列填完了，看還有沒有下一列 @layout sidebar:55 open:container\n        for (int w = 0; w <= 6; ++w) {  //@ @tts [next] 這一列裡，一格一格往右填 | @2 [next] 這一格填完了，看還有沒有下一格 @layout sidebar:55 open:container\n            int value = i * 10 + w;  //@ @guide 這一格的值 = {i} × 10 + {w} = {value} @tts [next] 第 {i} 列第 {w} 行，值是 {i} 乘 10 加 {w} 等於 {value}\n            table[i][w] = value;  //@ @guide {table[i][w]:lightblue} 寫進表格 @tts [next] 把 {value} 填進第 {i} 列第 {w} 行 @layout pop:table:lightblue\n        }\n    }\n    int corner = table[3][6];  //@ @guide 右下角的值 = {corner} @tts [next] 最後看右下角 table[3][6]，值是 {corner}\n    std::cout << corner << \"\\n\";  //@ @guide 輸出 {corner} @tts [continue] 印出答案 {corner}，程式結束\n    return 0;\n}", "warnings": ["模型刪掉了 3 行 // 註解或空行，已放回原位", "沒有呼叫圖的程式，已移除 2 行純敘述的 @guide（敘述請放 @tts）"], "repaired": false, "prose_guides_dropped": 2, "comments_restored": 3, "breakpoints": []}

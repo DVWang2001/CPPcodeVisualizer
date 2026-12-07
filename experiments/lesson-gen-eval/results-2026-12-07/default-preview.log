@@ -1,0 +1,3 @@
+start 2026-12-07T23:38:42+00:00 model= reps=1 tasks=all image=iris-preview:lessongen-model b46cc8661642
+done 6
+EXIT=0 2026-12-07T23:39:03+00:00

@@ -3,7 +3,7 @@ export type LessonCfg = { preset: string; baseUrl: string; model: string; apiKey
 export const PRESETS: Record<string, { baseUrl: string; model: string }> = {
   // NVIDIA 是預設，也是唯一能用伺服器金鑰的一家（見 lesson_gen.ENV_KEY_BASE_URLS）。
   // 其他家仍然可選，但要自己在面板填 key——伺服器的金鑰不會送去別家。
-  nvidia: { baseUrl: "https://integrate.api.nvidia.com/v1", model: "deepseek-ai/deepseek-v4.1-flash" },
+  nvidia: { baseUrl: "https://integrate.api.nvidia.com/v1", model: "nvidia/nemotron-3.5-super-vl-120b-a12b" },
   zen: { baseUrl: "https://opencode.ai/zen/v1", model: "big-pickle" },
   mistral: { baseUrl: "https://api.mistral.ai/v1", model: "mistral-small-latest" },
   // Google AI Studio 的 OpenAI 相容端點（後端會接上 /chat/completions，所以不含尾斜線）。
@@ -13,6 +13,16 @@ export const PRESETS: Record<string, { baseUrl: string; model: string }> = {
 };
 
 const LS_KEY = "gdbgui_lesson_ai_config";
+
+/**
+ * NVIDIA 目錄已經下架的舊預設模型。改過面板的人會把整份設定（含模型）存進 localStorage，
+ * 預設換了他們也還在用舊的，每次生成都拿到 410；讀設定時換成現在的預設。
+ */
+const RETIRED_NVIDIA_MODELS = new Set([
+  "meta/llama-3.3-70b-instruct",
+  "deepseek-ai/deepseek-v4-flash-0731",
+  "deepseek-ai/deepseek-v4.1-flash",
+]);
 
 export function defaultCfg(): LessonCfg {
   return { preset: "nvidia", ...PRESETS.nvidia, apiKey: "" };
@@ -26,7 +36,13 @@ export function applyPreset(cfg: LessonCfg, preset: string): LessonCfg {
 export function loadCfg(): LessonCfg {
   try {
     const raw = JSON.parse(localStorage.getItem(LS_KEY) || "null");
-    if (raw && typeof raw === "object") return { ...defaultCfg(), ...raw };
+    if (raw && typeof raw === "object") {
+      const cfg = { ...defaultCfg(), ...raw };
+      if (cfg.baseUrl === PRESETS.nvidia.baseUrl && RETIRED_NVIDIA_MODELS.has(cfg.model)) {
+        cfg.model = PRESETS.nvidia.model;
+      }
+      return cfg;
+    }
   } catch (e) {
     /* 壞資料回預設 */
   }

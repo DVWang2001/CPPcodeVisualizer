@@ -10,14 +10,19 @@ from urllib.parse import urlsplit
 #
 #   * OpenCode Zen 的 big-pickle：穩定 1 token/秒，一份教案推估 80 分鐘。而且那把
 #     key 只授權它一個模型（帶 key 查 /models 回 1 個、不帶 key 回 70 個）。
-#   * NVIDIA 的 deepseek-v4-flash（舊名，已下架；現行為 v4.1-flash）：每次請求約 68 秒固定開銷，之後約 29 tok/s
+#   * NVIDIA 的 deepseek-v4-flash（舊名，已下架；後繼的 v4.1-flash 也在 2026-11-16 下架，之後一律回 410）：
+#     每次請求約 68 秒固定開銷，之後約 29 tok/s
 #     （13 tokens 要 69.5s、800 tokens 要 97.4s——多的 787 個只花 28 秒）。
 #     一份 5000 token 的教案因此約 4 分鐘，落在下面的 timeout 內。
+#   * NVIDIA 的 nemotron-3.5-super-vl-120b-a12b（2026-12-07 起的預設）：端到端評測
+#     （run_route_eval.py，6 題 × 3 次）18/18 通過 G 門檻、S 平均 82.6、平均 8 秒；同場比較的
+#     nemotron-3-ultra 與 nemotron-3.5-lightning 各有 3 份改了行數被拒，glm-5.3-flash 的思考關不掉、
+#     寫不出程式，kimi-k3.1-pro 多半回 503。數據在 experiments/lesson-gen-eval/results-2026-12-07/。
 #
-# 注意 meta/llama-3.3-70b-instruct（本專案原本的預設）已經從 NVIDIA 目錄下架，
+# 注意 meta/llama-3.3-70b-instruct（本專案原本的預設）與 deepseek 系列都已經從 NVIDIA 目錄下架，
 # 換模型前先打 /v1/models 確認它還在。
 DEFAULT_BASE_URL = "https://integrate.api.nvidia.com/v1"
-DEFAULT_MODEL = "deepseek-ai/deepseek-v4.1-flash"
+DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 MAX_SOURCE_BYTES = 100 * 1024
 
 # base_url 主機白名單（防 SSRF）：只允許連到這些主機，擋掉任意/內部網址

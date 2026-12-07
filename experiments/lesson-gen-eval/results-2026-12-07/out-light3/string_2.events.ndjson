@@ -1,0 +1,417 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <string"}
+{"delta": ">\n#include "}
+{"delta": "<algorithm>\nusing"}
+{"delta": " namespace std;\n\n"}
+{"delta": "bool isPal"}
+{"delta": "indrome(string s"}
+{"delta": ") {\n   "}
+{"delta": " int left ="}
+{"delta": " 0;"}
+{"delta": "        "}
+{"delta": " //@ @"}
+{"delta": "guide 宣"}
+{"delta": "告 left"}
+{"delta": "={"}
+{"delta": "left"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 宣"}
+{"delta": "告"}
+{"delta": "變數 left"}
+{"delta": "，初值"}
+{"delta": "是"}
+{"delta": " 0\n"}
+{"delta": "    int right"}
+{"delta": " = s.length"}
+{"delta": "() - "}
+{"delta": "1; "}
+{"delta": " //@ @"}
+{"delta": "guide 宣"}
+{"delta": "告 right={"}
+{"delta": "right} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "宣告"}
+{"delta": "變數 right"}
+{"delta": "，初值"}
+{"delta": "是 s.length"}
+{"delta": "()-"}
+{"delta": "1\n"}
+{"delta": "    "}
+{"delta": "\n    while"}
+{"delta": " (left "}
+{"delta": "< right) {"}
+{"delta": "  //@"}
+{"delta": " @guide "}
+{"delta": "迴圈條"}
+{"delta": "件 left"}
+{"delta": "={left}"}
+{"delta": " < right={"}
+{"delta": "right} @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 檢查"}
+{"delta": "迴圈條"}
+{"delta": "件，left"}
+{"delta": "={left}，"}
+{"delta": "right"}
+{"delta": "={right}\n"}
+{"delta": "       "}
+{"delta": " if (s"}
+{"delta": "[left]"}
+{"delta": " != s["}
+{"delta": "right]) {"}
+{"delta": "  //@"}
+{"delta": " @guide"}
+{"delta": " 檢查"}
+{"delta": "字"}
+{"delta": "元 s"}
+{"delta": "[left]"}
+{"delta": "={s["}
+{"delta": "left]}"}
+{"delta": " 與 s["}
+{"delta": "right]={"}
+{"delta": "s[right"}
+{"delta": "]} @tt"}
+{"delta": "s [next"}
+{"delta": "]"}
+{"delta": " 檢查 s"}
+{"delta": "[left]"}
+{"delta": " 與 s"}
+{"delta": "[right]"}
+{"delta": " 是否相"}
+{"delta": "等\n           "}
+{"delta": " return"}
+{"delta": " false; "}
+{"delta": " //@ @"}
+{"delta": "guide 回"}
+{"delta": "傳 false"}
+{"delta": " @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "字"}
+{"delta": "元不相"}
+{"delta": "等，回"}
+{"delta": "傳 false"}
+{"delta": "\n        }\n"}
+{"delta": "        left++;"}
+{"delta": "  //@"}
+{"delta": " @guide "}
+{"delta": "遞增"}
+{"delta": " left={left"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] left"}
+{"delta": " "}
+{"delta": "遞增"}
+{"delta": "\n"}
+{"delta": "        right--"}
+{"delta": ";  //"}
+{"delta": "@ @guide"}
+{"delta": " 遞"}
+{"delta": "減 right={"}
+{"delta": "right} @"}
+{"delta": "tts ["}
+{"delta": "next] right"}
+{"delta": " 遞"}
+{"delta": "減\n   "}
+{"delta": " }\n    return"}
+{"delta": " true; "}
+{"delta": " //@ @"}
+{"delta": "guide 回"}
+{"delta": "傳 true"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 經"}
+{"delta": "過"}
+{"delta": "檢查全部"}
+{"delta": "字"}
+{"delta": "元，回"}
+{"delta": "傳 true"}
+{"delta": "\n}\n\nint"}
+{"delta": " main() {\n"}
+{"delta": "    string s"}
+{"delta": ";  //"}
+{"delta": "@ @guide"}
+{"delta": " 宣告"}
+{"delta": " string s @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "宣告"}
+{"delta": "變數 s"}
+{"delta": " @"}
+{"delta": "layout"}
+{"delta": " sidebar:5"}
+{"delta": "0 open:"}
+{"delta": "container\n   "}
+{"delta": " while (cin"}
+{"delta": " >> s)"}
+{"delta": " {  //"}
+{"delta": "@ @tt"}
+{"delta": "s [continue"}
+{"delta": "] @"}
+{"delta": "layout sidebar:"}
+{"delta": "4"}
+{"delta": "0 open:"}
+{"delta": "container\n       "}
+{"delta": " if (is"}
+{"delta": "Palindrome(s"}
+{"delta": ")) { "}
+{"delta": " //@ @"}
+{"delta": "guide"}
+{"delta": " 呼叫"}
+{"delta": " isPalindrome"}
+{"delta": "(s) @"}
+{"delta": "tts ["}
+{"delta": "step-in]"}
+{"delta": " "}
+{"delta": "步入 is"}
+{"delta": "Palindrome"}
+{"delta": " 函式 @"}
+{"delta": "layout sidebar:"}
+{"delta": "50 open"}
+{"delta": ":call"}
+{"delta": "graph,container"}
+{"delta": "\n           "}
+{"delta": " cout << \""}
+{"delta": "Yes\" <"}
+{"delta": "< endl; "}
+{"delta": " //@ @"}
+{"delta": "guide"}
+{"delta": " 輸出"}
+{"delta": " Yes @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 輸出"}
+{"delta": " Yes\n       "}
+{"delta": " } else {"}
+{"delta": "  //@"}
+{"delta": " @guide"}
+{"delta": " 輸出"}
+{"delta": " No @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 輸出"}
+{"delta": " No\n           "}
+{"delta": " cout << \""}
+{"delta": "No\" <"}
+{"delta": "< endl;\n"}
+{"delta": "        }\n   "}
+{"delta": " }\n    return"}
+{"delta": " 0;"}
+{"delta": "  //@"}
+{"delta": " @guide"}
+{"delta": " 回"}
+{"delta": "傳 0"}
+{"delta": " @tts"}
+{"delta": " [continue]"}
+{"delta": " 程式"}
+{"delta": "結束 @"}
+{"delta": "layout"}
+{"delta": " sidebar:6"}
+{"delta": "0 open:"}
+{"delta": "watch_table\n"}
+{"delta": "}"}
+{"status": "檢查發現 1 個問題，自動修正一輪…"}
+{"reset": true}
+{"delta": "#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <string"}
+{"delta": ">\n#include "}
+{"delta": "<algorithm>\nusing"}
+{"delta": " namespace std;\n\n"}
+{"delta": "bool isPal"}
+{"delta": "indrome(string s"}
+{"delta": ") {\n   "}
+{"delta": " int left ="}
+{"delta": " 0;"}
+{"delta": "         //@"}
+{"delta": " @guide"}
+{"delta": " 宣告"}
+{"delta": " left={left"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] 宣"}
+{"delta": "告變"}
+{"delta": "數 left，"}
+{"delta": "初值是"}
+{"delta": " 0\n"}
+{"delta": "    int right"}
+{"delta": " = s.length"}
+{"delta": "() - "}
+{"delta": "1; "}
+{"delta": " //@ @"}
+{"delta": "guide 宣"}
+{"delta": "告 right={"}
+{"delta": "right} @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "宣告"}
+{"delta": "變數 right"}
+{"delta": "，初值"}
+{"delta": "是 s.length"}
+{"delta": "()-1\n"}
+{"delta": "    \n   "}
+{"delta": " while (left"}
+{"delta": " < right)"}
+{"delta": " {  //"}
+{"delta": "@ @guide"}
+{"delta": " 迴"}
+{"delta": "圈條件"}
+{"delta": " left={left"}
+{"delta": "} < right"}
+{"delta": "={right}"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 檢"}
+{"delta": "查迴"}
+{"delta": "圈條件"}
+{"delta": "，left={"}
+{"delta": "left}，right"}
+{"delta": "={right}\n"}
+{"delta": "        if ("}
+{"delta": "s[left"}
+{"delta": "] != s"}
+{"delta": "[right])"}
+{"delta": " {  //"}
+{"delta": "@ @guide"}
+{"delta": " 檢"}
+{"delta": "查字元"}
+{"delta": " s[left"}
+{"delta": "]={s"}
+{"delta": "[left]}"}
+{"delta": " 與 s"}
+{"delta": "[right]"}
+{"delta": "={s["}
+{"delta": "right]} @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 檢查"}
+{"delta": " s[left"}
+{"delta": "] 與"}
+{"delta": " s[right"}
+{"delta": "] 是否"}
+{"delta": "相等\n"}
+{"delta": "            return false"}
+{"delta": ";  //"}
+{"delta": "@ @guide"}
+{"delta": " 回"}
+{"delta": "傳 false @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "字元不"}
+{"delta": "相等，"}
+{"delta": "回傳"}
+{"delta": " false\n       "}
+{"delta": " }\n        left"}
+{"delta": "++;  //"}
+{"delta": "@ @guide"}
+{"delta": " 遞"}
+{"delta": "增 left={"}
+{"delta": "left} @"}
+{"delta": "tts ["}
+{"delta": "next] left"}
+{"delta": " 遞"}
+{"delta": "增\n       "}
+{"delta": " right--;"}
+{"delta": "  //@"}
+{"delta": " @guide "}
+{"delta": "遞減"}
+{"delta": " right={right"}
+{"delta": "} @tt"}
+{"delta": "s [next"}
+{"delta": "] right "}
+{"delta": "遞減"}
+{"delta": "\n    }\n"}
+{"delta": "    return true"}
+{"delta": ";  //"}
+{"delta": "@ @guide"}
+{"delta": " 回"}
+{"delta": "傳 true @"}
+{"delta": "tts ["}
+{"delta": "next] "}
+{"delta": "經過"}
+{"delta": "檢查全部"}
+{"delta": "字元，"}
+{"delta": "回傳"}
+{"delta": " true\n}\n\n"}
+{"delta": "int main()"}
+{"delta": " {\n    string"}
+{"delta": " s; "}
+{"delta": " //@ @"}
+{"delta": "guide 宣"}
+{"delta": "告 string s"}
+{"delta": " @tts"}
+{"delta": " [next]"}
+{"delta": " 宣告"}
+{"delta": "變數"}
+{"delta": " s @layout"}
+{"delta": " sidebar:5"}
+{"delta": "0 open:"}
+{"delta": "container\n   "}
+{"delta": " while (cin"}
+{"delta": " >> s)"}
+{"delta": " {  //"}
+{"delta": "@ @tt"}
+{"delta": "s [continue"}
+{"delta": "] @layout"}
+{"delta": " sidebar:4"}
+{"delta": "0 open:"}
+{"delta": "container\n       "}
+{"delta": " if (is"}
+{"delta": "Palindrome(s"}
+{"delta": ")) { "}
+{"delta": " //@ @"}
+{"delta": "guide"}
+{"delta": " 呼叫 is"}
+{"delta": "Palindrome(s"}
+{"delta": ") @tt"}
+{"delta": "s [step"}
+{"delta": "-in] "}
+{"delta": "步入 is"}
+{"delta": "Palindrome"}
+{"delta": " 函式 @"}
+{"delta": "layout sidebar:"}
+{"delta": "50 open"}
+{"delta": ":callgraph"}
+{"delta": ",container\n"}
+{"delta": "            cout <"}
+{"delta": "< \"Yes\""}
+{"delta": " << endl;"}
+{"delta": "  //@"}
+{"delta": " @guide"}
+{"delta": " 輸"}
+{"delta": "出 Yes @"}
+{"delta": "tts ["}
+{"delta": "next]"}
+{"delta": " 輸出"}
+{"delta": " Yes\n       "}
+{"delta": " } else {"}
+{"delta": "  //@"}
+{"delta": " @guide"}
+{"delta": " 輸出"}
+{"delta": " No @tt"}
+{"delta": "s [next"}
+{"delta": "]"}
+{"delta": " 輸出 No"}
+{"delta": "\n            cout"}
+{"delta": " << \"No"}
+{"delta": "\" << endl"}
+{"delta": ";\n        }\n"}
+{"delta": "    }\n   "}
+{"delta": " return 0"}
+{"delta": ";  //"}
+{"delta": "@ @guide"}
+{"delta": " 回"}
+{"delta": "傳 0"}
+{"delta": " @tts"}
+{"delta": " [continue]"}
+{"delta": " 程式"}
+{"delta": "結束 @"}
+{"delta": "layout sidebar:"}
+{"delta": "60 open"}
+{"delta": ":watch_table"}
+{"delta": "\n}"}
+{"error": "模型改變了行數（原 27 行、輸出 30 行），已拒絕"}

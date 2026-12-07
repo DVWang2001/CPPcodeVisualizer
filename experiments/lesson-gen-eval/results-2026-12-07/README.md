@@ -1,0 +1,67 @@
+# AI 教案生成：換掉已下架的預設模型（2026-12-07）
+
+原預設 `deepseek-ai/deepseek-v4.1-flash` 在 2026-11-16 下架，NVIDIA 端點對它一律回 410
+（`"The model 'deepseek-ai/deepseek-v4.1-flash' has reached its end of life on 2026-11-16T08:00:00Z"`）。
+這一輪在正式機（lab-david）上比較 NVIDIA 目錄裡還在的模型，選出新的預設。
+
+## 做法
+
+1. `GET https://integrate.api.nvidia.com/v1/models`：目錄剩 32 個模型，沒有任何 deepseek。
+2. 小探測（`nv_probe.py`，結果 `nvprobe.log`）：每個候選送一題一句話的中文問答，帶路由同樣的
+   `chat_template_kwargs.thinking=false`，看能不能用、要多久、思考關不關得掉。
+3. 端到端評測：和 2026-10-26 那輪同一支 `run_route_eval.py`（真正的 `/api/generate_lesson`、
+   同樣 6 題、同一份 `scripts/score_lesson.py`），在由上線映像 `fff03ef6eff4` 開的拋棄式容器裡跑
+   （`lesson_eval.sh`；`--rm`、資料庫在容器 /tmp、3 個並行），不碰上線容器與正式資料庫。
+   伺服器金鑰從 `~/CPPcodeVisualizer/.env` 讀進環境變數，沒有寫進任何檔案或指令列。
+
+## 小探測
+
+| 模型 | 結果 |
+|---|---|
+| minimaxai/minimax-m3.1-flash | 503「content safety screening is temporarily unavailable」 |
+| z-ai/glm-5.3-flash | 200，1.4 秒，但仍有 302 字的思考（thinking=false 無效） |
+| moonshotai/kimi-k3.1-pro | 200，28.4 秒 |
+| mistralai/mistral-large-4-1t-a52b | 200，171.5 秒（一句話）；太慢，沒有進端到端 |
+| nvidia/nemotron-3-ultra-550b-a55b | 200，0.5 秒 |
+| nvidia/nemotron-3.5-super-vl-120b-a12b | 200，0.4 秒 |
+| nvidia/nemotron-3.5-lightning-30b-a3b | 200，0.4 秒 |
+| thinkingmachines/inkling-2-small | 200，18.8 秒，有思考；沒有進端到端 |
+
+## 端到端評測
+
+| 模型（輸出資料夾） | 份數 | 回傳教案 | 通過 G | 第一次就乾淨 | S 平均 | S 標準差 | 平均秒數 | 失敗原因 |
+|---|---|---|---|---|---|---|---|---|
+| **nemotron-3.5-super-vl-120b-a12b**（`out-super3`） | 18 | 18 | **18** | 11 | **82.6** | 13.0 | **8** | 無 |
+| 同上，改過預設的預覽映像、請求不指定模型（`out-default-preview`） | 6 | 5 | 5 | 4 | 85.0 | — | 8 | recursion 一份改了第 1 行（刪掉開頭註解），被路由拒絕 |
+| nemotron-3-ultra-550b-a55b（`out-ultra3`） | 18 | 15 | 14 | 11 | 80.0 | 24.7 | 20 | 3 份改了行數被拒、1 份 G3 |
+| nemotron-3-ultra-550b-a55b（`out-ultra`，第一輪） | 6 | 6 | 5 | 4 | 70.8 | 33.2 | 16 | recursion G3（停駐行缺 @tts） |
+| nemotron-3.5-lightning-30b-a3b（`out-light3`） | 18 | 15 | 14 | 8 | 78.4 | 25.3 | 6 | 3 份改了行數被拒、1 份 G3 |
+| kimi-k3.1-pro（`out-kimi`） | 6 | 1 | 1 | 1 | 75 | — | 19 | 5 份 503（閘道排隊逾時 15 秒） |
+| glm-5.3-flash（`out-glm`） | 6 | 0 | 0 | 0 | — | — | 298 | 6 份都只有思考、沒有程式碼（路由回報「輸出額度都用在思考上」） |
+| 對照：deepseek-v4.1-flash（2026-10-26，`../results-2026-10-26`） | 18 | 18 | 18 | 5 | 88.7 | 9.7 | 261 | — |
+
+super-vl-120b 各題三次的 S：dp 100/100/100、for 90/80/80、recursion 90/90/90（三次都修一輪）、
+string 70/70/70、vector 62/62/62、while 90/90/90。扣分來自 S1（for、string、while 標在不會停的行）、
+S6 覆蓋率（recursion、string、vector 各漏 1–2 行）、S3（vector 與兩次 for 在 for 行引用自己的迴圈變數）
+與 S4（string 讀資料的行有旁白）。
+
+結論：預設改為 `nvidia/nemotron-3.5-super-vl-120b-a12b`。它是唯一 18/18 都回傳教案且通過 G 門檻的候選；
+S 平均比 deepseek 低 6.1 分，平均耗時從 261 秒降到 8 秒。用改過預設的預覽映像（請求不帶模型，走 `DEFAULT_MODEL`）
+再跑一輪，6 份中 5 份通過；recursion 那份刪掉了第 1 行註解，被路由的「程式碼不得改動」檢查拒絕，使用者會看到錯誤訊息、可以重按。
+上線中的映像（`fff03ef6eff4`）不指定模型時，6 份都沒有回傳教案（看過的那一則錯誤訊息是 410；這一輪的輸出沒有保留）。
+
+## 限制
+
+1. 同 2026-10-26 那輪：6 題、每題 3 次，S 是啟發式靜態判斷，教學品質（Q）沒有量。
+2. kimi 與 glm 只跑 1 次；kimi 的結果主要反映當下的閘道負載，不是模型本身。
+3. 模型目錄與限流隨時會變；換模型前先查 `/v1/models`。
+
+## 檔案
+
+- `lesson_eval.sh`：一個模型一次端到端評測（拋棄式容器，評測程式唯讀掛入；`IMG=` 可換映像）。
+- `default-preview.log`、`out-default-preview/`：改過預設的預覽映像、請求不帶模型的那一輪。
+- `nv_probe.py`、`nvprobe.log`：小探測。
+- `*.log`：每次評測的起訖時間與映像；`out-*/`：`summary.json`、逐份 `.json`（分數）、`.cpp`（生成結果）、
+  `.events.ndjson`（完整串流事件）。`.gitignore` 排除 `*.json` 與 `*.cpp`，所以 git 裡只有 `.events.ndjson`；
+  有回傳教案的那幾份，最後一個事件含完整教案、警告與斷點，分數可以用 `scripts/score_lesson.py` 重算。
+- 評測程式 `run_eval.py`、`run_route_eval.py` 與 `scripts/score_lesson.py` 用的是 commit `6020df8e` 的版本，未修改。

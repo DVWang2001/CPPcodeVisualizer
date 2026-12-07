@@ -1,0 +1,444 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\n#include"}
+{"delta": " <algorithm>\nusing"}
+{"delta": " namespace std;\n\nvoid"}
+{"delta": " bubbleSort(vector<int"}
+{"delta": ">& arr) {\n"}
+{"delta": "    int n ="}
+{"delta": " arr.size();        "}
+{"delta": " //@ @guide"}
+{"delta": " ["}
+{"delta": "泡沫排"}
+{"delta": "序#blue]"}
+{"delta": " n={n}"}
+{"delta": " @tts ["}
+{"delta": "step"}
+{"delta": "-in] 進"}
+{"delta": "入泡"}
+{"delta": "沫排序，"}
+{"delta": "陣列長"}
+{"delta": "度是 {"}
+{"delta": "n} |"}
+{"delta": " @2 [next"}
+{"delta": "]"}
+{"delta": " 再次進入"}
+{"delta": "，n={n"}
+{"delta": "} @layout sidebar"}
+{"delta": ":55"}
+{"delta": " open:container close"}
+{"delta": ":locals\n"}
+{"delta": "    for (int"}
+{"delta": " i = 0"}
+{"delta": "; i < n"}
+{"delta": "; i++) {"}
+{"delta": "  "}
+{"delta": " //@ @guide"}
+{"delta": " 外"}
+{"delta": "層迴"}
+{"delta": "圈：第 {"}
+{"delta": "i}"}
+{"delta": " 輪 @tt"}
+{"delta": "s [next]"}
+{"delta": " 開始第 {"}
+{"delta": "i}"}
+{"delta": " 輪 | @2"}
+{"delta": " [next] "}
+{"delta": "這一輪結"}
+{"delta": "束，"}
+{"delta": "看還有"}
+{"delta": "沒有下"}
+{"delta": "一輪 @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "        for (int"}
+{"delta": " j = 0"}
+{"delta": "; j < n"}
+{"delta": " - i - "}
+{"delta": "1; j++)"}
+{"delta": " {   //@"}
+{"delta": " @"}
+{"delta": "guide 內"}
+{"delta": "層迴圈"}
+{"delta": "：比較"}
+{"delta": "第 {j}"}
+{"delta": " 與第"}
+{"delta": " {j+1"}
+{"delta": "} 格 @"}
+{"delta": "tts [next"}
+{"delta": "] 開始一"}
+{"delta": "輪比較"}
+{"delta": "，"}
+{"delta": "從"}
+{"delta": "第"}
+{"delta": " {"}
+{"delta": "j} 格"}
+{"delta": "開始 | @2"}
+{"delta": " [next] "}
+{"delta": "這一輪"}
+{"delta": "比較結"}
+{"delta": "束，看"}
+{"delta": "還有沒"}
+{"delta": "有下一輪"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container\n            if"}
+{"delta": " (arr[j]"}
+{"delta": " > arr[j +"}
+{"delta": " 1]) {"}
+{"delta": "   //@ @"}
+{"delta": "guide {"}
+{"delta": "arr[j]:"}
+{"delta": "orange}"}
+{"delta": " 與 {arr[j"}
+{"delta": "+1]:lime"}
+{"delta": "} 比大"}
+{"delta": "小 @tts"}
+{"delta": " [next] 比"}
+{"delta": "較第"}
+{"delta": " {j} "}
+{"delta": "格與第 {"}
+{"delta": "j+1}"}
+{"delta": " 格，前"}
+{"delta": "面比後面"}
+{"delta": "大嗎 |"}
+{"delta": " @2 [next"}
+{"delta": "] 比完"}
+{"delta": "，"}
+{"delta": "繼續往右"}
+{"delta": "走 @layout pop"}
+{"delta": ":arr:"}
+{"delta": "orange pop"}
+{"delta": ":arr:"}
+{"delta": "lime\n                swap"}
+{"delta": "(arr[j], arr"}
+{"delta": "[j + 1"}
+{"delta": "]);   //@"}
+{"delta": " @guide {arr"}
+{"delta": "[j]:light"}
+{"delta": "blue} {"}
+{"delta": "arr[j+"}
+{"delta": "1]:lightblue"}
+{"delta": "} 交"}
+{"delta": "換 @"}
+{"delta": "tt"}
+{"delta": "s [next]"}
+{"delta": " 前面比後"}
+{"delta": "面大，交"}
+{"delta": "換兩格"}
+{"delta": " @layout pop:"}
+{"delta": "arr:light"}
+{"delta": "blue\n            }\n"}
+{"delta": "        }\n    }\n"}
+{"delta": "}\n\nint main()"}
+{"delta": " {\n    vector<int"}
+{"delta": "> arr = {"}
+{"delta": "3, 1"}
+{"delta": ", 2};"}
+{"delta": "   //@ @"}
+{"delta": "guide {"}
+{"delta": "arr} @tt"}
+{"delta": "s [next]"}
+{"delta": " 準"}
+{"delta": "備"}
+{"delta": "陣列，"}
+{"delta": "目前內"}
+{"delta": "容是 {arr"}
+{"delta": "} @layout sidebar"}
+{"delta": ":55"}
+{"delta": " open:container\n"}
+{"delta": "    bubbleSort(arr"}
+{"delta": ");   //@"}
+{"delta": " @guide {"}
+{"delta": "arr} @tt"}
+{"delta": "s [step"}
+{"delta": "-in]"}
+{"delta": " 呼叫"}
+{"delta": "泡沫排"}
+{"delta": "序，"}
+{"delta": "讓"}
+{"delta": "陣列從"}
+{"delta": "小到大排"}
+{"delta": "好 | @2"}
+{"delta": " [next]"}
+{"delta": " 排序完成，"}
+{"delta": "回到 main @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n    cout <"}
+{"delta": "< \"排序後"}
+{"delta": "：\";   //"}
+{"delta": "@ @guide"}
+{"delta": " {arr} @"}
+{"delta": "tts [next"}
+{"delta": "] 印出"}
+{"delta": "結果"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container\n    for"}
+{"delta": " (int x :"}
+{"delta": " arr) cout <"}
+{"delta": "< x << \" \";"}
+{"delta": "   //@ @"}
+{"delta": "guide {arr}"}
+{"delta": " @tts ["}
+{"delta": "next] 逐"}
+{"delta": "一"}
+{"delta": "印出每"}
+{"delta": "個元素 |"}
+{"delta": " @2 [next"}
+{"delta": "] 印完"}
+{"delta": " @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n    cout <"}
+{"delta": "< endl;   //"}
+{"delta": "@ @guide {"}
+{"delta": "arr} @tt"}
+{"delta": "s [next]"}
+{"delta": " 換行 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n    return "}
+{"delta": "0;   //"}
+{"delta": "@ @guide {"}
+{"delta": "arr} @tt"}
+{"delta": "s [continue"}
+{"delta": "]"}
+{"delta": " 排序結"}
+{"delta": "束，程式"}
+{"delta": "執行完"}
+{"delta": "畢 @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "}"}
+{"status": "檢查發現 1 個問題，自動修正一輪…"}
+{"reset": true}
+{"delta": "//"}
+{"delta": " 教案："}
+{"delta": "泡沫排"}
+{"delta": "序（Bubble"}
+{"delta": " Sort）—— 相"}
+{"delta": "鄰兩個"}
+{"delta": "比一比，"}
+{"delta": "比錯"}
+{"delta": "順序就交"}
+{"delta": "換\n//\n//"}
+{"delta": " 核心"}
+{"delta": "動作只有一"}
+{"delta": "個：從左"}
+{"delta": "走到右，"}
+{"delta": "每次看相"}
+{"delta": "鄰兩格"}
+{"delta": "，前面比"}
+{"delta": "後面大就"}
+{"delta": "交換。\n"}
+{"delta": "// 走完"}
+{"delta": "一輪，最大"}
+{"delta": "的數字一定"}
+{"delta": "會被「推"}
+{"delta": "」到最右"}
+{"delta": "邊；走"}
+{"delta": " n 輪"}
+{"delta": "整個陣"}
+{"delta": "列就排好了"}
+{"delta": "。\n// "}
+{"delta": "陣列故意"}
+{"delta": "用 3"}
+{"delta": " 個數字，"}
+{"delta": "走一輪半"}
+{"delta": "就能看完"}
+{"delta": "一次交換"}
+{"delta": "、一次不交"}
+{"delta": "換、排"}
+{"delta": "序完成。\n#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\n#include"}
+{"delta": " <algorithm>\nusing"}
+{"delta": " namespace std;\n\nvoid"}
+{"delta": " bubbleSort(vector<int"}
+{"delta": ">& arr) {\n"}
+{"delta": "    int n ="}
+{"delta": " arr.size();        "}
+{"delta": " //@ @guide"}
+{"delta": " [泡"}
+{"delta": "沫排序#"}
+{"delta": "blue] @"}
+{"delta": "tts [step"}
+{"delta": "-in] 進"}
+{"delta": "入泡"}
+{"delta": "沫排序，"}
+{"delta": "陣列長"}
+{"delta": "度是 {n"}
+{"delta": "} | @2"}
+{"delta": " [next]"}
+{"delta": " 再次進入"}
+{"delta": "，n={n"}
+{"delta": "} @layout sidebar"}
+{"delta": ":55 open"}
+{"delta": ":container close:"}
+{"delta": "locals\n   "}
+{"delta": " for (int i"}
+{"delta": " = 0;"}
+{"delta": " i < n;"}
+{"delta": " i++) {  "}
+{"delta": " //@ @guide"}
+{"delta": " 外層"}
+{"delta": "迴圈：第"}
+{"delta": " {i}"}
+{"delta": " 輪 @tt"}
+{"delta": "s [next]"}
+{"delta": " 開始第 {"}
+{"delta": "i}"}
+{"delta": " 輪 | @2"}
+{"delta": " [next] "}
+{"delta": "這一輪結"}
+{"delta": "束，看"}
+{"delta": "還有沒"}
+{"delta": "有下一輪"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container\n        for"}
+{"delta": " (int j ="}
+{"delta": " 0; j"}
+{"delta": " < n - i"}
+{"delta": " - 1;"}
+{"delta": " j++) {  "}
+{"delta": " //@ @guide"}
+{"delta": " 內層"}
+{"delta": "迴圈："}
+{"delta": "比較第"}
+{"delta": " {j}"}
+{"delta": " 與第 {j"}
+{"delta": "+1} "}
+{"delta": "格 @tts"}
+{"delta": " [next] "}
+{"delta": "開始一輪比"}
+{"delta": "較，從"}
+{"delta": "第 {j}"}
+{"delta": " 格開始 |"}
+{"delta": " @2 [next"}
+{"delta": "] 這一"}
+{"delta": "輪比較"}
+{"delta": "結束，看"}
+{"delta": "還有"}
+{"delta": "沒有下一"}
+{"delta": "輪 @layout sidebar"}
+{"delta": ":55 open"}
+{"delta": ":container\n           "}
+{"delta": " if (arr[j"}
+{"delta": "] > arr[j"}
+{"delta": " + 1])"}
+{"delta": " {   //@"}
+{"delta": " @guide {arr"}
+{"delta": "[j]:orange}"}
+{"delta": " 與 {arr"}
+{"delta": "[j+1]:"}
+{"delta": "lime} 比大"}
+{"delta": "小 @tts"}
+{"delta": " [next] 比"}
+{"delta": "較第 {"}
+{"delta": "j} 格"}
+{"delta": "與第 {j"}
+{"delta": "+1} "}
+{"delta": "格，前面"}
+{"delta": "比後面大"}
+{"delta": "嗎 | @"}
+{"delta": "2 [next]"}
+{"delta": " 比完，"}
+{"delta": "繼續往右"}
+{"delta": "走 @layout pop"}
+{"delta": ":arr:orange"}
+{"delta": " pop:arr:"}
+{"delta": "lime\n                swap"}
+{"delta": "(arr[j], arr"}
+{"delta": "[j + 1"}
+{"delta": "]);   //@"}
+{"delta": " @guide {arr"}
+{"delta": "[j]:lightblue"}
+{"delta": "} {arr[j"}
+{"delta": "+1]:light"}
+{"delta": "blue} 交"}
+{"delta": "換 @tt"}
+{"delta": "s [next]"}
+{"delta": " 前面比後"}
+{"delta": "面大，交"}
+{"delta": "換兩格"}
+{"delta": " @layout pop:"}
+{"delta": "arr:lightblue"}
+{"delta": "\n            }\n       "}
+{"delta": " }\n    }\n}\n\n"}
+{"delta": "int main() {\n"}
+{"delta": "    vector<int>"}
+{"delta": " arr = {3"}
+{"delta": ", 1,"}
+{"delta": " 2};  "}
+{"delta": " //@ @guide"}
+{"delta": " {arr} @"}
+{"delta": "tts [next"}
+{"delta": "] 準備"}
+{"delta": "陣列，目前"}
+{"delta": "內容是 {"}
+{"delta": "arr} @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "    bubbleSort(arr"}
+{"delta": ");   //@"}
+{"delta": " @guide {arr"}
+{"delta": "} @tts"}
+{"delta": " [step-in]"}
+{"delta": " 呼叫"}
+{"delta": "泡沫"}
+{"delta": "排序，"}
+{"delta": "讓陣列"}
+{"delta": "從小到大"}
+{"delta": "排好 | @"}
+{"delta": "2 [next]"}
+{"delta": " 排序完成"}
+{"delta": "，回到 main"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container\n    cout"}
+{"delta": " << \"排序"}
+{"delta": "後：\";  "}
+{"delta": " //@ @guide"}
+{"delta": " {arr} @"}
+{"delta": "tts [next"}
+{"delta": "] 印出"}
+{"delta": "結果 @layout sidebar"}
+{"delta": ":55 open"}
+{"delta": ":container\n   "}
+{"delta": " for (int x"}
+{"delta": " : arr) cout"}
+{"delta": " << x << \""}
+{"delta": " \";   //@"}
+{"delta": " @guide {arr"}
+{"delta": "} @tts"}
+{"delta": " [next] "}
+{"delta": "逐一印出"}
+{"delta": "每個元素"}
+{"delta": " | @2 ["}
+{"delta": "next] 印"}
+{"delta": "完 @layout sidebar"}
+{"delta": ":55 open"}
+{"delta": ":container\n   "}
+{"delta": " cout << endl;"}
+{"delta": "   //@ @"}
+{"delta": "guide {arr}"}
+{"delta": " @tts ["}
+{"delta": "next] 換"}
+{"delta": "行 @layout sidebar"}
+{"delta": ":55 open"}
+{"delta": ":container\n   "}
+{"delta": " return 0;"}
+{"delta": "   //@ @"}
+{"delta": "guide {arr}"}
+{"delta": " @tts ["}
+{"delta": "continue] 排"}
+{"delta": "序結束，"}
+{"delta": "程式執"}
+{"delta": "行完畢"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container\n}"}
+{"done": true, "code": "// 教案：泡沫排序（Bubble Sort）—— 相鄰兩個比一比，比錯順序就交換\n//\n// 核心動作只有一個：從左走到右，每次看相鄰兩格，前面比後面大就交換。\n// 走完一輪，最大的數字一定會被「推」到最右邊；走 n 輪整個陣列就排好了。\n// 陣列故意用 3 個數字，走一輪半就能看完一次交換、一次不交換、排序完成。\n#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nvoid bubbleSort(vector<int>& arr) {\n    int n = arr.size();         //@ @guide [泡沫排序#blue] @tts [step-in] 進入泡沫排序，陣列長度是 | @2 [next] 再次進入， @layout sidebar:55 open:container close:locals\n    for (int i = 0; i < n; i++) {   //@ @guide 外層迴圈：第 {i} 輪 @tts [next] 開始第 {i} 輪 | @2 [next] 這一輪結束，看還有沒有下一輪 @layout sidebar:55 open:container\n        for (int j = 0; j < n - i - 1; j++) {   //@ @guide 內層迴圈：比較第 {j} 與第 {j+1} 格 @tts [next] 開始一輪比較，從第 {j} 格開始 | @2 [next] 這一輪比較結束，看還有沒有下一輪 @layout sidebar:55 open:container\n            if (arr[j] > arr[j + 1]) {   //@ @guide {arr[j]:orange} 與 {arr[j+1]:lime} 比大小 @tts [next] 比較第 {j} 格與第 {j+1} 格，前面比後面大嗎 | @2 [next] 比完，繼續往右走 @layout pop:arr:orange pop:arr:lime\n                swap(arr[j], arr[j + 1]);   //@ @guide {arr[j]:lightblue} {arr[j+1]:lightblue} 交換 @tts [next] 前面比後面大，交換兩格 @layout pop:arr:lightblue\n            }\n        }\n    }\n}\n\nint main() {\n    vector<int> arr = {3, 1, 2};   //@ @guide {arr} @tts [next] 準備陣列，目前內容是 {arr} @layout sidebar:55 open:container\n    bubbleSort(arr);   //@ @guide {arr} @tts [step-in] 呼叫泡沫排序，讓陣列從小到大排好 | @2 [next] 排序完成，回到 main @layout sidebar:55 open:container\n    cout << \"排序後：\";   //@ @guide {arr} @tts [next] 印出結果 @layout sidebar:55 open:container\n    for (int x : arr) cout << x << \" \";   //@ @guide {arr} @tts [next] 逐一印出每個元素 | @2 [next] 印完 @layout sidebar:55 open:container\n    cout << endl;   //@ @guide {arr} @tts [next] 換行 @layout sidebar:55 open:container\n    return 0;   //@ @guide {arr} @tts [continue] 排序結束，程式執行完畢 @layout sidebar:55 open:container\n}", "warnings": ["已自動移除第 12 行註解裡的 {n}（該行還沒賦值，會顯示垃圾值）"], "repaired": true, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": []}

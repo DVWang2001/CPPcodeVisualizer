@@ -1,0 +1,9 @@
+start 2026-12-07T23:18:19+00:00 model=moonshotai/kimi-k3.1-pro reps=1 tasks=all image=fff03ef6eff4
+[db] could not chmod 0600 /tmp/route-eval-fxxbc70v/gdbgui.sqlite3-shm
+Traceback (most recent call last):
+  File "/app/gdbgui/server/db.py", line 147, in _harden_db_files
+    os.chmod(path, 0o600)
+    ~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/route-eval-fxxbc70v/gdbgui.sqlite3-shm'
+done 6
+EXIT=0 2026-12-07T23:19:12+00:00

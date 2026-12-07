@@ -1,0 +1,138 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include <vector"}
+{"delta": ">\nusing namespace std;\n\nint"}
+{"delta": " main() {\n    int n"}
+{"delta": " = 6;  //"}
+{"delta": "@ @guide 宣告"}
+{"delta": " n，"}
+{"delta": "初值 {"}
+{"delta": "n} @tts ["}
+{"delta": "next] 我們宣"}
+{"delta": "告 n，初值是"}
+{"delta": " {n} @layout sidebar"}
+{"delta": ":40 open:container"}
+{"delta": "\n    vector<int> sequence"}
+{"delta": ";  //@ @guide"}
+{"delta": " 宣"}
+{"delta": "告空"}
+{"delta": "向量 sequence @"}
+{"delta": "tts [next] "}
+{"delta": "宣告一個空向"}
+{"delta": "量 sequence，"}
+{"delta": "用來記"}
+{"delta": "錄每"}
+{"delta": "一步的數值"}
+{"delta": " @layout sidebar:55"}
+{"delta": " open:container\n    sequence"}
+{"delta": ".push_back(n);  //"}
+{"delta": "@ @guide 將起"}
+{"delta": "始值 {n} 放"}
+{"delta": "入 sequence"}
+{"delta": " @tts [next"}
+{"delta": "] 先把起始"}
+{"delta": "值 {n} 放進"}
+{"delta": " sequence @layout sidebar:5"}
+{"delta": "5 open:container\n   "}
+{"delta": " while (n != 1"}
+{"delta": ") {  //@ @"}
+{"delta": "guide 迴圈條"}
+{"delta": "件：n != 1"}
+{"delta": "，"}
+{"delta": "目前 n={n}"}
+{"delta": " @tts [next]"}
+{"delta": " 進"}
+{"delta": "入迴圈，"}
+{"delta": "檢查 n 是否等"}
+{"delta": "於 1，目前 n"}
+{"delta": " 是"}
+{"delta": " {n} | @2"}
+{"delta": " [next] "}
+{"delta": "繼續下"}
+{"delta": "一圈，n"}
+{"delta": "={"}
+{"delta": "n} @"}
+{"delta": "layout sidebar:55 open"}
+{"delta": ":container\n        if ("}
+{"delta": "n % 2 == "}
+{"delta": "0) {  //@"}
+{"delta": " @guide 判斷"}
+{"delta": " n 是否為偶數"}
+{"delta": "，n"}
+{"delta": "={n} @tts"}
+{"delta": " [next] "}
+{"delta": "判斷 n 是否"}
+{"delta": "為偶數，目前"}
+{"delta": " n 是 {n} |"}
+{"delta": " @2 [next] "}
+{"delta": "判斷 n={"}
+{"delta": "n} 是"}
+{"delta": "否為偶數 @"}
+{"delta": "layout sidebar:55"}
+{"delta": " open:container\n            n"}
+{"delta": " = n / 2;"}
+{"delta": "  //@ @guide n"}
+{"delta": " "}
+{"delta": "為偶數，更新"}
+{"delta": " n"}
+{"delta": " = {"}
+{"delta": "n} @"}
+{"delta": "tts [next] n"}
+{"delta": " 是偶數，除"}
+{"delta": "以 2 變"}
+{"delta": "成 {n} @layout"}
+{"delta": " sidebar:55 open:"}
+{"delta": "container\n        } else {"}
+{"delta": "  //@ @guide"}
+{"delta": " n 為奇數 @"}
+{"delta": "tts [next] n"}
+{"delta": " 是奇數 @"}
+{"delta": "layout sidebar:55 open"}
+{"delta": ":container\n            n ="}
+{"delta": " 3 * n + "}
+{"delta": "1;  //@ @"}
+{"delta": "guide n 為奇數"}
+{"delta": "，更新 n = {n"}
+{"delta": "} @tts [next"}
+{"delta": "] n 是奇數，"}
+{"delta": "乘 "}
+{"delta": "3 加 1 "}
+{"delta": "變成 {n} @"}
+{"delta": "layout sidebar:55 open"}
+{"delta": ":container\n        }\n"}
+{"delta": "        sequence.push_back(n);"}
+{"delta": "  //@ @guide "}
+{"delta": "將新的"}
+{"delta": " n={"}
+{"delta": "n} 放"}
+{"delta": "入 sequence，"}
+{"delta": "目前"}
+{"delta": "內"}
+{"delta": "容：{sequence} @"}
+{"delta": "tts [next]"}
+{"delta": " 把新的 n={n"}
+{"delta": "} 放進 sequence，"}
+{"delta": "目前 sequence 有"}
+{"delta": " {sequence.size"}
+{"delta": "()} 個元"}
+{"delta": "素 @layout sidebar:5"}
+{"delta": "5 open:container\n   "}
+{"delta": " }\n    return"}
+{"delta": " 0;  //@"}
+{"delta": " @guide "}
+{"delta": "迴圈結束，"}
+{"delta": "sequence 完"}
+{"delta": "整內"}
+{"delta": "容：{sequence} @"}
+{"delta": "tts [continue"}
+{"delta": "] 迴圈結"}
+{"delta": "束，n "}
+{"delta": "變成 1，Coll"}
+{"delta": "atz"}
+{"delta": " 序列完成"}
+{"delta": "，sequence"}
+{"delta": " 完"}
+{"delta": "整內"}
+{"delta": "容是 {sequence} @"}
+{"delta": "layout sidebar:60 open"}
+{"delta": ":container\n}"}
+{"done": true, "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 6;  //@ @guide 宣告 n，初值 {n} @tts [next] 我們宣告 n，初值是 {n} @layout sidebar:40 open:container\n    vector<int> sequence;  //@ @tts [next] 宣告一個空向量 sequence，用來記錄每一步的數值 @layout sidebar:55 open:container\n    sequence.push_back(n);  //@ @guide 將起始值 {n} 放入 sequence @tts [next] 先把起始值 {n} 放進 sequence @layout sidebar:55 open:container\n    while (n != 1) {  //@ @guide 迴圈條件：n != 1，目前 n={n} @tts [next] 進入迴圈，檢查 n 是否等於 1，目前 n 是 {n} | @2 [next] 繼續下一圈，n={n} @layout sidebar:55 open:container\n        if (n % 2 == 0) {  //@ @guide 判斷 n 是否為偶數，n={n} @tts [next] 判斷 n 是否為偶數，目前 n 是 {n} | @2 [next] 判斷 n={n} 是否為偶數 @layout sidebar:55 open:container\n            n = n / 2;  //@ @guide n 為偶數，更新 n = {n} @tts [next] n 是偶數，除以 2 變成 {n} @layout sidebar:55 open:container\n        } else {  //@ @tts [next] n 是奇數 @layout sidebar:55 open:container\n            n = 3 * n + 1;  //@ @guide n 為奇數，更新 n = {n} @tts [next] n 是奇數，乘 3 加 1 變成 {n} @layout sidebar:55 open:container\n        }\n        sequence.push_back(n);  //@ @guide 將新的 n={n} 放入 sequence，目前內容：{sequence} @tts [next] 把新的 n={n} 放進 sequence，目前 sequence 有 {sequence.size()} 個元素 @layout sidebar:55 open:container\n    }\n    return 0;  //@ @guide 迴圈結束，sequence 完整內容：{sequence} @tts [continue] 迴圈結束，n 變成 1，Collatz 序列完成，sequence 完整內容是 {sequence} @layout sidebar:60 open:container\n}", "warnings": ["沒有呼叫圖的程式，已移除 2 行純敘述的 @guide（敘述請放 @tts）"], "repaired": false, "prose_guides_dropped": 2, "comments_restored": 0, "breakpoints": []}

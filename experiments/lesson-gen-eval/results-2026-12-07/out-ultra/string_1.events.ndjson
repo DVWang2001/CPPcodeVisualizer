@@ -1,0 +1,159 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include <string"}
+{"delta": ">\n#include <algorithm>\nusing"}
+{"delta": " namespace std;\n\nbool isPal"}
+{"delta": "indrome(string s) {\n   "}
+{"delta": " int left = 0;"}
+{"delta": "  //@ @guide 初"}
+{"delta": "始化左"}
+{"delta": "指標 {left} @"}
+{"delta": "tts [next"}
+{"delta": "] 宣告左指"}
+{"delta": "標 left"}
+{"delta": "，初值"}
+{"delta": "為 {"}
+{"delta": "left} @"}
+{"delta": "layout sidebar:40 open"}
+{"delta": ":callgraph\n    int"}
+{"delta": " right = s.length() -"}
+{"delta": " 1;  //@"}
+{"delta": " @guide 初始化右"}
+{"delta": "指標 {right} @"}
+{"delta": "tts [next] "}
+{"delta": "宣告右指標 right"}
+{"delta": "，初值為 {right"}
+{"delta": "} @layout sidebar:4"}
+{"delta": "0 open:callgraph\n"}
+{"delta": "    \n    while (left"}
+{"delta": " < right) {  //"}
+{"delta": "@ @guide"}
+{"delta": " 迴圈條"}
+{"delta": "件：left"}
+{"delta": "={left} "}
+{"delta": "< right={right} @tt"}
+{"delta": "s [next]"}
+{"delta": " 檢查 left"}
+{"delta": " "}
+{"delta": "< right，目前"}
+{"delta": " left={left}，"}
+{"delta": "right={right} |"}
+{"delta": " @2 [next] "}
+{"delta": "繼續檢查"}
+{"delta": " left"}
+{"delta": "={left}"}
+{"delta": " < right={right} @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:container\n       "}
+{"delta": " if (s[left]"}
+{"delta": " != s[right]) {"}
+{"delta": "  //@ @guide 比"}
+{"delta": "較 s[{"}
+{"delta": "left}]={s[left"}
+{"delta": "]} 與 s[{right"}
+{"delta": "}]={s[right]}"}
+{"delta": " @tts [next]"}
+{"delta": " 比較兩"}
+{"delta": "端字元：s"}
+{"delta": "[{left}]={s["}
+{"delta": "left]}，"}
+{"delta": "s[{right}]={s"}
+{"delta": "[right]} |"}
+{"delta": " @2 [next]"}
+{"delta": " 再次比較 s"}
+{"delta": "[{left}]={s["}
+{"delta": "left]}，s[{right"}
+{"delta": "}]={s[right]}"}
+{"delta": " @layout sidebar:50"}
+{"delta": " open:container\n           "}
+{"delta": " return false;  //@"}
+{"delta": " @guide"}
+{"delta": " 字"}
+{"delta": "元不同，回"}
+{"delta": "傳 false @"}
+{"delta": "tts [step"}
+{"delta": "-out] 字元不同"}
+{"delta": "，不是"}
+{"delta": "回文，直接"}
+{"delta": "回傳 false @layout"}
+{"delta": " sidebar:40 open:"}
+{"delta": "callgraph\n        }\n"}
+{"delta": "        left++;  //@"}
+{"delta": " @guide 左指標"}
+{"delta": "右移 {left} @"}
+{"delta": "tts [next]"}
+{"delta": " 左指標右"}
+{"delta": "移，left={left}"}
+{"delta": " @layout sidebar:50"}
+{"delta": " open:container\n        right"}
+{"delta": "--;  //@ @"}
+{"delta": "guide 右指標左移"}
+{"delta": " {right} @tts"}
+{"delta": " [next] 右"}
+{"delta": "指標左移，right"}
+{"delta": "={right} @layout sidebar"}
+{"delta": ":50 open:container"}
+{"delta": "\n    }\n    return"}
+{"delta": " true;  //@ @"}
+{"delta": "guide 迴圈結"}
+{"delta": "束，所有"}
+{"delta": "字元對"}
+{"delta": "稱"}
+{"delta": "，回"}
+{"delta": "傳 true @tts ["}
+{"delta": "step-out] 迴"}
+{"delta": "圈結束，所有字"}
+{"delta": "元都"}
+{"delta": "對稱，回"}
+{"delta": "傳 true @layout sidebar:"}
+{"delta": "40 open:callgraph"}
+{"delta": "\n}\n\nint main() {\n"}
+{"delta": "    string s;  //"}
+{"delta": "@ @guide"}
+{"delta": " 宣告字"}
+{"delta": "串 s"}
+{"delta": " @tts [next]"}
+{"delta": " 宣告字串"}
+{"delta": " s，準"}
+{"delta": "備"}
+{"delta": "讀取輸入 @"}
+{"delta": "layout sidebar:3"}
+{"delta": "0 open:callgraph\n"}
+{"delta": "    while (cin >> s"}
+{"delta": ") {  //@ @"}
+{"delta": "guide 讀入"}
+{"delta": "字串 s"}
+{"delta": "={s} @tts"}
+{"delta": " [continue] 讀"}
+{"delta": "取"}
+{"delta": "輸入字串 @"}
+{"delta": "layout sidebar:30 open"}
+{"delta": ":callgraph\n        if"}
+{"delta": " (isPalindrome(s))"}
+{"delta": " cout"}
+{"delta": " << \"Yes\" << endl"}
+{"delta": ";  //@ @guide"}
+{"delta": " 呼叫 isPal"}
+{"delta": "indrome({s}) @tt"}
+{"delta": "s [step-in]"}
+{"delta": " 呼叫 isPalindrome"}
+{"delta": " 檢查 {"}
+{"delta": "s} 是否為"}
+{"delta": "回文 @layout sidebar:"}
+{"delta": "50 open:callgraph"}
+{"delta": ",container\n        else cout"}
+{"delta": " << \"No\" << endl"}
+{"delta": ";  //@ @guide"}
+{"delta": " 輸出結果 @"}
+{"delta": "tts [next]"}
+{"delta": " 輸出"}
+{"delta": "檢查結果 @layout sidebar"}
+{"delta": ":30 open:call"}
+{"delta": "graph\n    }\n    return"}
+{"delta": " 0;  //@"}
+{"delta": " @guide 程"}
+{"delta": "式結束 @"}
+{"delta": "tts [continue"}
+{"delta": "] 程式結束"}
+{"delta": " @layout sidebar:30"}
+{"delta": " open:callgraph\n}"}
+{"done": true, "code": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nbool isPalindrome(string s) {\n    int left = 0;  //@ @guide 初始化左指標 {left} @tts [next] 宣告左指標 left，初值為 {left} @layout sidebar:40 open:callgraph\n    int right = s.length() - 1;  //@ @guide 初始化右指標 {right} @tts [next] 宣告右指標 right，初值為 {right} @layout sidebar:40 open:callgraph\n    \n    while (left < right) {  //@ @guide 迴圈條件：left={left} < right={right} @tts [next] 檢查 left < right，目前 left={left}，right={right} | @2 [next] 繼續檢查 left={left} < right={right} @layout sidebar:50 open:container\n        if (s[left] != s[right]) {  //@ @guide 比較 s[{left}]={s[left]} 與 s[{right}]={s[right]} @tts [next] 比較兩端字元：s[{left}]={s[left]}，s[{right}]={s[right]} | @2 [next] 再次比較 s[{left}]={s[left]}，s[{right}]={s[right]} @layout sidebar:50 open:container\n            return false;  //@ @guide 字元不同，回傳 false @tts [step-out] 字元不同，不是回文，直接回傳 false @layout sidebar:40 open:callgraph\n        }\n        left++;  //@ @guide 左指標右移 {left} @tts [next] 左指標右移，left={left} @layout sidebar:50 open:container\n        right--;  //@ @guide 右指標左移 {right} @tts [next] 右指標左移，right={right} @layout sidebar:50 open:container\n    }\n    return true;  //@ @guide 迴圈結束，所有字元對稱，回傳 true @tts [step-out] 迴圈結束，所有字元都對稱，回傳 true @layout sidebar:40 open:callgraph\n}\n\nint main() {\n    string s;  //@ @guide 宣告字串 s @tts [next] 宣告字串 s，準備讀取輸入 @layout sidebar:30 open:callgraph\n    while (cin >> s) {  //@ @guide 讀入字串 s={s} @tts [continue] 讀取輸入字串 @layout sidebar:30 open:callgraph\n        if (isPalindrome(s)) cout << \"Yes\" << endl;  //@ @guide 呼叫 isPalindrome({s}) @tts [step-in] 呼叫 isPalindrome 檢查 {s} 是否為回文 @layout sidebar:50 open:callgraph,container\n        else cout << \"No\" << endl;  //@ @guide 輸出結果 @tts [next] 輸出檢查結果 @layout sidebar:30 open:callgraph\n    }\n    return 0;  //@ @guide 程式結束 @tts [continue] 程式結束 @layout sidebar:30 open:callgraph\n}", "warnings": [], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": [{"line": 23, "why": "[continue] 之後的落腳行"}]}

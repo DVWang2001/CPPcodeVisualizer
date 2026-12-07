@@ -1,0 +1,48 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n"}
+{"delta": "#include <string"}
+{"delta": ">\n#include "}
+{"delta": "<algorithm>\nusing"}
+{"delta": " namespace std;\n\n"}
+{"delta": "bool isPal"}
+{"delta": "indrome(string s"}
+{"delta": ") {\n   "}
+{"delta": " int left ="}
+{"delta": " 0;\n"}
+{"delta": "    int right"}
+{"delta": " = s.length"}
+{"delta": "() - "}
+{"delta": "1;\n    "}
+{"delta": "\n    while"}
+{"delta": " (left "}
+{"delta": "< right) {\n"}
+{"delta": "        if ("}
+{"delta": "s[left"}
+{"delta": "] != s"}
+{"delta": "[right])"}
+{"delta": " {\n            return"}
+{"delta": " false;\n"}
+{"delta": "        }\n"}
+{"delta": "        left++;\n"}
+{"delta": "        right--;\n"}
+{"delta": "    }\n   "}
+{"delta": " return true;\n"}
+{"delta": "}\n\nint main"}
+{"delta": "() {\n   "}
+{"delta": " string s;\n"}
+{"delta": "    while ("}
+{"delta": "cin >> s"}
+{"delta": ") {\n       "}
+{"delta": " if (is"}
+{"delta": "Palindrome(s"}
+{"delta": ")) cout"}
+{"delta": " << \"Yes"}
+{"delta": "\" << endl"}
+{"delta": ";\n        else"}
+{"delta": " cout << \""}
+{"delta": "No\" <"}
+{"delta": "< endl;\n   "}
+{"delta": " }\n   "}
+{"delta": " return 0"}
+{"delta": ";\n}"}
+{"done": true, "code": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nbool isPalindrome(string s) {\n    int left = 0;\n    int right = s.length() - 1;\n    \n    while (left < right) {\n        if (s[left] != s[right]) {\n            return false;\n        }\n        left++;\n        right--;\n    }\n    return true;\n}\n\nint main() {\n    string s;\n    while (cin >> s) {\n        if (isPalindrome(s)) cout << \"Yes\" << endl;\n        else cout << \"No\" << endl;\n    }\n    return 0;\n}", "warnings": [], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": []}

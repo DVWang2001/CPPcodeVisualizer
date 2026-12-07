@@ -1,0 +1,5541 @@
+{"thinking": "Let me analyze "}
+{"thinking": "this "}
+{"thinking": "C++ program:\n\n"}
+{"thinking": "```cpp\n//"}
+{"thinking": " 教案："}
+{"thinking": "DP 課"}
+{"thinking": " ②——兩"}
+{"thinking": "層迴"}
+{"thinking": "圈把一張"}
+{"thinking": "表填滿"}
+{"thinking": "\n//"}
+{"thinking": " 跟第 "}
+{"thinking": "① 課"}
+{"thinking": "比只多一件事"}
+{"thinking": "：格子從一"}
+{"thinking": "列變成一張"}
+{"thinking": "表，所以編"}
+{"thinking": "號要兩個"}
+{"thinking": "（列 i、"}
+{"thinking": "行 w）。\n"}
+{"thinking": "// 這張"}
+{"thinking": "表的大小（"}
+{"thinking": "4 列 "}
+{"thinking": "7 行）和第"}
+{"thinking": " ③"}
+{"thinking": " 課的背包表"}
+{"thinking": "一模一樣，"}
+{"thinking": "中間的公式"}
+{"thinking": "故意寫得很"}
+{"thinking": "笨。\n#include "}
+{"thinking": "<iostream>\n#include "}
+{"thinking": "<vector>\n\nint "}
+{"thinking": "main() {\n    "}
+{"thinking": "std::vector<std::"}
+{"thinking": "vector<int>> "}
+{"thinking": "table(4, "}
+{"thinking": "std::vector<int>("}
+{"thinking": "7, "}
+{"thinking": "0));\n    for ("}
+{"thinking": "int i = "}
+{"thinking": "1; i <="}
+{"thinking": " 3; ++"}
+{"thinking": "i) {\n       "}
+{"thinking": " for (int "}
+{"thinking": "w = "}
+{"thinking": "0; w <= "}
+{"thinking": "6; ++"}
+{"thinking": "w) {\n            "}
+{"thinking": "int value = i *"}
+{"thinking": " 10 + "}
+{"thinking": "w;\n            table["}
+{"thinking": "i][w] ="}
+{"thinking": " value;\n        }\n"}
+{"thinking": "    }\n    "}
+{"thinking": "int corner = table["}
+{"thinking": "3][6];\n"}
+{"thinking": "    std::"}
+{"thinking": "cout << corner << \"\\"}
+{"thinking": "n\";\n    "}
+{"thinking": "return 0;\n}\n"}
+{"thinking": "```\n\nThis "}
+{"thinking": "is a simple program "}
+{"thinking": "with only `"}
+{"thinking": "main()` —"}
+{"thinking": " no other functions,"}
+{"thinking": " no recursion. "}
+{"thinking": "So "}
+{"thinking": "per rule "}
+{"thinking": "12:\n"}
+{"thinking": "- "}
+{"thinking": "No call "}
+{"thinking": "graph labels (["}
+{"thinking": "標籤#"}
+{"thinking": "顏色])\n"}
+{"thinking": "- No "}
+{"thinking": "pure "}
+{"thinking": "text @guide\n"}
+{"thinking": "- @"}
+{"thinking": "guide "}
+{"thinking": "should only contain variables/"}
+{"thinking": "containers\n\n"}
+{"thinking": "The program:\n"}
+{"thinking": "1. "}
+{"thinking": "Declares a "}
+{"thinking": "4x7 "}
+{"thinking": "2D vector `"}
+{"thinking": "table` initialized "}
+{"thinking": "to 0\n"}
+{"thinking": "2. Outer loop "}
+{"thinking": "i from 1 "}
+{"thinking": "to 3\n"}
+{"thinking": "3. Inner loop "}
+{"thinking": "w from 0 "}
+{"thinking": "to 6\n"}
+{"thinking": "4. Computes "}
+{"thinking": "value = i*"}
+{"thinking": "10 + w,"}
+{"thinking": " stores "}
+{"thinking": "in table[i]["}
+{"thinking": "w]\n5. "}
+{"thinking": "Reads corner = table["}
+{"thinking": "3][6]\n"}
+{"thinking": "6. Prints "}
+{"thinking": "corner ("}
+{"thinking": "36)\n"}
+{"thinking": "7. Returns "}
+{"thinking": "0\n\nNow,"}
+{"thinking": " which "}
+{"thinking": "lines will GDB "}
+{"thinking": "stop at?\n\n"}
+{"thinking": "- `int main()"}
+{"thinking": " {` — "}
+{"thinking": "signature line, no "}
+{"thinking": "stop,"}
+{"thinking": " "}
+{"thinking": "no annotation\n- `"}
+{"thinking": "std::vector<"}
+{"thinking": "std::vector<int>>"}
+{"thinking": " table(4,"}
+{"thinking": " std::vector<"}
+{"thinking": "int>(7, "}
+{"thinking": "0));` —"}
+{"thinking": " first executable line "}
+{"thinking": "of main. Run "}
+{"thinking": "always stops here "}
+{"thinking": "first. "}
+{"thinking": "Needs @tts "}
+{"thinking": "with auto-play "}
+{"thinking": "command.\n- `"}
+{"thinking": "for (int i ="}
+{"thinking": " 1; "}
+{"thinking": "i <= 3;"}
+{"thinking": " ++i) {"}
+{"thinking": "` — "}
+{"thinking": "stops here "}
+{"thinking": "multiple times ("}
+{"thinking": "init, each "}
+{"thinking": "increment)"}
+{"thinking": ". Needs @"}
+{"thinking": "tts.\n- `"}
+{"thinking": "for (int w ="}
+{"thinking": " 0; "}
+{"thinking": "w <= 6;"}
+{"thinking": " ++w) {"}
+{"thinking": "` — stops "}
+{"thinking": "multiple "}
+{"thinking": "times. Needs @"}
+{"thinking": "tts.\n- `"}
+{"thinking": "int value = i *"}
+{"thinking": " 10 + "}
+{"thinking": "w;` — "}
+{"thinking": "stops each "}
+{"thinking": "iteration. Needs @"}
+{"thinking": "tts.\n- `"}
+{"thinking": "table[i]["}
+{"thinking": "w] = value;"}
+{"thinking": "` — stops "}
+{"thinking": "each iteration. Needs @"}
+{"thinking": "tts.\n"}
+{"thinking": "- `}` ("}
+{"thinking": "inner "}
+{"thinking": "for closing) — "}
+{"thinking": "hmm, "}
+{"thinking": "does "}
+{"thinking": "GDB stop at "}
+{"thinking": "a "}
+{"thinking": "loop's closing brace?"}
+{"thinking": " "}
+{"thinking": "Rule 10 "}
+{"thinking": "says: \"不要標"}
+{"thinking": "迴圈或"}
+{"thinking": " if 的單"}
+{"thinking": "獨 }"}
+{"thinking": "（只有函式"}
+{"thinking": "右大括號"}
+{"thinking": "與 main 收尾"}
+{"thinking": "會停）\""}
+{"thinking": " — "}
+{"thinking": "don't "}
+{"thinking": "annotate loop/"}
+{"thinking": "if "}
+{"thinking": "closing braces "}
+{"thinking": "alone. Only function "}
+{"thinking": "right braces and main'"}
+{"thinking": "s closing "}
+{"thinking": "line stop.\n\nWait,"}
+{"thinking": " but actually "}
+{"thinking": "in "}
+{"thinking": "practice, "}
+{"thinking": "GDB "}
+{"thinking": "with "}
+{"thinking": "step-over... Let me "}
+{"thinking": "think. "}
+{"thinking": "When "}
+{"thinking": "stepping through "}
+{"thinking": "with `next`, "}
+{"thinking": "after `"}
+{"thinking": "table[i]["}
+{"thinking": "w] = value;"}
+{"thinking": "` the next "}
+{"thinking": "stop would "}
+{"thinking": "be... "}
+{"thinking": "Actually with `next`"}
+{"thinking": " from `"}
+{"thinking": "table[i]["}
+{"thinking": "w] = value;"}
+{"thinking": "`, "}
+{"thinking": "GDB "}
+{"thinking": "goes to the "}
+{"thinking": "inner "}
+{"thinking": "for "}
+{"thinking": "line ("}
+{"thinking": "increment). "}
+{"thinking": "The closing "}
+{"thinking": "braces of "}
+{"thinking": "loops typically don't "}
+{"thinking": "get "}
+{"thinking": "stopped "}
+{"thinking": "at when using `"}
+{"thinking": "next` — "}
+{"thinking": "the "}
+{"thinking": "step goes "}
+{"thinking": "back to the for "}
+{"thinking": "line. "}
+{"thinking": "Actually, "}
+{"thinking": "it "}
+{"thinking": "depends. "}
+{"thinking": "In "}
+{"thinking": "many "}
+{"thinking": "cases, "}
+{"thinking": "the closing brace "}
+{"thinking": "line "}
+{"thinking": "does get a line "}
+{"thinking": "entry in "}
+{"thinking": "debug "}
+{"thinking": "info. "}
+{"thinking": "Hmm.\n\nThe guide "}
+{"thinking": "says "}
+{"thinking": "rule 10: \""}
+{"thinking": "只在 "}
+{"thinking": "GDB 真的會"}
+{"thinking": "停駐的"}
+{"thinking": "行加 //@："}
+{"thinking": "不要標 #"}
+{"thinking": "include、using namespace、"}
+{"thinking": "函式簽"}
+{"thinking": "名行、全域"}
+{"thinking": "宣告，也不要標"}
+{"thinking": "迴圈或"}
+{"thinking": " if 的單"}
+{"thinking": "獨 }（"}
+{"thinking": "只有函式右"}
+{"thinking": "大括號與"}
+{"thinking": " main 收尾會"}
+{"thinking": "停）。"}
+{"thinking": "\"\n\nSo "}
+{"thinking": "per the "}
+{"thinking": "guide'"}
+{"thinking": "s "}
+{"thinking": "instruction, "}
+{"thinking": "loop closing braces don'"}
+{"thinking": "t need "}
+{"thinking": "annotation. "}
+{"thinking": "Only function "}
+{"thinking": "closing braces and main'"}
+{"thinking": "s closing line.\n\n"}
+{"thinking": "- `}`"}
+{"thinking": " ("}
+{"thinking": "outer for closing) —"}
+{"thinking": " "}
+{"thinking": "no annotation\n- `"}
+{"thinking": "int corner = "}
+{"thinking": "table[3]["}
+{"thinking": "6];` — "}
+{"thinking": "stops. Needs @"}
+{"thinking": "tts.\n- `"}
+{"thinking": "std::cout <"}
+{"thinking": "< corner << \"\\"}
+{"thinking": "n\";` — "}
+{"thinking": "stops. Needs @"}
+{"thinking": "tts.\n- `"}
+{"thinking": "return 0;"}
+{"thinking": "` — "}
+{"thinking": "stops. Needs @"}
+{"thinking": "tts.\n- `}`"}
+{"thinking": " ("}
+{"thinking": "main closing) — "}
+{"thinking": "stops ("}
+{"thinking": "function right brace)"}
+{"thinking": ". Needs @"}
+{"thinking": "tts. This is "}
+{"thinking": "the last stop,"}
+{"thinking": " so it needs `["}
+{"thinking": "continue]`"}
+{"thinking": " to finish.\n\n"}
+{"thinking": "Wait, "}
+{"thinking": "actually "}
+{"thinking": "does "}
+{"thinking": "GDB stop at `"}
+{"thinking": "return 0;"}
+{"thinking": "` and "}
+{"thinking": "then `}`? "}
+{"thinking": "With `next`, "}
+{"thinking": "yes: after `"}
+{"thinking": "std::"}
+{"thinking": "cout...`, next "}
+{"thinking": "goes to `return "}
+{"thinking": "0;`, "}
+{"thinking": "then next goes to `"}
+{"thinking": "}` of "}
+{"thinking": "main. "}
+{"thinking": "Then "}
+{"thinking": "program ends.\n\n"}
+{"thinking": "Actually, "}
+{"thinking": "hmm,"}
+{"thinking": " does "}
+{"thinking": "GDB stop at "}
+{"thinking": "the closing brace of "}
+{"thinking": "main? "}
+{"thinking": "The guide says \""}
+{"thinking": "含"}
+{"thinking": "函式的右大"}
+{"thinking": "括號行、"}
+{"thinking": "main 的收尾"}
+{"thinking": "行\" "}
+{"thinking": "must have @"}
+{"thinking": "tts. So yes,"}
+{"thinking": " both `return "}
+{"thinking": "0;` "}
+{"thinking": "and "}
+{"thinking": "the final `}` "}
+{"thinking": "should "}
+{"thinking": "have "}
+{"thinking": "annotations. The "}
+{"thinking": "last "}
+{"thinking": "stop "}
+{"thinking": "should be `[continue]"}
+{"thinking": "`.\n\n"}
+{"thinking": "Let me now "}
+{"thinking": "think about the flow:\n\n"}
+{"thinking": "1. Run starts "}
+{"thinking": "at main's first "}
+{"thinking": "executable line: `"}
+{"thinking": "std::"}
+{"thinking": "vector<...> table("}
+{"thinking": "4, "}
+{"thinking": "...);`\n"}
+{"thinking": "   - @"}
+{"thinking": "tts: `["}
+{"thinking": "next]`"}
+{"thinking": " —"}
+{"thinking": " "}
+{"thinking": "explain "}
+{"thinking": "we're creating a "}
+{"thinking": "4-row 7-column "}
+{"thinking": "table "}
+{"thinking": "filled with 0.\n"}
+{"thinking": "   - @"}
+{"thinking": "guide: `{table}`"}
+{"thinking": " — "}
+{"thinking": "show the "}
+{"thinking": "2D table. "}
+{"thinking": "Since it's a "}
+{"thinking": "vector<vector<int>>,"}
+{"thinking": " it renders as "}
+{"thinking": "2D grid.\n"}
+{"thinking": "   - @"}
+{"thinking": "layout: `sidebar:"}
+{"thinking": "55 open:"}
+{"thinking": "container`\n\n2. `"}
+{"thinking": "for (int "}
+{"thinking": "i = 1;"}
+{"thinking": " i <= "}
+{"thinking": "3; ++i)"}
+{"thinking": " {`\n   "}
+{"thinking": "- Stops:"}
+{"thinking": " first time ("}
+{"thinking": "init), then "}
+{"thinking": "after each "}
+{"thinking": "iteration ("}
+{"thinking": "increment). "}
+{"thinking": "Per §"}
+{"thinking": "2.2,"}
+{"thinking": " "}
+{"thinking": "for-line {"}
+{"thinking": "i} is \""}
+{"thinking": "next "}
+{"thinking": "iteration's value\","}
+{"thinking": " "}
+{"thinking": "and the last "}
+{"thinking": "stop "}
+{"thinking": "at for "}
+{"thinking": "line shows the "}
+{"thinking": "last iteration's value ("}
+{"thinking": "loop "}
+{"thinking": "about to end).\n  "}
+{"thinking": " - TTS:"}
+{"thinking": " first "}
+{"thinking": "time "}
+{"thinking": "explain "}
+{"thinking": "outer loop; "}
+{"thinking": "subsequent times "}
+{"thinking": "brief. "}
+{"thinking": "Use `"}
+{"thinking": "| @2`"}
+{"thinking": " "}
+{"thinking": "etc. But "}
+{"thinking": "rule 11:"}
+{"thinking": " @N thresholds "}
+{"thinking": "only "}
+{"thinking": "to distinguish \""}
+{"thinking": "first\" vs \""}
+{"thinking": "after\", "}
+{"thinking": "don't invent @"}
+{"thinking": "5,"}
+{"thinking": " @11 "}
+{"thinking": "unless "}
+{"thinking": "specific reason. "}
+{"thinking": "Hmm, but "}
+{"thinking": "for loops with "}
+{"thinking": "3 iterations, "}
+{"thinking": "we could use @"}
+{"thinking": "2 "}
+{"thinking": "for \""}
+{"thinking": "second "}
+{"thinking": "time onwards\". Actually "}
+{"thinking": "the rule says "}
+{"thinking": "only use @N "}
+{"thinking": "to distinguish first "}
+{"thinking": "vs. "}
+{"thinking": "later. So `| @"}
+{"thinking": "2 "}
+{"thinking": "...` is fine.\n"}
+{"thinking": "   - "}
+{"thinking": "Must be direction-neutral "}
+{"thinking": "for the "}
+{"thinking": "last stop: \"這"}
+{"thinking": "一"}
+{"thinking": "列填完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一列\""}
+{"thinking": " "}
+{"thinking": "style.\n   - "}
+{"thinking": "Per §"}
+{"thinking": "2.2 "}
+{"thinking": "example:"}
+{"thinking": " `@"}
+{"thinking": "tts ["}
+{"thinking": "next] 開"}
+{"thinking": "始一列一"}
+{"thinking": "列填 | @"}
+{"thinking": "2 [next]"}
+{"thinking": " 這一列"}
+{"thinking": "填完了，看"}
+{"thinking": "還有沒有"}
+{"thinking": "下一列`\n  "}
+{"thinking": " - @guide:"}
+{"thinking": " "}
+{"thinking": "maybe "}
+{"thinking": "show {"}
+{"thinking": "i}?"}
+{"thinking": " But {"}
+{"thinking": "i} "}
+{"thinking": "on for line is \""}
+{"thinking": "next iteration's "}
+{"thinking": "value\". Hmm, "}
+{"thinking": "for the "}
+{"thinking": "outer "}
+{"thinking": "for line, "}
+{"thinking": "guide could show `{"}
+{"thinking": "table}` "}
+{"thinking": "to keep the table "}
+{"thinking": "visible. Actually,"}
+{"thinking": " "}
+{"thinking": "guide should "}
+{"thinking": "show variables. Let "}
+{"thinking": "me think about what'"}
+{"thinking": "s "}
+{"thinking": "most useful.\n\n"}
+{"thinking": "Actually, let me "}
+{"thinking": "think about what "}
+{"thinking": "to display "}
+{"thinking": "at each stop:\n\n"}
+{"thinking": "- "}
+{"thinking": "table declaration: `{"}
+{"thinking": "table}` — "}
+{"thinking": "show the "}
+{"thinking": "empty ("}
+{"thinking": "all "}
+{"thinking": "zeros) "}
+{"thinking": "4x7 "}
+{"thinking": "table.\n- "}
+{"thinking": "outer for line: "}
+{"thinking": "maybe `{"}
+{"thinking": "i}`? "}
+{"thinking": "But {i} "}
+{"thinking": "here is next iteration'"}
+{"thinking": "s value. "}
+{"thinking": "Could be confusing. "}
+{"thinking": "Maybe just show `{"}
+{"thinking": "table}`"}
+{"thinking": ". Or "}
+{"thinking": "nothing?"}
+{"thinking": " Rule "}
+{"thinking": "12 says @guide "}
+{"thinking": "only "}
+{"thinking": "variables/"}
+{"thinking": "containers; "}
+{"thinking": "if "}
+{"thinking": "nothing to "}
+{"thinking": "show, "}
+{"thinking": "omit. But "}
+{"thinking": "showing the table "}
+{"thinking": "keeps it visible. "}
+{"thinking": "Actually the container panel "}
+{"thinking": "shows "}
+{"thinking": "containers "}
+{"thinking": "that were referenced in @"}
+{"thinking": "guide. "}
+{"thinking": "Hmm, "}
+{"thinking": "actually the container panel "}
+{"thinking": "shows "}
+{"thinking": "containers based on "}
+{"thinking": "guide references. "}
+{"thinking": "If we "}
+{"thinking": "don't reference {"}
+{"thinking": "table} "}
+{"thinking": "on "}
+{"thinking": "subsequent lines, "}
+{"thinking": "does "}
+{"thinking": "it disappear? "}
+{"thinking": "I believe the container "}
+{"thinking": "panel keeps showing "}
+{"thinking": "containers "}
+{"thinking": "once referenced... Actually,"}
+{"thinking": " I'm not "}
+{"thinking": "100% "}
+{"thinking": "sure. The guide says \""}
+{"thinking": "容器要"}
+{"thinking": "目前確實有"}
+{"thinking": "資料（"}
+{"thinking": "該行"}
+{"thinking": "或更早之前的"}
+{"thinking": " @guide 有引用"}
+{"thinking": "過）才會"}
+{"thinking": "真的並排\""}
+{"thinking": " for "}
+{"thinking": "pair. "}
+{"thinking": "For "}
+{"thinking": "normal display, "}
+{"thinking": "I think the container "}
+{"thinking": "panel shows "}
+{"thinking": "all containers that have "}
+{"thinking": "been "}
+{"thinking": "referenced. To be safe,"}
+{"thinking": " referencing {table}"}
+{"thinking": " on "}
+{"thinking": "key lines is "}
+{"thinking": "good.\n\n"}
+{"thinking": "Let me design:\n\n"}
+{"thinking": "Line:"}
+{"thinking": " `std::"}
+{"thinking": "vector<std::vector<"}
+{"thinking": "int>> table("}
+{"thinking": "4, std::"}
+{"thinking": "vector<int>(7,"}
+{"thinking": " 0));`\n"}
+{"thinking": "- @"}
+{"thinking": "guide `{"}
+{"thinking": "table}` — "}
+{"thinking": "shows the "}
+{"thinking": "4x7 "}
+{"thinking": "grid of zeros.\n"}
+{"thinking": "- @tts `["}
+{"thinking": "next] 先"}
+{"thinking": "開一張 "}
+{"thinking": "4 列 "}
+{"thinking": "7 行的"}
+{"thinking": "表，每一"}
+{"thinking": "格都先"}
+{"thinking": "填 0`"}
+{"thinking": " \n"}
+{"thinking": "- @layout `"}
+{"thinking": "sidebar:55 "}
+{"thinking": "open:container`\n\n"}
+{"thinking": "Line: `for ("}
+{"thinking": "int i = "}
+{"thinking": "1; i <="}
+{"thinking": " 3; ++"}
+{"thinking": "i) {`\n"}
+{"thinking": "- @guide:"}
+{"thinking": " maybe `{"}
+{"thinking": "table}`? "}
+{"thinking": "Or "}
+{"thinking": "nothing. Hmm. Since "}
+{"thinking": "the for "}
+{"thinking": "line stops "}
+{"thinking": "4 times ("}
+{"thinking": "init + 3 "}
+{"thinking": "increments... "}
+{"thinking": "wait, "}
+{"thinking": "i "}
+{"thinking": "goes 1,"}
+{"thinking": "2,3;"}
+{"thinking": " stops: init ("}
+{"thinking": "i=1),"}
+{"thinking": " "}
+{"thinking": "after "}
+{"thinking": "iter1 (i="}
+{"thinking": "2), after "}
+{"thinking": "iter2 (i="}
+{"thinking": "3), after "}
+{"thinking": "iter3 ("}
+{"thinking": "loop "}
+{"thinking": "ends, i "}
+{"thinking": "shows "}
+{"thinking": "3 "}
+{"thinking": "still "}
+{"thinking": "per §"}
+{"thinking": "2.2 —"}
+{"thinking": " \"最"}
+{"thinking": "後一次停在 "}
+{"thinking": "for 行時 {"}
+{"thinking": "i}"}
+{"thinking": " 還是最後"}
+{"thinking": "一圈的值\")"}
+{"thinking": ". So 4 "}
+{"thinking": "stops.\n- "}
+{"thinking": "TTS: `["}
+{"thinking": "next] 外"}
+{"thinking": "層"}
+{"thinking": "迴圈："}
+{"thinking": "i 是列"}
+{"thinking": "的"}
+{"thinking": "編號，從"}
+{"thinking": "第 "}
+{"thinking": "1 列填"}
+{"thinking": "到第 "}
+{"thinking": "3 列 | @"}
+{"thinking": "2 [next]"}
+{"thinking": " 第"}
+{"thinking": " {i}"}
+{"thinking": " 列填完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一列`\n"}
+{"thinking": "  - "}
+{"thinking": "Wait, "}
+{"thinking": "on the last stop,"}
+{"thinking": " {i} ="}
+{"thinking": " 3 ("}
+{"thinking": "last iteration's value)"}
+{"thinking": ". \""}
+{"thinking": "第 {i}"}
+{"thinking": " 列填完了"}
+{"thinking": "\" — "}
+{"thinking": "on the last stop,"}
+{"thinking": " i=3,"}
+{"thinking": " saying \"第 "}
+{"thinking": "3 列填"}
+{"thinking": "完了\""}
+{"thinking": " is correct!"}
+{"thinking": " On "}
+{"thinking": "intermediate stops ("}
+{"thinking": "after "}
+{"thinking": "iter 1),"}
+{"thinking": " i=2,"}
+{"thinking": " saying \"第 "}
+{"thinking": "2 列填"}
+{"thinking": "完了\" — "}
+{"thinking": "hmm, but actually "}
+{"thinking": "after iteration 1,"}
+{"thinking": " row 1 "}
+{"thinking": "is done, and "}
+{"thinking": "i "}
+{"thinking": "is now 2 ("}
+{"thinking": "next iteration). "}
+{"thinking": "Saying \"第 {"}
+{"thinking": "i} 列填"}
+{"thinking": "完了\" "}
+{"thinking": "would say \"第 "}
+{"thinking": "2 列填"}
+{"thinking": "完了\" which "}
+{"thinking": "is wrong — "}
+{"thinking": "row 1 was "}
+{"thinking": "just completed, "}
+{"thinking": "not row 2.\n"}
+{"thinking": "  \n  Hmm "}
+{"thinking": "wait. Let me "}
+{"thinking": "re-check §"}
+{"thinking": "2.2: \""}
+{"thinking": "遞增段（"}
+{"thinking": "每一圈做完回到"}
+{"thinking": " for 行）|"}
+{"thinking": " 下一圈的值"}
+{"thinking": "\""}
+{"thinking": ". So "}
+{"thinking": "after "}
+{"thinking": "completing "}
+{"thinking": "iteration "}
+{"thinking": "i=1,"}
+{"thinking": " "}
+{"thinking": "back at for line,"}
+{"thinking": " {i} "}
+{"thinking": "reads 2. "}
+{"thinking": "So \""}
+{"thinking": "第 {i}"}
+{"thinking": " 列填完了"}
+{"thinking": "\" would "}
+{"thinking": "incorrectly say "}
+{"thinking": "row 2 "}
+{"thinking": "is done.\n"}
+{"thinking": "  \n  "}
+{"thinking": "Better: "}
+{"thinking": "direction-neutral "}
+{"thinking": "without referencing {"}
+{"thinking": "i}: \"這"}
+{"thinking": "一列填完了"}
+{"thinking": "，看還有"}
+{"thinking": "沒有下一列"}
+{"thinking": "\". "}
+{"thinking": "That'"}
+{"thinking": "s "}
+{"thinking": "the §"}
+{"thinking": "2.2 recommended pattern. "}
+{"thinking": "Good.\n\n"}
+{"thinking": "- "}
+{"thinking": "So "}
+{"thinking": "TTS: `["}
+{"thinking": "next] 外層"}
+{"thinking": "迴圈負"}
+{"thinking": "責列"}
+{"thinking": "："}
+{"thinking": "i 從 "}
+{"thinking": "1 數到 "}
+{"thinking": "3，一"}
+{"thinking": "列一列往下"}
+{"thinking": "填 | @"}
+{"thinking": "2 [next] "}
+{"thinking": "這一列填"}
+{"thinking": "完了，看還"}
+{"thinking": "有沒有下一"}
+{"thinking": "列`\n- @"}
+{"thinking": "guide: "}
+{"thinking": "hmm. "}
+{"thinking": "What to show? "}
+{"thinking": "Maybe nothing,"}
+{"thinking": " or {"}
+{"thinking": "table}. "}
+{"thinking": "Actually "}
+{"thinking": "per rule 12,"}
+{"thinking": " if no variable "}
+{"thinking": "to show, omit @"}
+{"thinking": "guide. But "}
+{"thinking": "keeping the table "}
+{"thinking": "visible... The container panel "}
+{"thinking": "persists "}
+{"thinking": "I "}
+{"thinking": "believe. Let me "}
+{"thinking": "not "}
+{"thinking": "overthink;"}
+{"thinking": " I'll "}
+{"thinking": "include {table} "}
+{"thinking": "on lines where it "}
+{"thinking": "makes sense "}
+{"thinking": "to "}
+{"thinking": "keep it visible, "}
+{"thinking": "but actually the "}
+{"thinking": "container panel "}
+{"thinking": "should keep showing "}
+{"thinking": "table once "}
+{"thinking": "opened. "}
+{"thinking": "Hmm, but to "}
+{"thinking": "be safe "}
+{"thinking": "for the "}
+{"thinking": "2D grid "}
+{"thinking": "view "}
+{"thinking": "to "}
+{"thinking": "keep updating, "}
+{"thinking": "referencing {table} "}
+{"thinking": "periodically "}
+{"thinking": "is good.\n\nActually "}
+{"thinking": "wait — "}
+{"thinking": "there's a "}
+{"thinking": "subtlety. The "}
+{"thinking": "container visualization "}
+{"thinking": "data is refreshed "}
+{"thinking": "when "}
+{"thinking": "executing "}
+{"thinking": "lines in the function "}
+{"thinking": "where the variable is "}
+{"thinking": "declared. Since "}
+{"thinking": "everything is in main,"}
+{"thinking": " and table is "}
+{"thinking": "declared in main, "}
+{"thinking": "referencing {table} "}
+{"thinking": "anywhere in main "}
+{"thinking": "works "}
+{"thinking": "fine.\n\nLet me "}
+{"thinking": "think about "}
+{"thinking": "which lines "}
+{"thinking": "should "}
+{"thinking": "show "}
+{"thinking": "what:\n\n- "}
+{"thinking": "Declaration: `{table}`"}
+{"thinking": " — full "}
+{"thinking": "grid view.\n- "}
+{"thinking": "Outer for:"}
+{"thinking": " maybe nothing ("}
+{"thinking": "or {"}
+{"thinking": "table}).\n- "}
+{"thinking": "Inner for: maybe `{"}
+{"thinking": "table["}
+{"thinking": "i]"}
+{"thinking": "}`? Hmm,"}
+{"thinking": " {table[i]}"}
+{"thinking": " would "}
+{"thinking": "highlight... "}
+{"thinking": "wait, {table["}
+{"thinking": "i]} is a "}
+{"thinking": "1D vector ("}
+{"thinking": "row "}
+{"thinking": "i). "}
+{"thinking": "Referencing it "}
+{"thinking": "would show "}
+{"thinking": "it as a "}
+{"thinking": "separate container? "}
+{"thinking": "Or "}
+{"thinking": "highlight?"}
+{"thinking": " Actually {"}
+{"thinking": "table[i]} —"}
+{"thinking": " "}
+{"thinking": "indexing a "}
+{"thinking": "2D container "}
+{"thinking": "with one "}
+{"thinking": "index gives a "}
+{"thinking": "row. "}
+{"thinking": "Hmm, "}
+{"thinking": "how does "}
+{"thinking": "the system render "}
+{"thinking": "that? It might "}
+{"thinking": "show "}
+{"thinking": "the row as a "}
+{"thinking": "separate 1D "}
+{"thinking": "container, or highlight "}
+{"thinking": "the row in the "}
+{"thinking": "2D "}
+{"thinking": "view. "}
+{"thinking": "Not sure. "}
+{"thinking": "Safer to use {"}
+{"thinking": "table[i]["}
+{"thinking": "w]} "}
+{"thinking": "for "}
+{"thinking": "cell highlighting.\n\n"}
+{"thinking": "Per §"}
+{"thinking": "8.6,"}
+{"thinking": " when "}
+{"thinking": "narration mentions a specific "}
+{"thinking": "cell, "}
+{"thinking": "highlight it with "}
+{"thinking": "color and pop "}
+{"thinking": "it. "}
+{"thinking": "Let's "}
+{"thinking": "apply:\n\n"}
+{"thinking": "- `int "}
+{"thinking": "value = i * "}
+{"thinking": "10 + w;"}
+{"thinking": "` — this "}
+{"thinking": "computes "}
+{"thinking": "the value. "}
+{"thinking": "Guide:"}
+{"thinking": " `{value}`?"}
+{"thinking": " "}
+{"thinking": "That's a "}
+{"thinking": "variable,"}
+{"thinking": " "}
+{"thinking": "fine. Or "}
+{"thinking": "highlight "}
+{"thinking": "the target cell {"}
+{"thinking": "table[i]["}
+{"thinking": "w]:lightblue}?"}
+{"thinking": " "}
+{"thinking": "The value "}
+{"thinking": "isn't "}
+{"thinking": "written "}
+{"thinking": "yet. "}
+{"thinking": "Hmm. Actually "}
+{"thinking": "per §"}
+{"thinking": "2.2, {變"}
+{"thinking": "數} "}
+{"thinking": "reads the "}
+{"thinking": "value after the line "}
+{"thinking": "executes. So "}
+{"thinking": "at `int value ="}
+{"thinking": " i*"}
+{"thinking": "10+w;`,"}
+{"thinking": " {value} "}
+{"thinking": "shows the "}
+{"thinking": "computed value. "}
+{"thinking": "Good.\n "}
+{"thinking": " - TTS:"}
+{"thinking": " `[next] "}
+{"thinking": "這一格的值"}
+{"thinking": "用公式算"}
+{"thinking": "：{i}"}
+{"thinking": " 乘 "}
+{"thinking": "10 加 {w}"}
+{"thinking": "，等於 {"}
+{"thinking": "value} | @"}
+{"thinking": "2 [next]"}
+{"thinking": " 算出"}
+{"thinking": " {"}
+{"thinking": "value}`\n"}
+{"thinking": "  - "}
+{"thinking": "Hmm, "}
+{"thinking": "wait. Rule "}
+{"thinking": "11: @N "}
+{"thinking": "only for first "}
+{"thinking": "vs. "}
+{"thinking": "after. So `|"}
+{"thinking": " @2 ["}
+{"thinking": "next] ...` "}
+{"thinking": "is fine.\n "}
+{"thinking": " - Actually, "}
+{"thinking": "for the inner loop,"}
+{"thinking": " "}
+{"thinking": "there "}
+{"thinking": "will be many "}
+{"thinking": "stops (3 "}
+{"thinking": "rows × 7 "}
+{"thinking": "cols = 21 "}
+{"thinking": "iterations). The "}
+{"thinking": "TTS should "}
+{"thinking": "get "}
+{"thinking": "brief "}
+{"thinking": "quickly. "}
+{"thinking": "Maybe: first "}
+{"thinking": "time "}
+{"thinking": "full explanation, @"}
+{"thinking": "2 onwards "}
+{"thinking": "brief.\n  \n"}
+{"thinking": "- `table[i]["}
+{"thinking": "w] = "}
+{"thinking": "value;` — "}
+{"thinking": "writes into "}
+{"thinking": "the cell. Guide:"}
+{"thinking": " "}
+{"thinking": "highlight {"}
+{"thinking": "table[i]["}
+{"thinking": "w]:lightblue}"}
+{"thinking": " and pop "}
+{"thinking": "it. Per §"}
+{"thinking": "8.6:"}
+{"thinking": " narration mentions "}
+{"thinking": "the cell → "}
+{"thinking": "highlight + pop +"}
+{"thinking": " [anim]. "}
+{"thinking": "Per §"}
+{"thinking": "8.7: this is "}
+{"thinking": "a single "}
+{"thinking": "value "}
+{"thinking": "write ("}
+{"thinking": "not "}
+{"thinking": "two-source "}
+{"thinking": "addition), so "}
+{"thinking": "pop is enough, "}
+{"thinking": "no pull.\n"}
+{"thinking": "  - @"}
+{"thinking": "guide:"}
+{"thinking": " `{table[i]["}
+{"thinking": "w]:"}
+{"thinking": "lightblue}`\n  - @"}
+{"thinking": "tts:"}
+{"thinking": " `[next] ["}
+{"thinking": "anim]把"}
+{"thinking": " {"}
+{"thinking": "value}"}
+{"thinking": " 寫進第 {"}
+{"thinking": "i} 列"}
+{"thinking": "第 {w}"}
+{"thinking": " 行 |"}
+{"thinking": " @2 ["}
+{"thinking": "next] ["}
+{"thinking": "anim]"}
+{"thinking": "寫進"}
+{"thinking": "第"}
+{"thinking": " {i}"}
+{"thinking": " 列第 {"}
+{"thinking": "w} 行`\n "}
+{"thinking": " - @layout:"}
+{"thinking": " `pop:"}
+{"thinking": "table`\n  \n"}
+{"thinking": "  Wait, "}
+{"thinking": "but "}
+{"thinking": "per §"}
+{"thinking": "8.6, ["}
+{"thinking": "anim] should "}
+{"thinking": "be placed right before "}
+{"thinking": "the word "}
+{"thinking": "mentioning the position. \""}
+{"thinking": "把 {value}"}
+{"thinking": " 寫進["}
+{"thinking": "anim]第"}
+{"thinking": " {i}"}
+{"thinking": " 列第 {"}
+{"thinking": "w} 行\" —"}
+{"thinking": " hmm, ["}
+{"thinking": "anim] before \"第"}
+{"thinking": " {i}"}
+{"thinking": " 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "\". Let me "}
+{"thinking": "place it:"}
+{"thinking": " `[next] 把"}
+{"thinking": " {value}"}
+{"thinking": " 寫進["}
+{"thinking": "anim]第 {"}
+{"thinking": "i} 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "`. "}
+{"thinking": "Actually the "}
+{"thinking": "example "}
+{"thinking": "in §"}
+{"thinking": "8.6: `"}
+{"thinking": "@tts ["}
+{"thinking": "next] ["}
+{"thinking": "anim]候選第"}
+{"thinking": " {r}"}
+{"thinking": " 列，它的成本"}
+{"thinking": "比目前最好的還"}
+{"thinking": "小嗎`"}
+{"thinking": " — [anim]"}
+{"thinking": " at the start "}
+{"thinking": "before "}
+{"thinking": "mentioning "}
+{"thinking": "position. "}
+{"thinking": "OK.\n\n  Hmm,"}
+{"thinking": " but wait — "}
+{"thinking": "is it "}
+{"thinking": "worth "}
+{"thinking": "popping every "}
+{"thinking": "single "}
+{"thinking": "write? §"}
+{"thinking": "8.3 says "}
+{"thinking": "pop "}
+{"thinking": "should be "}
+{"thinking": "reserved for "}
+{"thinking": "truly "}
+{"thinking": "noteworthy steps, \""}
+{"thinking": "不要每一行都"}
+{"thinking": "加，物極"}
+{"thinking": "必反——"}
+{"thinking": "留給真正值得"}
+{"thinking": "停下來看的那"}
+{"thinking": "一兩步就好"}
+{"thinking": "\". But §"}
+{"thinking": "8.6 is "}
+{"thinking": "a hard standard: "}
+{"thinking": "every narration "}
+{"thinking": "that mentions a "}
+{"thinking": "specific cell must have "}
+{"thinking": "highlight + pop + ["}
+{"thinking": "anim]. "}
+{"thinking": "If "}
+{"thinking": "the "}
+{"thinking": "narration mentions "}
+{"thinking": "the cell,"}
+{"thinking": " we "}
+{"thinking": "need the pop. "}
+{"thinking": "Alternatively, "}
+{"thinking": "make the narration not "}
+{"thinking": "mention a specific "}
+{"thinking": "cell... but "}
+{"thinking": "for a "}
+{"thinking": "table-filling "}
+{"thinking": "lesson, "}
+{"thinking": "mentioning "}
+{"thinking": "the cell is the "}
+{"thinking": "point.\n\n "}
+{"thinking": " Hmm, but "}
+{"thinking": "with 21 iterations,"}
+{"thinking": " "}
+{"thinking": "popping every "}
+{"thinking": "time... "}
+{"thinking": "The "}
+{"thinking": "hard standard §"}
+{"thinking": "8.6 "}
+{"thinking": "says:"}
+{"thinking": " \"旁"}
+{"thinking": "白只要提到某"}
+{"thinking": "個容器裡"}
+{"thinking": "的某一格"}
+{"thinking": "...每一"}
+{"thinking": "句這樣的"}
+{"thinking": "旁白，同一"}
+{"thinking": "行都要備"}
+{"thinking": "齊三樣\""}
+{"thinking": ". So if I "}
+{"thinking": "mention the cell "}
+{"thinking": "in narration, I "}
+{"thinking": "must have "}
+{"thinking": "all three. If "}
+{"thinking": "I want to avoid "}
+{"thinking": "popping every "}
+{"thinking": "iteration, I could "}
+{"thinking": "make "}
+{"thinking": "later iterations"}
+{"thinking": "' narration not mention "}
+{"thinking": "the specific cell ("}
+{"thinking": "e.g., \""}
+{"thinking": "寫進去"}
+{"thinking": "\" "}
+{"thinking": "without position). But "}
+{"thinking": "then the "}
+{"thinking": "student loses "}
+{"thinking": "track... Actually for a "}
+{"thinking": "beginner lesson "}
+{"thinking": "on \""}
+{"thinking": "filling a table "}
+{"thinking": "with two loops\", "}
+{"thinking": "showing "}
+{"thinking": "which cell is "}
+{"thinking": "being written each time "}
+{"thinking": "is the "}
+{"thinking": "core. "}
+{"thinking": "I think "}
+{"thinking": "popping "}
+{"thinking": "each write is "}
+{"thinking": "actually pedagogically "}
+{"thinking": "fine here — it "}
+{"thinking": "shows the "}
+{"thinking": "fill progressing "}
+{"thinking": "cell by cell. "}
+{"thinking": "But §"}
+{"thinking": "8.3 warns against "}
+{"thinking": "overuse...\n\n"}
+{"thinking": "  Let me "}
+{"thinking": "reconsider: the "}
+{"thinking": "lesson'"}
+{"thinking": "s "}
+{"thinking": "purpose is \"兩"}
+{"thinking": "層迴"}
+{"thinking": "圈把一張"}
+{"thinking": "表填滿"}
+{"thinking": "\" — two "}
+{"thinking": "loops filling a "}
+{"thinking": "table. The "}
+{"thinking": "key visual is the "}
+{"thinking": "table filling up "}
+{"thinking": "cell by cell. "}
+{"thinking": "The pop "}
+{"thinking": "animation on each write "}
+{"thinking": "reinforces \""}
+{"thinking": "this cell "}
+{"thinking": "just got written\". "}
+{"thinking": "I think "}
+{"thinking": "it's "}
+{"thinking": "appropriate "}
+{"thinking": "here. But "}
+{"thinking": "to "}
+{"thinking": "respect §"}
+{"thinking": "8.3's spirit, "}
+{"thinking": "maybe "}
+{"thinking": "pop only on the "}
+{"thinking": "write line ("}
+{"thinking": "which is the "}
+{"thinking": "key "}
+{"thinking": "step), "}
+{"thinking": "not on "}
+{"thinking": "the "}
+{"thinking": "compute line. "}
+{"thinking": "That's "}
+{"thinking": "what I "}
+{"thinking": "planned.\n\n "}
+{"thinking": " Actually, let "}
+{"thinking": "me reconsider "}
+{"thinking": "the narration "}
+{"thinking": "for later iterations. "}
+{"thinking": "With `"}
+{"thinking": "| @2`"}
+{"thinking": " "}
+{"thinking": "the second+"}
+{"thinking": " "}
+{"thinking": "visits "}
+{"thinking": "get "}
+{"thinking": "brief text. "}
+{"thinking": "The brief text "}
+{"thinking": "still mentions "}
+{"thinking": "position \"第 {"}
+{"thinking": "i} 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "\" — "}
+{"thinking": "so "}
+{"thinking": "it still needs ["}
+{"thinking": "anim] and "}
+{"thinking": "pop. Since pop "}
+{"thinking": "is "}
+{"thinking": "per-line ("}
+{"thinking": "fires every "}
+{"thinking": "stop "}
+{"thinking": "on that line), @"}
+{"thinking": "layout "}
+{"thinking": "pop:"}
+{"thinking": "table written once "}
+{"thinking": "works for "}
+{"thinking": "all "}
+{"thinking": "visits. "}
+{"thinking": "And "}
+{"thinking": "each "}
+{"thinking": "TTS segment "}
+{"thinking": "that mentions position "}
+{"thinking": "needs [anim]"}
+{"thinking": ". OK.\n\n  "}
+{"thinking": "Alternatively, "}
+{"thinking": "for @"}
+{"thinking": "2+ "}
+{"thinking": "segments, "}
+{"thinking": "drop the position "}
+{"thinking": "mention: `["}
+{"thinking": "next] 寫"}
+{"thinking": "進去`"}
+{"thinking": ". Then "}
+{"thinking": "no [anim] "}
+{"thinking": "needed for "}
+{"thinking": "those segments. But "}
+{"thinking": "pop "}
+{"thinking": "would still fire ("}
+{"thinking": "pop is per-line "}
+{"thinking": "action, fires "}
+{"thinking": "on every stop "}
+{"thinking": "regardless of "}
+{"thinking": "narration). Hmm, §"}
+{"thinking": "8.6 "}
+{"thinking": "says pop "}
+{"thinking": "fires "}
+{"thinking": "every stop "}
+{"thinking": "on that line "}
+{"thinking": "anyway. So "}
+{"thinking": "pop fires "}
+{"thinking": "even when "}
+{"thinking": "narration says \"寫"}
+{"thinking": "進去\" —"}
+{"thinking": " that's fine,"}
+{"thinking": " it's just "}
+{"thinking": "a visual "}
+{"thinking": "emphasis.\n\n  Hmm,"}
+{"thinking": " "}
+{"thinking": "actually wait. Let "}
+{"thinking": "me re-read:"}
+{"thinking": " \"「"}
+{"thinking": "多次進入的"}
+{"thinking": "每一段（|"}
+{"thinking": " @2 …）"}
+{"thinking": "各自判斷"}
+{"thinking": "。該段"}
+{"thinking": "旁白還"}
+{"thinking": "在講位置，"}
+{"thinking": "就要再放一"}
+{"thinking": "個 [anim]"}
+{"thinking": "；pop:"}
+{"thinking": " 是逐行的動"}
+{"thinking": "作（§"}
+{"thinking": "4.10），同一"}
+{"thinking": "行每次停"}
+{"thinking": "駐都會再"}
+{"thinking": "播一次，所以"}
+{"thinking": " @layout 只"}
+{"thinking": "寫一次"}
+{"thinking": "，各"}
+{"thinking": "段旁白自己"}
+{"thinking": "決定要不要 ["}
+{"thinking": "anim]。"}
+{"thinking": "旁白只是「"}
+{"thinking": "比一比」「"}
+{"thinking": "下一個」這"}
+{"thinking": "種不指位置的"}
+{"thinking": "段落，不用"}
+{"thinking": "放。\"\n\n "}
+{"thinking": " So: pop "}
+{"thinking": "fires every stop "}
+{"thinking": "on the line "}
+{"thinking": "regardless. [anim]"}
+{"thinking": " only "}
+{"thinking": "needed "}
+{"thinking": "if "}
+{"thinking": "that "}
+{"thinking": "narration segment mentions "}
+{"thinking": "position. "}
+{"thinking": "OK.\n\n  "}
+{"thinking": "Decision: I'll "}
+{"thinking": "keep position mentions in "}
+{"thinking": "all segments ("}
+{"thinking": "it's the "}
+{"thinking": "core "}
+{"thinking": "teaching), "}
+{"thinking": "with [anim] "}
+{"thinking": "in each segment "}
+{"thinking": "that mentions position. "}
+{"thinking": "Actually "}
+{"thinking": "hmm, for "}
+{"thinking": "a "}
+{"thinking": "21-iteration loop, "}
+{"thinking": "hearing \""}
+{"thinking": "寫進第 "}
+{"thinking": "2 列第"}
+{"thinking": " "}
+{"thinking": "4 行\" "}
+{"thinking": "every time is fine "}
+{"thinking": "and informative.\n\n  "}
+{"thinking": "Actually, let me "}
+{"thinking": "reconsider — maybe simpler "}
+{"thinking": "narration for @"}
+{"thinking": "2+:"}
+{"thinking": " `["}
+{"thinking": "next] ["}
+{"thinking": "anim]第"}
+{"thinking": " {i}"}
+{"thinking": " 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "寫入"}
+{"thinking": " {value}`"}
+{"thinking": ". That "}
+{"thinking": "mentions position → "}
+{"thinking": "needs [anim]"}
+{"thinking": ". "}
+{"thinking": "OK.\n\n"}
+{"thinking": "- Inner for line `"}
+{"thinking": "for (int "}
+{"thinking": "w = 0;"}
+{"thinking": " w <= "}
+{"thinking": "6; ++w)"}
+{"thinking": " {`"}
+{"thinking": ":\n  - "}
+{"thinking": "Stops: "}
+{"thinking": "init (w="}
+{"thinking": "0) +"}
+{"thinking": " 6 increments ("}
+{"thinking": "w="}
+{"thinking": "1..6) + "}
+{"thinking": "final ("}
+{"thinking": "w="}
+{"thinking": "6, loop "}
+{"thinking": "ending)"}
+{"thinking": " = "}
+{"thinking": "8 stops per "}
+{"thinking": "outer "}
+{"thinking": "iteration... wait:"}
+{"thinking": " w goes "}
+{"thinking": "0..6, "}
+{"thinking": "that's 7 "}
+{"thinking": "values. Stops "}
+{"thinking": "at "}
+{"thinking": "inner for "}
+{"thinking": "line: "}
+{"thinking": "first "}
+{"thinking": "entry (w="}
+{"thinking": "0 "}
+{"thinking": "after init+"}
+{"thinking": "condition), then "}
+{"thinking": "after each iteration w="}
+{"thinking": "0→"}
+{"thinking": "1, ...,"}
+{"thinking": " w="}
+{"thinking": "5→6, "}
+{"thinking": "then after w="}
+{"thinking": "6 iteration, "}
+{"thinking": "back at for line,"}
+{"thinking": " condition fails,"}
+{"thinking": " loop ends. "}
+{"thinking": "Per §"}
+{"thinking": "2.2, the last "}
+{"thinking": "stop shows "}
+{"thinking": "w=6 ("}
+{"thinking": "last iteration's value)"}
+{"thinking": ". So "}
+{"thinking": "8 stops per outer "}
+{"thinking": "iteration, "}
+{"thinking": "24 total.\n"}
+{"thinking": "  - "}
+{"thinking": "TTS: first:"}
+{"thinking": " `[next]"}
+{"thinking": " 內"}
+{"thinking": "層迴圈"}
+{"thinking": "負責行"}
+{"thinking": "："}
+{"thinking": "w 從 "}
+{"thinking": "0 數到 "}
+{"thinking": "6，一行一行"}
+{"thinking": "往"}
+{"thinking": "右填 | @"}
+{"thinking": "2 [next]"}
+{"thinking": " 這一行填"}
+{"thinking": "完了，看還"}
+{"thinking": "有沒有下一"}
+{"thinking": "行`\n  "}
+{"thinking": "- @"}
+{"thinking": "guide: "}
+{"thinking": "maybe nothing,"}
+{"thinking": " or {table}"}
+{"thinking": ". Hmm.\n\n"}
+{"thinking": "- Outer for "}
+{"thinking": "line: "}
+{"thinking": "4 stops ("}
+{"thinking": "init "}
+{"thinking": "i=1, "}
+{"thinking": "then i=2,"}
+{"thinking": " i=3,"}
+{"thinking": " then "}
+{"thinking": "final i=3).\n"}
+{"thinking": "  - "}
+{"thinking": "TTS: `[next]"}
+{"thinking": " 外層"}
+{"thinking": "迴圈負"}
+{"thinking": "責列："}
+{"thinking": "i 從 "}
+{"thinking": "1 數到 "}
+{"thinking": "3 |"}
+{"thinking": " @2 ["}
+{"thinking": "next] 這一"}
+{"thinking": "列填完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一列`\n\n"}
+{"thinking": "- `int "}
+{"thinking": "corner = table["}
+{"thinking": "3][6];`"}
+{"thinking": ":\n  - "}
+{"thinking": "Guide: "}
+{"thinking": "highlight {table["}
+{"thinking": "3][6]:"}
+{"thinking": "orange}?"}
+{"thinking": " "}
+{"thinking": "And "}
+{"thinking": "show {corner}. "}
+{"thinking": "Per §"}
+{"thinking": "8.6, "}
+{"thinking": "if narration mentions \"右"}
+{"thinking": "下角\" "}
+{"thinking": "cell, highlight + "}
+{"thinking": "pop +"}
+{"thinking": " [anim]. \n"}
+{"thinking": "  - @"}
+{"thinking": "guide: `{table["}
+{"thinking": "3][6]:"}
+{"thinking": "orange} {"}
+{"thinking": "corner}`"}
+{"thinking": " — hmm, "}
+{"thinking": "can we "}
+{"thinking": "mix? "}
+{"thinking": "Yes,"}
+{"thinking": " multiple tokens "}
+{"thinking": "fine. "}
+{"thinking": "Actually {corner} "}
+{"thinking": "would "}
+{"thinking": "show in "}
+{"thinking": "visualizer "}
+{"thinking": "as a variable. "}
+{"thinking": "Let me "}
+{"thinking": "do `{table["}
+{"thinking": "3][6]:"}
+{"thinking": "orange} {corner}`"}
+{"thinking": ".\n  - @"}
+{"thinking": "tts: `["}
+{"thinking": "next] ["}
+{"thinking": "anim]"}
+{"thinking": "迴圈結"}
+{"thinking": "束，"}
+{"thinking": "表格"}
+{"thinking": "填"}
+{"thinking": "滿了。"}
+{"thinking": "右"}
+{"thinking": "下角第"}
+{"thinking": " "}
+{"thinking": "3 列第 "}
+{"thinking": "6 行的值是"}
+{"thinking": " {"}
+{"thinking": "corner}`\n"}
+{"thinking": "  - @"}
+{"thinking": "layout: `pop:"}
+{"thinking": "table:"}
+{"thinking": "orange`"}
+{"thinking": "?"}
+{"thinking": " "}
+{"thinking": "Wait, pop "}
+{"thinking": "syntax: `pop:"}
+{"thinking": "容器:"}
+{"thinking": "顏色`"}
+{"thinking": ". So `pop:"}
+{"thinking": "table:orange`"}
+{"thinking": ". Hmm, but "}
+{"thinking": "is "}
+{"thinking": "highlighting "}
+{"thinking": "with "}
+{"thinking": "orange "}
+{"thinking": "then "}
+{"thinking": "popping "}
+{"thinking": "orange "}
+{"thinking": "correct? Yes.\n "}
+{"thinking": " - Actually,"}
+{"thinking": " "}
+{"thinking": "is this "}
+{"thinking": "a \""}
+{"thinking": "key step\"?"}
+{"thinking": " "}
+{"thinking": "Reading the corner value "}
+{"thinking": "after filling —"}
+{"thinking": " yes, "}
+{"thinking": "worth "}
+{"thinking": "a pop.\n\n"}
+{"thinking": "- `std::"}
+{"thinking": "cout << corner << \"\\"}
+{"thinking": "n\";`:\n"}
+{"thinking": "  - "}
+{"thinking": "Guide: {"}
+{"thinking": "corner}? "}
+{"thinking": "Already shown. "}
+{"thinking": "Maybe nothing. "}
+{"thinking": "TTS: `["}
+{"thinking": "next] 把 {"}
+{"thinking": "corner} 印出"}
+{"thinking": "來`\n  "}
+{"thinking": "- Actually per rule "}
+{"thinking": "12, if "}
+{"thinking": "nothing to show, "}
+{"thinking": "omit @guide. {"}
+{"thinking": "corner} is "}
+{"thinking": "fine to show "}
+{"thinking": "though.\n\n- `"}
+{"thinking": "return 0;`"}
+{"thinking": ":\n  - "}
+{"thinking": "TTS: `["}
+{"thinking": "next] "}
+{"thinking": "main 回傳 "}
+{"thinking": "0，程式正常"}
+{"thinking": "結束`\n "}
+{"thinking": " - No guide ("}
+{"thinking": "no "}
+{"thinking": "meaningful variable). "}
+{"thinking": "Rule 12: "}
+{"thinking": "omit @guide.\n\n"}
+{"thinking": "- `}` ("}
+{"thinking": "main closing):\n  "}
+{"thinking": "- TTS: `["}
+{"thinking": "continue] 教"}
+{"thinking": "案到此"}
+{"thinking": "結束` —"}
+{"thinking": " last stop, ["}
+{"thinking": "continue] to "}
+{"thinking": "finish.\n  - "}
+{"thinking": "Per §"}
+{"thinking": "1.3:"}
+{"thinking": " \""}
+{"thinking": "最後一個"}
+{"thinking": "停駐點"}
+{"thinking": "以 [continue]"}
+{"thinking": " 收尾\".\n\n"}
+{"thinking": "Wait, "}
+{"thinking": "is `return "}
+{"thinking": "0;` "}
+{"thinking": "a stop?"}
+{"thinking": " "}
+{"thinking": "Yes, "}
+{"thinking": "with next "}
+{"thinking": "from "}
+{"thinking": "cout "}
+{"thinking": "line. And "}
+{"thinking": "then `}` "}
+{"thinking": "of main. "}
+{"thinking": "Both "}
+{"thinking": "need @tts.\n\n"}
+{"thinking": "Hmm, actually "}
+{"thinking": "let me double check:"}
+{"thinking": " does GDB "}
+{"thinking": "stop at "}
+{"thinking": "main's closing brace?"}
+{"thinking": " "}
+{"thinking": "The guide §"}
+{"thinking": "1.3 "}
+{"thinking": "says \"GDB 可能"}
+{"thinking": "停駐的"}
+{"thinking": "每一行（含"}
+{"thinking": "函式的右大"}
+{"thinking": "括號行、"}
+{"thinking": "main 的收尾"}
+{"thinking": "行）都必"}
+{"thinking": "須有 @"}
+{"thinking": "tts\""}
+{"thinking": ". So yes, "}
+{"thinking": "annotate "}
+{"thinking": "the final `}`.\n\n"}
+{"thinking": "Now, about "}
+{"thinking": "the loop closing braces `"}
+{"thinking": "}` `"}
+{"thinking": "}` —"}
+{"thinking": " "}
+{"thinking": "rule 10 says "}
+{"thinking": "don't annotate "}
+{"thinking": "them (\""}
+{"thinking": "也不要"}
+{"thinking": "標迴圈"}
+{"thinking": "或 if 的"}
+{"thinking": "單獨 }"}
+{"thinking": "（只有函式"}
+{"thinking": "右大括號"}
+{"thinking": "與 main 收尾"}
+{"thinking": "會停）\")"}
+{"thinking": ". So "}
+{"thinking": "the "}
+{"thinking": "two "}
+{"thinking": "loop-closing braces "}
+{"thinking": "get no "}
+{"thinking": "annotation. "}
+{"thinking": "But wait — will "}
+{"thinking": "GDB actually stop "}
+{"thinking": "there? With `"}
+{"thinking": "next` from `"}
+{"thinking": "table[i][w]"}
+{"thinking": " = value;`,"}
+{"thinking": " the next "}
+{"thinking": "line... "}
+{"thinking": "In GDB, "}
+{"thinking": "stepping "}
+{"thinking": "over `"}
+{"thinking": "table[i]["}
+{"thinking": "w] = value;"}
+{"thinking": "` lands "}
+{"thinking": "on the "}
+{"thinking": "inner for "}
+{"thinking": "line ("}
+{"thinking": "the increment "}
+{"thinking": "part "}
+{"thinking": "is on the "}
+{"thinking": "for line). "}
+{"thinking": "The closing brace "}
+{"thinking": "of the "}
+{"thinking": "inner for "}
+{"thinking": "is typically not a "}
+{"thinking": "stop "}
+{"thinking": "with `"}
+{"thinking": "next` —"}
+{"thinking": " "}
+{"thinking": "GDB "}
+{"thinking": "skips "}
+{"thinking": "to the for "}
+{"thinking": "line. Hmm, actually "}
+{"thinking": "it depends on "}
+{"thinking": "compilation. "}
+{"thinking": "With "}
+{"thinking": "-O0,"}
+{"thinking": " the "}
+{"thinking": "closing brace line "}
+{"thinking": "usually has no "}
+{"thinking": "code, so `"}
+{"thinking": "next` "}
+{"thinking": "from "}
+{"thinking": "the last statement "}
+{"thinking": "in the "}
+{"thinking": "block goes "}
+{"thinking": "directly to the for "}
+{"thinking": "statement'"}
+{"thinking": "s "}
+{"thinking": "increment. "}
+{"thinking": "I'"}
+{"thinking": "ll trust "}
+{"thinking": "rule 10.\n\n"}
+{"thinking": "But hold on — "}
+{"thinking": "there's a "}
+{"thinking": "subtlety with "}
+{"thinking": "the "}
+{"thinking": "check script: \""}
+{"thinking": "每"}
+{"thinking": "個停駐"}
+{"thinking": "點都有 @"}
+{"thinking": "tts\" — "}
+{"thinking": "the checker "}
+{"thinking": "knows "}
+{"thinking": "loop "}
+{"thinking": "braces don't "}
+{"thinking": "stop. OK.\n\n"}
+{"thinking": "Now, "}
+{"thinking": "the "}
+{"thinking": "declaration line: "}
+{"thinking": "Run stops at "}
+{"thinking": "main's first executable "}
+{"thinking": "line,"}
+{"thinking": " which is the "}
+{"thinking": "table declaration. "}
+{"thinking": "Good.\n\n"}
+{"thinking": "Let me also "}
+{"thinking": "think:"}
+{"thinking": " should the "}
+{"thinking": "declaration line'"}
+{"thinking": "s "}
+{"thinking": "guide show {"}
+{"thinking": "table}? Yes —"}
+{"thinking": " 2D "}
+{"thinking": "grid view "}
+{"thinking": "of "}
+{"thinking": "4x7 "}
+{"thinking": "zeros. \n\n"}
+{"thinking": "Now about ["}
+{"thinking": "speed]:"}
+{"thinking": " maybe set ["}
+{"thinking": "speed:"}
+{"thinking": "1.0] "}
+{"thinking": "default;"}
+{"thinking": " "}
+{"thinking": "not needed. Could "}
+{"thinking": "use [speed:"}
+{"thinking": "0.9] "}
+{"thinking": "for the "}
+{"thinking": "first explanation? "}
+{"thinking": "Not necessary. "}
+{"thinking": "Keep it simple.\n\n"}
+{"thinking": "Layout: \n"}
+{"thinking": "- "}
+{"thinking": "Declaration: `"}
+{"thinking": "sidebar:55 "}
+{"thinking": "open:container`\n"}
+{"thinking": "- "}
+{"thinking": "Keep "}
+{"thinking": "container open throughout. "}
+{"thinking": "Maybe "}
+{"thinking": "adjust "}
+{"thinking": "sidebar for the "}
+{"thinking": "final "}
+{"thinking": "part.\n\n"}
+{"thinking": "Now,"}
+{"thinking": " TTS "}
+{"thinking": "for the "}
+{"thinking": "declaration line —"}
+{"thinking": " this is the "}
+{"thinking": "first stop. "}
+{"thinking": "Explain: \""}
+{"thinking": "先"}
+{"thinking": "開一張 "}
+{"thinking": "4 列 "}
+{"thinking": "7 行的表"}
+{"thinking": "，每"}
+{"thinking": "格都是"}
+{"thinking": " 0\""}
+{"thinking": ". \n\n"}
+{"thinking": "Wait — one more "}
+{"thinking": "consideration: the "}
+{"thinking": "comment lines "}
+{"thinking": "at the top (教案"}
+{"thinking": "："}
+{"thinking": "DP 課"}
+{"thinking": " ②...)"}
+{"thinking": ". Those are comments,"}
+{"thinking": " no annotation "}
+{"thinking": "needed. #"}
+{"thinking": "include lines —"}
+{"thinking": " no annotation. `"}
+{"thinking": "int main() {"}
+{"thinking": "` — signature,"}
+{"thinking": " no annotation.\n\n"}
+{"thinking": "Let me now also "}
+{"thinking": "double check the "}
+{"thinking": "for-line TTS "}
+{"thinking": "regarding §"}
+{"thinking": "2.2 "}
+{"thinking": "rule 5: \""}
+{"thinking": "for 行的 |"}
+{"thinking": " @"}
+{"thinking": "2 段落用"}
+{"thinking": "方向中"}
+{"thinking": "性的措辭"}
+{"thinking": "\""}
+{"thinking": ". "}
+{"thinking": "My outer for:"}
+{"thinking": " `[next] 外"}
+{"thinking": "層迴"}
+{"thinking": "圈"}
+{"thinking": "... | @2 ["}
+{"thinking": "next] 這"}
+{"thinking": "一列填完了"}
+{"thinking": "，看還有"}
+{"thinking": "沒有下一列"}
+{"thinking": "`. "}
+{"thinking": "The @2 segment "}
+{"thinking": "is direction-neutral. "}
+{"thinking": "Good. "}
+{"thinking": "But wait — "}
+{"thinking": "the first "}
+{"thinking": "segment \"["}
+{"thinking": "next] 外"}
+{"thinking": "層迴"}
+{"thinking": "圈負責"}
+{"thinking": "列："}
+{"thinking": "i 從 "}
+{"thinking": "1 數到 "}
+{"thinking": "3，一列一"}
+{"thinking": "列往下填\""}
+{"thinking": " — "}
+{"thinking": "this only plays "}
+{"thinking": "on "}
+{"thinking": "the first "}
+{"thinking": "stop (init). "}
+{"thinking": "Good.\n\n"}
+{"thinking": "Hmm, but actually "}
+{"thinking": "there's a "}
+{"thinking": "subtle issue: "}
+{"thinking": "the outer for line "}
+{"thinking": "is visited 4 "}
+{"thinking": "times: init ("}
+{"thinking": "i=1), "}
+{"thinking": "after "}
+{"thinking": "row "}
+{"thinking": "1 (i="}
+{"thinking": "2), after "}
+{"thinking": "row 2 ("}
+{"thinking": "i=3), "}
+{"thinking": "after row 3 ("}
+{"thinking": "loop "}
+{"thinking": "about to end,"}
+{"thinking": " i=3)"}
+{"thinking": ". With `"}
+{"thinking": "| @2`,"}
+{"thinking": " "}
+{"thinking": "visits "}
+{"thinking": "2,3,"}
+{"thinking": "4 all get "}
+{"thinking": "the @2 "}
+{"thinking": "segment. "}
+{"thinking": "The @2 segment \""}
+{"thinking": "這一列填"}
+{"thinking": "完了，看還"}
+{"thinking": "有沒有下一"}
+{"thinking": "列\" "}
+{"thinking": "works for "}
+{"thinking": "visits 2,"}
+{"thinking": "3 ("}
+{"thinking": "a row "}
+{"thinking": "was just completed) "}
+{"thinking": "and visit 4 ("}
+{"thinking": "row 3 "}
+{"thinking": "completed, "}
+{"thinking": "no more rows). "}
+{"thinking": "Good,"}
+{"thinking": " direction-neutral.\n\n"}
+{"thinking": "Inner for "}
+{"thinking": "line: "}
+{"thinking": "visited 8 times "}
+{"thinking": "per outer iteration,"}
+{"thinking": " "}
+{"thinking": "24 total. "}
+{"thinking": "First visit "}
+{"thinking": "overall: "}
+{"thinking": "full explanation. @"}
+{"thinking": "2+: "}
+{"thinking": "brief. "}
+{"thinking": "But "}
+{"thinking": "hmm — the "}
+{"thinking": "inner for line is "}
+{"thinking": "re-entered "}
+{"thinking": "for each outer "}
+{"thinking": "iteration. The "}
+{"thinking": "visit counter "}
+{"thinking": "is "}
+{"thinking": "global ("}
+{"thinking": "per line, "}
+{"thinking": "from program start). "}
+{"thinking": "So "}
+{"thinking": "visit 1 ="}
+{"thinking": " "}
+{"thinking": "first "}
+{"thinking": "entry ("}
+{"thinking": "i=1, "}
+{"thinking": "w=0). "}
+{"thinking": "Visits "}
+{"thinking": "2-8 = "}
+{"thinking": "i=1'"}
+{"thinking": "s "}
+{"thinking": "increments. "}
+{"thinking": "Visit 9 = "}
+{"thinking": "i="}
+{"thinking": "2 "}
+{"thinking": "first entry ("}
+{"thinking": "w=0). "}
+{"thinking": "With `"}
+{"thinking": "| @2`,"}
+{"thinking": " visits "}
+{"thinking": "2+ all get "}
+{"thinking": "the brief "}
+{"thinking": "segment. "}
+{"thinking": "But "}
+{"thinking": "visit 9 ("}
+{"thinking": "start of "}
+{"thinking": "row 2's "}
+{"thinking": "inner loop) "}
+{"thinking": "would "}
+{"thinking": "get \"這"}
+{"thinking": "一行填完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一行"}
+{"thinking": "\" — which "}
+{"thinking": "is wrong!"}
+{"thinking": " At "}
+{"thinking": "visit 9, "}
+{"thinking": "we're starting "}
+{"thinking": "row 2's "}
+{"thinking": "inner loop, "}
+{"thinking": "not finishing "}
+{"thinking": "one.\n\n"}
+{"thinking": "Hmm. This is a "}
+{"thinking": "problem. How to "}
+{"thinking": "handle? "}
+{"thinking": "Options:\n\n"}
+{"thinking": "1. Use @"}
+{"thinking": "N thresholds to distinguish:"}
+{"thinking": " "}
+{"thinking": "visits "}
+{"thinking": "2-8 "}
+{"thinking": "are \""}
+{"thinking": "row "}
+{"thinking": "continuing/"}
+{"thinking": "ending\", "}
+{"thinking": "visit 9 is \""}
+{"thinking": "new row "}
+{"thinking": "starts\". But "}
+{"thinking": "visit "}
+{"thinking": "counts:"}
+{"thinking": " "}
+{"thinking": "inner for "}
+{"thinking": "line stops: \n"}
+{"thinking": "   - "}
+{"thinking": "v1: i="}
+{"thinking": "1, w="}
+{"thinking": "0 (init)\n  "}
+{"thinking": " - v2:"}
+{"thinking": " i=1,"}
+{"thinking": " w=1\n"}
+{"thinking": "   - "}
+{"thinking": "v3: i="}
+{"thinking": "1, w="}
+{"thinking": "2\n   - "}
+{"thinking": "v4: i="}
+{"thinking": "1, w="}
+{"thinking": "3\n   "}
+{"thinking": "- v5: "}
+{"thinking": "i=1, "}
+{"thinking": "w=4\n  "}
+{"thinking": " - v6:"}
+{"thinking": " i=1,"}
+{"thinking": " w="}
+{"thinking": "5\n   - "}
+{"thinking": "v7: i="}
+{"thinking": "1, w="}
+{"thinking": "6\n   "}
+{"thinking": "- v8: "}
+{"thinking": "i=1, "}
+{"thinking": "loop end ("}
+{"thinking": "w=6 "}
+{"thinking": "shown)\n   - "}
+{"thinking": "v9: i="}
+{"thinking": "2, w="}
+{"thinking": "0 (init)\n"}
+{"thinking": "   - "}
+{"thinking": "v10-v15: i="}
+{"thinking": "2, w="}
+{"thinking": "1..6\n  "}
+{"thinking": " - v16:"}
+{"thinking": " i=2,"}
+{"thinking": " loop end\n  "}
+{"thinking": " - v17:"}
+{"thinking": " i=3,"}
+{"thinking": " w=0\n"}
+{"thinking": "   - "}
+{"thinking": "v18-v23: "}
+{"thinking": "w="}
+{"thinking": "1..6\n  "}
+{"thinking": " - v24:"}
+{"thinking": " i=3,"}
+{"thinking": " loop end\n\n  "}
+{"thinking": " So pattern: "}
+{"thinking": "v1, "}
+{"thinking": "v9, v17 "}
+{"thinking": "are \""}
+{"thinking": "inits\";"}
+{"thinking": " "}
+{"thinking": "v8, "}
+{"thinking": "v16, v24 "}
+{"thinking": "are \"loop ends\";"}
+{"thinking": " others "}
+{"thinking": "are \"mid-row\".\n\n"}
+{"thinking": "   "}
+{"thinking": "With @N thresholds:"}
+{"thinking": " `"}
+{"thinking": "|"}
+{"thinking": " @2 "}
+{"thinking": "... | @9 "}
+{"thinking": "... | @17 "}
+{"thinking": "...`? That'"}
+{"thinking": "s getting "}
+{"thinking": "complicated and "}
+{"thinking": "violates rule 11 (\""}
+{"thinking": "@"}
+{"thinking": "N 門"}
+{"thinking": "檻只用來區"}
+{"thinking": "分「第一次」"}
+{"thinking": "與「之後"}
+{"thinking": "」，除非有具"}
+{"thinking": "體理由，不要"}
+{"thinking": "自創 @"}
+{"thinking": "5、@11 "}
+{"thinking": "這類數字"}
+{"thinking": "\"). Hmm, "}
+{"thinking": "but here there IS "}
+{"thinking": "a specific reason: "}
+{"thinking": "the inner loop "}
+{"thinking": "restarts per outer "}
+{"thinking": "iteration. But "}
+{"thinking": "the "}
+{"thinking": "counts "}
+{"thinking": "depend on the "}
+{"thinking": "loop "}
+{"thinking": "bounds (7 "}
+{"thinking": "columns). "}
+{"thinking": "If "}
+{"thinking": "the "}
+{"thinking": "table size "}
+{"thinking": "changed, "}
+{"thinking": "these break. "}
+{"thinking": "The guide §"}
+{"thinking": "9.5 warns about "}
+{"thinking": "hardcoded numbers "}
+{"thinking": "vs. test "}
+{"thinking": "data. "}
+{"thinking": "The "}
+{"thinking": "loop bounds are "}
+{"thinking": "fixed in "}
+{"thinking": "the code ("}
+{"thinking": "i<=3, "}
+{"thinking": "w<=6), "}
+{"thinking": "so @"}
+{"thinking": "9/@17 would "}
+{"thinking": "be \""}
+{"thinking": "correct\" for "}
+{"thinking": "this "}
+{"thinking": "exact program. But "}
+{"thinking": "it's fragile "}
+{"thinking": "and "}
+{"thinking": "against rule 11'"}
+{"thinking": "s spirit.\n\n"}
+{"thinking": "2. Make the @"}
+{"thinking": "2+ "}
+{"thinking": "segment direction-neutral "}
+{"thinking": "so it "}
+{"thinking": "works for both \""}
+{"thinking": "starting a new row'"}
+{"thinking": "s inner loop\" "}
+{"thinking": "and \""}
+{"thinking": "continuing/"}
+{"thinking": "ending\": "}
+{"thinking": "e.g., `["}
+{"thinking": "next]"}
+{"thinking": " 內"}
+{"thinking": "層迴圈"}
+{"thinking": "："}
+{"thinking": "w 決定"}
+{"thinking": "要填哪"}
+{"thinking": "一行`"}
+{"thinking": " — "}
+{"thinking": "works for "}
+{"thinking": "init and "}
+{"thinking": "mid. For "}
+{"thinking": "loop-end "}
+{"thinking": "visit (v8),"}
+{"thinking": " "}
+{"thinking": "w=6 "}
+{"thinking": "shown, "}
+{"thinking": "saying \""}
+{"thinking": "w 決定"}
+{"thinking": "要填哪一行"}
+{"thinking": "\" "}
+{"thinking": "is... "}
+{"thinking": "hmm, "}
+{"thinking": "at loop end "}
+{"thinking": "the "}
+{"thinking": "row is done. \""}
+{"thinking": "看"}
+{"thinking": "還有沒有"}
+{"thinking": "下一行\" "}
+{"thinking": "would be wrong "}
+{"thinking": "at v9 ("}
+{"thinking": "new row start).\n\n  "}
+{"thinking": " "}
+{"thinking": "A neutral "}
+{"thinking": "phrasing "}
+{"thinking": "that works for "}
+{"thinking": "all: "}
+{"thinking": "something like `[next]"}
+{"thinking": " w 是"}
+{"thinking": " {w}，"}
+{"thinking": "內層"}
+{"thinking": "迴圈"}
+{"thinking": "繼續`"}
+{"thinking": " —"}
+{"thinking": " hmm, at "}
+{"thinking": "v8 ("}
+{"thinking": "loop end), w="}
+{"thinking": "6, \"內"}
+{"thinking": "層"}
+{"thinking": "迴圈繼"}
+{"thinking": "續\" "}
+{"thinking": "is "}
+{"thinking": "wrong-ish (it's "}
+{"thinking": "ending). "}
+{"thinking": "At v9 ("}
+{"thinking": "init), w="}
+{"thinking": "0, \""}
+{"thinking": "繼續\""}
+{"thinking": " is "}
+{"thinking": "odd "}
+{"thinking": "for "}
+{"thinking": "a fresh start.\n\n  "}
+{"thinking": " Hmm. "}
+{"thinking": "What "}
+{"thinking": "does §"}
+{"thinking": "2.2 "}
+{"thinking": "recommend for "}
+{"thinking": "nested "}
+{"thinking": "loops? \""}
+{"thinking": "巢狀"}
+{"thinking": "迴圈：內"}
+{"thinking": "層 for 行"}
+{"thinking": "本身就在外"}
+{"thinking": "層的大括號"}
+{"thinking": "內，所以可以"}
+{"thinking": "引用外層"}
+{"thinking": "的 {i}"}
+{"thinking": "；自己的 {"}
+{"thinking": "j} 跟"}
+{"thinking": "規則 "}
+{"thinking": "1 一樣，最"}
+{"thinking": "後一次例外。\""}
+{"thinking": " And "}
+{"thinking": "rule 5: \""}
+{"thinking": "for 行的 |"}
+{"thinking": " @"}
+{"thinking": "2 段落用方向"}
+{"thinking": "中性的措"}
+{"thinking": "辭（「這"}
+{"thinking": "一圈做完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一圈」"}
+{"thinking": "）：同一句話"}
+{"thinking": "在最後一次停"}
+{"thinking": "駐也會"}
+{"thinking": "唸，那"}
+{"thinking": "時迴圈"}
+{"thinking": "已經要結"}
+{"thinking": "束了。\"\n\n"}
+{"thinking": "   Wait, "}
+{"thinking": "re-reading "}
+{"thinking": "rule 5: \""}
+{"thinking": "for 行的 |"}
+{"thinking": " @"}
+{"thinking": "2 段落用方向"}
+{"thinking": "中性的措"}
+{"thinking": "辭（「"}
+{"thinking": "這一圈做完了"}
+{"thinking": "，看還有"}
+{"thinking": "沒有下一圈"}
+{"thinking": "」）：同一句"}
+{"thinking": "話在最後一次"}
+{"thinking": "停駐也"}
+{"thinking": "會唸，"}
+{"thinking": "那時迴"}
+{"thinking": "圈已"}
+{"thinking": "經要結束"}
+{"thinking": "了。"}
+{"thinking": "\"\n\n   Hmm,"}
+{"thinking": " so the "}
+{"thinking": "recommended @"}
+{"thinking": "2 "}
+{"thinking": "phrasing \""}
+{"thinking": "這一圈做完了"}
+{"thinking": "，看還有"}
+{"thinking": "沒有下一圈"}
+{"thinking": "\" —"}
+{"thinking": " but "}
+{"thinking": "that's wrong at "}
+{"thinking": "a "}
+{"thinking": "fresh init ("}
+{"thinking": "v9)! "}
+{"thinking": "Unless... "}
+{"thinking": "hmm. Wait, "}
+{"thinking": "maybe the "}
+{"thinking": "intended "}
+{"thinking": "usage is that the @"}
+{"thinking": "2 segment "}
+{"thinking": "plays "}
+{"thinking": "for "}
+{"thinking": "visits 2+,"}
+{"thinking": " and the "}
+{"thinking": "concern is "}
+{"thinking": "only about the "}
+{"thinking": "LAST visit. "}
+{"thinking": "The example in §"}
+{"thinking": "2.2:\n\n"}
+{"thinking": "  "}
+{"thinking": " ```cpp\n  "}
+{"thinking": " for (int "}
+{"thinking": "i = 1;"}
+{"thinking": " i <= h;"}
+{"thinking": " ++i) {"}
+{"thinking": "      //@ @"}
+{"thinking": "guide 外層"}
+{"thinking": "迴圈：一"}
+{"thinking": "列一列往下"}
+{"thinking": "填 @"}
+{"thinking": "tts [next]"}
+{"thinking": " 開始一"}
+{"thinking": "列一列填"}
+{"thinking": " | @2 ["}
+{"thinking": "next] 這"}
+{"thinking": "一列填完了"}
+{"thinking": "，看還有"}
+{"thinking": "沒有下一列"}
+{"thinking": "\n   ``"}
+{"thinking": "`\n\n   "}
+{"thinking": "For "}
+{"thinking": "the outer loop,"}
+{"thinking": " visits "}
+{"thinking": "are: init,"}
+{"thinking": " "}
+{"thinking": "after "}
+{"thinking": "each "}
+{"thinking": "row. The @2 "}
+{"thinking": "segment \"這一列"}
+{"thinking": "填完了\" "}
+{"thinking": "plays at visits "}
+{"thinking": "2,"}
+{"thinking": "3,4 —"}
+{"thinking": " all "}
+{"thinking": "of which "}
+{"thinking": "follow a "}
+{"thinking": "completed row. "}
+{"thinking": "Correct.\n\n"}
+{"thinking": "   For "}
+{"thinking": "the inner loop "}
+{"thinking": "in a nested "}
+{"thinking": "structure, the "}
+{"thinking": "same "}
+{"thinking": "phrasing "}
+{"thinking": "breaks at "}
+{"thinking": "each new outer iteration'"}
+{"thinking": "s init. "}
+{"thinking": "Hmm. But maybe "}
+{"thinking": "that's "}
+{"thinking": "acceptable —"}
+{"thinking": " or maybe the "}
+{"thinking": "guide intends "}
+{"thinking": "for "}
+{"thinking": "us to "}
+{"thinking": "reference the "}
+{"thinking": "outer "}
+{"thinking": "variable:"}
+{"thinking": " "}
+{"thinking": "e.g., `["}
+{"thinking": "next] 第"}
+{"thinking": " {i}"}
+{"thinking": " 列："}
+{"thinking": "w 從 "}
+{"thinking": "0 數到"}
+{"thinking": " 6` "}
+{"thinking": "for "}
+{"thinking": "init... but "}
+{"thinking": "that only plays "}
+{"thinking": "once ("}
+{"thinking": "v1).\n\n  "}
+{"thinking": " Alternative approach: "}
+{"thinking": "make the "}
+{"thinking": "inner "}
+{"thinking": "for's @2+"}
+{"thinking": " segment neutral "}
+{"thinking": "about "}
+{"thinking": "direction: "}
+{"thinking": "e.g., `["}
+{"thinking": "next] 內"}
+{"thinking": "層迴圈"}
+{"thinking": "，"}
+{"thinking": "w={"}
+{"thinking": "w}`"}
+{"thinking": " — hmm, "}
+{"thinking": "at v8 ("}
+{"thinking": "loop end), w="}
+{"thinking": "6 (last "}
+{"thinking": "value)"}
+{"thinking": ". \"w={"}
+{"thinking": "w}\" "}
+{"thinking": "says "}
+{"thinking": "w=6. "}
+{"thinking": "That's "}
+{"thinking": "factually "}
+{"thinking": "what's "}
+{"thinking": "displayed. It "}
+{"thinking": "doesn't "}
+{"thinking": "claim direction. "}
+{"thinking": "Actually "}
+{"thinking": "per §"}
+{"thinking": "2.2, "}
+{"thinking": "at the last stop,"}
+{"thinking": " {"}
+{"thinking": "w} "}
+{"thinking": "shows the last iteration'"}
+{"thinking": "s value (6),"}
+{"thinking": " so \"w={"}
+{"thinking": "w}\" is "}
+{"thinking": "fine —"}
+{"thinking": " it's just "}
+{"thinking": "stating the current "}
+{"thinking": "loop variable. Hmm,"}
+{"thinking": " but "}
+{"thinking": "it's a bit "}
+{"thinking": "bland.\n\n   "}
+{"thinking": "Actually, "}
+{"thinking": "maybe better: "}
+{"thinking": "don't "}
+{"thinking": "reference "}
+{"thinking": "w at all "}
+{"thinking": "in the for line'"}
+{"thinking": "s @2 "}
+{"thinking": "segment: `[next]"}
+{"thinking": " 內"}
+{"thinking": "層迴圈"}
+{"thinking": "往前進"}
+{"thinking": "`"}
+{"thinking": ". "}
+{"thinking": "Neutral. Works for init ("}
+{"thinking": "starting), mid ("}
+{"thinking": "continuing), "}
+{"thinking": "end ("}
+{"thinking": "about to "}
+{"thinking": "exit —"}
+{"thinking": " \"往前"}
+{"thinking": "進\" "}
+{"thinking": "hmm, "}
+{"thinking": "at the end it "}
+{"thinking": "doesn't "}
+{"thinking": "advance...). \n\n   "}
+{"thinking": "Hmm, honestly, \""}
+{"thinking": "看還有沒"}
+{"thinking": "有下一行\""}
+{"thinking": " "}
+{"thinking": "style: "}
+{"thinking": "at "}
+{"thinking": "v9 ("}
+{"thinking": "new row init), "}
+{"thinking": "the previous "}
+{"thinking": "thing that happened "}
+{"thinking": "was... the outer "}
+{"thinking": "loop "}
+{"thinking": "advanced to row "}
+{"thinking": "2,"}
+{"thinking": " and "}
+{"thinking": "now "}
+{"thinking": "the inner "}
+{"thinking": "loop starts fresh. "}
+{"thinking": "Saying \"這"}
+{"thinking": "一行填完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一行"}
+{"thinking": "\" "}
+{"thinking": "at v9 "}
+{"thinking": "is "}
+{"thinking": "misleading.\n\n"}
+{"thinking": "   Let me "}
+{"thinking": "think about what "}
+{"thinking": "actually happens "}
+{"thinking": "audibly:"}
+{"thinking": " "}
+{"thinking": "v8 "}
+{"thinking": "says \"這一行填"}
+{"thinking": "完了，看還"}
+{"thinking": "有沒有下一"}
+{"thinking": "行\" ("}
+{"thinking": "row 1 "}
+{"thinking": "done, "}
+{"thinking": "w "}
+{"thinking": "exhausted). Then "}
+{"thinking": "v9 "}
+{"thinking": "says the same "}
+{"thinking": "thing again — \""}
+{"thinking": "這"}
+{"thinking": "一行填完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一行\""}
+{"thinking": " — but "}
+{"thinking": "actually "}
+{"thinking": "what happened is "}
+{"thinking": "a new row "}
+{"thinking": "started. Slightly confusing "}
+{"thinking": "but... the student "}
+{"thinking": "sees "}
+{"thinking": "w "}
+{"thinking": "reset to 0 "}
+{"thinking": "and i="}
+{"thinking": "2. Hmm.\n\n   "}
+{"thinking": "Alternative: use @"}
+{"thinking": "N "}
+{"thinking": "with specific "}
+{"thinking": "reasoning. "}
+{"thinking": "Rule 11 says \""}
+{"thinking": "除非有具體"}
+{"thinking": "理由\""}
+{"thinking": " — "}
+{"thinking": "there "}
+{"thinking": "is a specific reason "}
+{"thinking": "here: the inner "}
+{"thinking": "loop "}
+{"thinking": "restarts. "}
+{"thinking": "The "}
+{"thinking": "visit counts "}
+{"thinking": "are deterministic: "}
+{"thinking": "8 "}
+{"thinking": "stops per "}
+{"thinking": "outer iteration. So:\n"}
+{"thinking": "   - "}
+{"thinking": "v1: `[next]"}
+{"thinking": " 內層"}
+{"thinking": "迴圈負"}
+{"thinking": "責行："}
+{"thinking": "w 從 "}
+{"thinking": "0 數到"}
+{"thinking": " 6`\n"}
+{"thinking": "   - "}
+{"thinking": "v2-v7: "}
+{"thinking": "mid-row\n"}
+{"thinking": "   - "}
+{"thinking": "v8: "}
+{"thinking": "row end\n   "}
+{"thinking": "- v9: "}
+{"thinking": "new row init ("}
+{"thinking": "i=2)\n"}
+{"thinking": "   - "}
+{"thinking": "v10-v15: mid\n  "}
+{"thinking": " - v16:"}
+{"thinking": " row end\n  "}
+{"thinking": " - v17:"}
+{"thinking": " new "}
+{"thinking": "row init (i="}
+{"thinking": "3)\n   "}
+{"thinking": "- "}
+{"thinking": "v18-v23: mid\n  "}
+{"thinking": " - v24:"}
+{"thinking": " row end\n\n  "}
+{"thinking": " "}
+{"thinking": "Thresholds: @"}
+{"thinking": "2 (mid),"}
+{"thinking": " @"}
+{"thinking": "8 (row end)"}
+{"thinking": "... "}
+{"thinking": "wait "}
+{"thinking": "but @8 "}
+{"thinking": "selects "}
+{"thinking": "the segment "}
+{"thinking": "for "}
+{"thinking": "visits ≥"}
+{"thinking": "8 "}
+{"thinking": "with "}
+{"thinking": "max threshold ≤"}
+{"thinking": " "}
+{"thinking": "current. "}
+{"thinking": "Segments: @"}
+{"thinking": "1:"}
+{"thinking": " init "}
+{"thinking": "explanation; @2:"}
+{"thinking": " mid; @"}
+{"thinking": "8: "}
+{"thinking": "row-end;"}
+{"thinking": " @9: "}
+{"thinking": "new-row;"}
+{"thinking": " @"}
+{"thinking": "10: "}
+{"thinking": "mid... "}
+{"thinking": "this "}
+{"thinking": "is getting messy. "}
+{"thinking": "Let'"}
+{"thinking": "s see: "}
+{"thinking": "with "}
+{"thinking": "segments [@"}
+{"thinking": "1, @"}
+{"thinking": "2, @8,"}
+{"thinking": " @9, @"}
+{"thinking": "10, @"}
+{"thinking": "16, @17,"}
+{"thinking": " @18, @"}
+{"thinking": "24]:\n"}
+{"thinking": "   - "}
+{"thinking": "v1 →"}
+{"thinking": " @1 ✓\n"}
+{"thinking": "   - "}
+{"thinking": "v2-v7 → @"}
+{"thinking": "2 ("}
+{"thinking": "mid) ✓\n"}
+{"thinking": "   - "}
+{"thinking": "v8 → @8 ("}
+{"thinking": "row end) ✓"}
+{"thinking": "\n   - "}
+{"thinking": "v9 → @"}
+{"thinking": "9 (new row)"}
+{"thinking": " ✓\n   "}
+{"thinking": "- "}
+{"thinking": "v10-v15 → @"}
+{"thinking": "10 (mid) ✓"}
+{"thinking": "\n   - "}
+{"thinking": "v16 → @"}
+{"thinking": "16 (row end)"}
+{"thinking": " ✓\n   "}
+{"thinking": "- v17 → @"}
+{"thinking": "17 (new "}
+{"thinking": "row) ✓\n  "}
+{"thinking": " - "}
+{"thinking": "v18-v23 → @"}
+{"thinking": "18 (mid) ✓"}
+{"thinking": "\n   - "}
+{"thinking": "v24 → @"}
+{"thinking": "24 (row end)"}
+{"thinking": " ✓\n\n   "}
+{"thinking": "That'"}
+{"thinking": "s 9 "}
+{"thinking": "segments. Very "}
+{"thinking": "fragile and "}
+{"thinking": "verbose. "}
+{"thinking": "And rule 11 "}
+{"thinking": "discourages "}
+{"thinking": "it. "}
+{"thinking": "Also §"}
+{"thinking": "9.5:"}
+{"thinking": " "}
+{"thinking": "if "}
+{"thinking": "table size changes, "}
+{"thinking": "all "}
+{"thinking": "these break. "}
+{"thinking": "But the table "}
+{"thinking": "size is hardcoded in "}
+{"thinking": "this program ("}
+{"thinking": "4x7),"}
+{"thinking": " and the "}
+{"thinking": "lesson is about "}
+{"thinking": "this exact program. "}
+{"thinking": "Hmm.\n\n   "}
+{"thinking": "Actually,"}
+{"thinking": " you know what —"}
+{"thinking": " let me "}
+{"thinking": "reconsider. Maybe "}
+{"thinking": "a simpler "}
+{"thinking": "design: make the "}
+{"thinking": "inner for "}
+{"thinking": "line's "}
+{"thinking": "TTS minimal and "}
+{"thinking": "direction-neutral, "}
+{"thinking": "and put the "}
+{"thinking": "richer "}
+{"thinking": "narration on the "}
+{"thinking": "body lines (value "}
+{"thinking": "computation and table "}
+{"thinking": "write), which "}
+{"thinking": "stop exactly once per "}
+{"thinking": "cell and "}
+{"thinking": "have no "}
+{"thinking": "multi-visit "}
+{"thinking": "ambiguity ("}
+{"thinking": "well, "}
+{"thinking": "they "}
+{"thinking": "stop "}
+{"thinking": "21 times, but "}
+{"thinking": "each "}
+{"thinking": "stop is \""}
+{"thinking": "the same "}
+{"thinking": "kind of "}
+{"thinking": "event\":"}
+{"thinking": " compute/"}
+{"thinking": "write "}
+{"thinking": "a cell).\n\n"}
+{"thinking": "   For the "}
+{"thinking": "inner for line: `["}
+{"thinking": "next]"}
+{"thinking": " 內層"}
+{"thinking": "迴圈："}
+{"thinking": "w 從 "}
+{"thinking": "0 數到"}
+{"thinking": " 6，一行"}
+{"thinking": "一行往右 |"}
+{"thinking": " @2 ["}
+{"thinking": "next] "}
+{"thinking": "w 往"}
+{"thinking": "右"}
+{"thinking": "移"}
+{"thinking": "` — hmm \""}
+{"thinking": "w 往右"}
+{"thinking": "移\" at "}
+{"thinking": "v8 ("}
+{"thinking": "end) is "}
+{"thinking": "wrong-ish, at "}
+{"thinking": "v9 ("}
+{"thinking": "reset "}
+{"thinking": "to 0) "}
+{"thinking": "wrong-ish.\n\n   "}
+{"thinking": "OK here's another "}
+{"thinking": "thought: what about "}
+{"thinking": "not "}
+{"thinking": "auto-playing "}
+{"thinking": "through "}
+{"thinking": "every "}
+{"thinking": "inner-for stop "}
+{"thinking": "with narration,"}
+{"thinking": " but... no,"}
+{"thinking": " "}
+{"thinking": "every stop "}
+{"thinking": "needs @tts "}
+{"thinking": "with a command ("}
+{"thinking": "hard standard).\n\n  "}
+{"thinking": " "}
+{"thinking": "Let me "}
+{"thinking": "look at "}
+{"thinking": "the §"}
+{"thinking": "8.5 template "}
+{"thinking": "again:\n\n  "}
+{"thinking": " ```\n   "}
+{"thinking": "TTS 第 7 行"}
+{"thinking": "（"}
+{"thinking": "for 迴圈，"}
+{"thinking": "for (number["}
+{"thinking": "i] = "}
+{"thinking": "0; ...) 的"}
+{"thinking": "迴圈變數"}
+{"thinking": "是 number[i]"}
+{"thinking": "；最後一次"}
+{"thinking": "停在這一行時"}
+{"thinking": "它還是最後"}
+{"thinking": "一圈的值，"}
+{"thinking": "所以這一行不"}
+{"thinking": "講它，見"}
+{"thinking": " "}
+{"thinking": "2.2）：\n    "}
+{"thinking": " [next]"}
+{"thinking": " 開始枚"}
+{"thinking": "[枚]"}
+{"thinking": "舉硬幣"}
+{"thinking": "，coin[i]={"}
+{"thinking": "coin[i]} |"}
+{"thinking": " @"}
+{"thinking": "3 繼續枚"}
+{"thinking": "[枚]"}
+{"thinking": "舉 | @"}
+{"thinking": "6 [next] "}
+{"thinking": "下一枚\n"}
+{"thinking": "   ```\n\n  "}
+{"thinking": " Interesting — \""}
+{"thinking": "繼續"}
+{"thinking": "枚"}
+{"thinking": "舉\" ("}
+{"thinking": "continue "}
+{"thinking": "enumerating) is "}
+{"thinking": "direction-neutral-ish: "}
+{"thinking": "works "}
+{"thinking": "for mid "}
+{"thinking": "iterations. At "}
+{"thinking": "the "}
+{"thinking": "last visit,"}
+{"thinking": " \"下一"}
+{"thinking": "枚\""}
+{"thinking": "... hmm, "}
+{"thinking": "that "}
+{"thinking": "template "}
+{"thinking": "has @6 ["}
+{"thinking": "next] 下一枚"}
+{"thinking": " — "}
+{"thinking": "at the "}
+{"thinking": "last visit (loop "}
+{"thinking": "about to end), \""}
+{"thinking": "下一枚\" "}
+{"thinking": "is "}
+{"thinking": "said but "}
+{"thinking": "there's no "}
+{"thinking": "next "}
+{"thinking": "coin. Hmm, "}
+{"thinking": "but that'"}
+{"thinking": "s the "}
+{"thinking": "official "}
+{"thinking": "template. Actually wait, "}
+{"thinking": "in that template "}
+{"thinking": "the for "}
+{"thinking": "condition is `number["}
+{"thinking": "i]*coin[i]"}
+{"thinking": " <= n` "}
+{"thinking": "so the number of "}
+{"thinking": "iterations varies "}
+{"thinking": "with input —"}
+{"thinking": " they can't "}
+{"thinking": "use "}
+{"thinking": "precise @N "}
+{"thinking": "for the last "}
+{"thinking": "visit. "}
+{"thinking": "They accept \"下一"}
+{"thinking": "枚\" "}
+{"thinking": "being said at the "}
+{"thinking": "end. Hmm, "}
+{"thinking": "actually \""}
+{"thinking": "下一枚\" "}
+{"thinking": "at the "}
+{"thinking": "very "}
+{"thinking": "last stop "}
+{"thinking": "is "}
+{"thinking": "a minor "}
+{"thinking": "inaccuracy "}
+{"thinking": "they tolerate?"}
+{"thinking": " Or "}
+{"thinking": "maybe... hmm.\n\n   "}
+{"thinking": "Actually wait, "}
+{"thinking": "let me re-read §"}
+{"thinking": "2.2 "}
+{"thinking": "rule 5: \""}
+{"thinking": "for 行旁"}
+{"thinking": "白不要"}
+{"thinking": "寫「換第"}
+{"thinking": " {i}"}
+{"thinking": " 列」這種"}
+{"thinking": "預告下一"}
+{"thinking": "圈的話\" —"}
+{"thinking": " don't "}
+{"thinking": "announce "}
+{"thinking": "the NEXT iteration. \""}
+{"thinking": "下一枚\" "}
+{"thinking": "is "}
+{"thinking": "kind of "}
+{"thinking": "announcing... "}
+{"thinking": "but "}
+{"thinking": "the template "}
+{"thinking": "uses it. "}
+{"thinking": "Confusing. The "}
+{"thinking": "safest "}
+{"thinking": "is \""}
+{"thinking": "這一圈做完了"}
+{"thinking": "，看還有"}
+{"thinking": "沒有下一圈"}
+{"thinking": "\" ("}
+{"thinking": "§"}
+{"thinking": "2.2 "}
+{"thinking": "rule 5'"}
+{"thinking": "s recommended phrasing).\n\n"}
+{"thinking": "   OK "}
+{"thinking": "let me just "}
+{"thinking": "go with a pragmatic "}
+{"thinking": "design:\n\n   "}
+{"thinking": "Inner for line: `["}
+{"thinking": "next] 內"}
+{"thinking": "層迴"}
+{"thinking": "圈："}
+{"thinking": "w 負"}
+{"thinking": "責行，"}
+{"thinking": "從 "}
+{"thinking": "0 數到 "}
+{"thinking": "6 | @2 ["}
+{"thinking": "next] "}
+{"thinking": "這一行做"}
+{"thinking": "完了，看還"}
+{"thinking": "有沒有下一"}
+{"thinking": "行`\n"}
+{"thinking": "   \n   "}
+{"thinking": "The @"}
+{"thinking": "2 segment at "}
+{"thinking": "v9/"}
+{"thinking": "v17 (new "}
+{"thinking": "row init) "}
+{"thinking": "says \"這一行做"}
+{"thinking": "完了\""}
+{"thinking": " — "}
+{"thinking": "technically "}
+{"thinking": "the previous row'"}
+{"thinking": "s "}
+{"thinking": "last "}
+{"thinking": "cell... no wait. "}
+{"thinking": "Hmm, at "}
+{"thinking": "v9, "}
+{"thinking": "what "}
+{"thinking": "just happened:"}
+{"thinking": " "}
+{"thinking": "outer loop "}
+{"thinking": "incremented to "}
+{"thinking": "i=2, "}
+{"thinking": "inner loop "}
+{"thinking": "re-initialized "}
+{"thinking": "w=0. "}
+{"thinking": "The last "}
+{"thinking": "thing that happened was "}
+{"thinking": "row 1 "}
+{"thinking": "finished ("}
+{"thinking": "v8 "}
+{"thinking": "said \"這一行做"}
+{"thinking": "完了\")"}
+{"thinking": ". So "}
+{"thinking": "v9 saying \"這"}
+{"thinking": "一行做完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一行\""}
+{"thinking": " —"}
+{"thinking": " the "}
+{"thinking": "student "}
+{"thinking": "just heard "}
+{"thinking": "it at v8,"}
+{"thinking": " "}
+{"thinking": "hears "}
+{"thinking": "again at v9,"}
+{"thinking": " then sees w="}
+{"thinking": "0,"}
+{"thinking": " i="}
+{"thinking": "2. "}
+{"thinking": "It's "}
+{"thinking": "mildly "}
+{"thinking": "confusing but the "}
+{"thinking": "visual ("}
+{"thinking": "w "}
+{"thinking": "reset,"}
+{"thinking": " "}
+{"thinking": "new row) "}
+{"thinking": "tells the story. \n\n"}
+{"thinking": "   Alternatively, "}
+{"thinking": "phrase @"}
+{"thinking": "2 "}
+{"thinking": "as: `[next]"}
+{"thinking": " 換下一"}
+{"thinking": "行` —"}
+{"thinking": " "}
+{"thinking": "at v8 ("}
+{"thinking": "end)"}
+{"thinking": " "}
+{"thinking": "wrong. \n\n"}
+{"thinking": "   "}
+{"thinking": "Or: `[next]"}
+{"thinking": " 內"}
+{"thinking": "層迴圈"}
+{"thinking": "繼續`"}
+{"thinking": " — "}
+{"thinking": "neutral-ish. At v8:"}
+{"thinking": " \"繼"}
+{"thinking": "續\" but "}
+{"thinking": "it's ending. "}
+{"thinking": "At v9:"}
+{"thinking": " \"繼"}
+{"thinking": "續\" "}
+{"thinking": "after a "}
+{"thinking": "reset — "}
+{"thinking": "OK-ish ("}
+{"thinking": "the loop continues "}
+{"thinking": "with a new row).\n\n"}
+{"thinking": "   Hmm, "}
+{"thinking": "honestly, "}
+{"thinking": "I think the "}
+{"thinking": "cleanest "}
+{"thinking": "neutral phrasing for "}
+{"thinking": "the inner "}
+{"thinking": "for @2 "}
+{"thinking": "segment: `[next]"}
+{"thinking": " 看看"}
+{"thinking": " "}
+{"thinking": "w 和"}
+{"thinking": " "}
+{"thinking": "i 現在"}
+{"thinking": "是多少` — "}
+{"thinking": "no, "}
+{"thinking": "too vague.\n\n   "}
+{"thinking": "Let me think "}
+{"thinking": "differently. What "}
+{"thinking": "if the inner for "}
+{"thinking": "line's "}
+{"thinking": "guide shows the "}
+{"thinking": "current row "}
+{"thinking": "being filled: `{"}
+{"thinking": "table[i]}`?"}
+{"thinking": " "}
+{"thinking": "Hmm, that "}
+{"thinking": "shows "}
+{"thinking": "row i as a "}
+{"thinking": "container. "}
+{"thinking": "Actually,"}
+{"thinking": " would {"}
+{"thinking": "table[i]}"}
+{"thinking": " render as a "}
+{"thinking": "1D "}
+{"thinking": "vector "}
+{"thinking": "view? "}
+{"thinking": "table[i] is "}
+{"thinking": "a vector<int>. "}
+{"thinking": "It might "}
+{"thinking": "create a separate "}
+{"thinking": "container card "}
+{"thinking": "showing "}
+{"thinking": "that row. "}
+{"thinking": "That could be "}
+{"thinking": "nice: \""}
+{"thinking": "now filling row i\""}
+{"thinking": ". But "}
+{"thinking": "I'm not sure "}
+{"thinking": "how the system handles "}
+{"thinking": "indexing "}
+{"thinking": "into a "}
+{"thinking": "2D vector "}
+{"thinking": "in guide "}
+{"thinking": "tokens — {"}
+{"thinking": "table[i]}"}
+{"thinking": " "}
+{"thinking": "should "}
+{"thinking": "evaluate "}
+{"thinking": "fine "}
+{"thinking": "via GDB ("}
+{"thinking": "table[i] is "}
+{"thinking": "a vector<int>). "}
+{"thinking": "It would render as "}
+{"thinking": "a 1D "}
+{"thinking": "container. Hmm, "}
+{"thinking": "but it might also "}
+{"thinking": "be "}
+{"thinking": "treated as a "}
+{"thinking": "highlight "}
+{"thinking": "attempt on "}
+{"thinking": "the 2D "}
+{"thinking": "view? "}
+{"thinking": "Unclear. "}
+{"thinking": "Risky. Let me avoid {"}
+{"thinking": "table[i]}"}
+{"thinking": " and "}
+{"thinking": "stick with {table["}
+{"thinking": "i][w]} "}
+{"thinking": "for cell "}
+{"thinking": "highlights.\n\n   Actually,"}
+{"thinking": " hmm, "}
+{"thinking": "wait. Let me reconsider "}
+{"thinking": "whether to "}
+{"thinking": "even show "}
+{"thinking": "much on the for "}
+{"thinking": "lines. "}
+{"thinking": "Rule 12: \"@"}
+{"thinking": "guide 只放要"}
+{"thinking": "顯示在"}
+{"thinking": "右側面板的"}
+{"thinking": "變數或容器"}
+{"thinking": "...沒有可"}
+{"thinking": "顯示的"}
+{"thinking": "變數就省"}
+{"thinking": "略 @guide\""}
+{"thinking": ". For "}
+{"thinking": "for lines, "}
+{"thinking": "I could "}
+{"thinking": "omit @guide "}
+{"thinking": "entirely. The "}
+{"thinking": "container panel "}
+{"thinking": "keeps showing table ("}
+{"thinking": "once "}
+{"thinking": "opened)"}
+{"thinking": ". "}
+{"thinking": "Actually —"}
+{"thinking": " does the container "}
+{"thinking": "panel persist "}
+{"thinking": "across "}
+{"thinking": "stops? I believe "}
+{"thinking": "containers "}
+{"thinking": "shown in the "}
+{"thinking": "Container panel "}
+{"thinking": "persist "}
+{"thinking": "once "}
+{"thinking": "they've been "}
+{"thinking": "captured;"}
+{"thinking": " the "}
+{"thinking": "panel "}
+{"thinking": "shows "}
+{"thinking": "all containers that have "}
+{"thinking": "been referenced. The "}
+{"thinking": "data refreshes when "}
+{"thinking": "the declaring function's "}
+{"thinking": "lines execute. "}
+{"thinking": "Since "}
+{"thinking": "we're "}
+{"thinking": "always in main, "}
+{"thinking": "the "}
+{"thinking": "table data "}
+{"thinking": "stays current. I'"}
+{"thinking": "ll reference {table}"}
+{"thinking": " on the declaration "}
+{"thinking": "line and maybe on "}
+{"thinking": "a few "}
+{"thinking": "key lines "}
+{"thinking": "to be safe.\n\n  "}
+{"thinking": " Hmm, actually,"}
+{"thinking": " I realize I "}
+{"thinking": "should double-check: "}
+{"thinking": "does the "}
+{"thinking": "Container panel need "}
+{"thinking": "continuous @"}
+{"thinking": "guide references to "}
+{"thinking": "keep updating? "}
+{"thinking": "From "}
+{"thinking": "the guide'"}
+{"thinking": "s §"}
+{"thinking": "2.3:"}
+{"thinking": " \"容"}
+{"thinking": "器的視覺"}
+{"thinking": "化資料是"}
+{"thinking": "引擎每次執"}
+{"thinking": "行到該"}
+{"thinking": "變數宣告所在"}
+{"thinking": "的那個函式"}
+{"thinking": "自己的程式"}
+{"thinking": "碼行時才"}
+{"thinking": "刷新的一份快照"}
+{"thinking": "\". "}
+{"thinking": "This suggests "}
+{"thinking": "the snapshot "}
+{"thinking": "refreshes as "}
+{"thinking": "lines execute ("}
+{"thinking": "in the "}
+{"thinking": "declaring function), "}
+{"thinking": "regardless of @guide "}
+{"thinking": "references?"}
+{"thinking": " "}
+{"thinking": "Or does "}
+{"thinking": "the @guide reference "}
+{"thinking": "trigger the "}
+{"thinking": "display? I "}
+{"thinking": "think: the "}
+{"thinking": "Container panel displays containers "}
+{"thinking": "that have been referenced "}
+{"thinking": "in @guide "}
+{"thinking": "at some point; "}
+{"thinking": "the data "}
+{"thinking": "refreshes "}
+{"thinking": "per "}
+{"thinking": "line execution. "}
+{"thinking": "To be safe, "}
+{"thinking": "referencing {table} "}
+{"thinking": "on the "}
+{"thinking": "main lines ("}
+{"thinking": "declaration, write "}
+{"thinking": "line, "}
+{"thinking": "corner "}
+{"thinking": "line) "}
+{"thinking": "is good "}
+{"thinking": "practice. "}
+{"thinking": "Many "}
+{"thinking": "example lessons "}
+{"thinking": "reference "}
+{"thinking": "the container on "}
+{"thinking": "most lines.\n\n   "}
+{"thinking": "Let me "}
+{"thinking": "look at the §"}
+{"thinking": "4.9 example:"}
+{"thinking": " `pair:"}
+{"thinking": "cost,dp,"}
+{"thinking": "nxt` — \"容器"}
+{"thinking": "要目前確實"}
+{"thinking": "有資料（"}
+{"thinking": "該行或"}
+{"thinking": "更早之前的 @"}
+{"thinking": "guide 有引用過"}
+{"thinking": "）才會真的"}
+{"thinking": "並排\". "}
+{"thinking": "So "}
+{"thinking": "referencing "}
+{"thinking": "on "}
+{"thinking": "some lines "}
+{"thinking": "suffices "}
+{"thinking": "for "}
+{"thinking": "it to have data.\n\n"}
+{"thinking": "   "}
+{"thinking": "I'll "}
+{"thinking": "reference {table} "}
+{"thinking": "on: declaration,"}
+{"thinking": " "}
+{"thinking": "the write line ("}
+{"thinking": "via {table[i]["}
+{"thinking": "w]:"}
+{"thinking": "lightblue} — hmm,"}
+{"thinking": " "}
+{"thinking": "does {"}
+{"thinking": "table[i]["}
+{"thinking": "w]} "}
+{"thinking": "count as "}
+{"thinking": "referencing {"}
+{"thinking": "table}?"}
+{"thinking": " "}
+{"thinking": "Probably yes, it'"}
+{"thinking": "s the same container "}
+{"thinking": "with an index "}
+{"thinking": "highlight). And the "}
+{"thinking": "corner line {"}
+{"thinking": "table[3]["}
+{"thinking": "6]:orange}"}
+{"thinking": ".\n\n   "}
+{"thinking": "Hmm, but "}
+{"thinking": "to "}
+{"thinking": "keep the "}
+{"thinking": "full 2D "}
+{"thinking": "grid visible "}
+{"thinking": "and updating, "}
+{"thinking": "maybe reference {table}"}
+{"thinking": " on the for "}
+{"thinking": "lines "}
+{"thinking": "too. Actually, let "}
+{"thinking": "me think about what "}
+{"thinking": "the "}
+{"thinking": "right panel shows: "}
+{"thinking": "the "}
+{"thinking": "Visualizer panel shows "}
+{"thinking": "guide text/"}
+{"thinking": "variables; the "}
+{"thinking": "Container panel shows "}
+{"thinking": "container "}
+{"thinking": "cards. If I "}
+{"thinking": "write {table}"}
+{"thinking": " in @"}
+{"thinking": "guide, "}
+{"thinking": "the table card appears/"}
+{"thinking": "updates in Container "}
+{"thinking": "panel. If I "}
+{"thinking": "write {table[i]["}
+{"thinking": "w]:"}
+{"thinking": "lightblue}, the "}
+{"thinking": "cell gets highlighted "}
+{"thinking": "in the "}
+{"thinking": "table "}
+{"thinking": "card (and "}
+{"thinking": "the card "}
+{"thinking": "exists because "}
+{"thinking": "table was referenced "}
+{"thinking": "before)"}
+{"thinking": ". I think "}
+{"thinking": "once referenced,"}
+{"thinking": " the card "}
+{"thinking": "persists. \n\n"}
+{"thinking": "   "}
+{"thinking": "To be safe and "}
+{"thinking": "simple:"}
+{"thinking": " "}
+{"thinking": "reference {table} "}
+{"thinking": "on "}
+{"thinking": "declaration and "}
+{"thinking": "on the write line "}
+{"thinking": "include both {"}
+{"thinking": "table}"}
+{"thinking": " and {table["}
+{"thinking": "i][w]:"}
+{"thinking": "lightblue}? "}
+{"thinking": "That might be "}
+{"thinking": "redundant. "}
+{"thinking": "Hmm. Actually "}
+{"thinking": "including {table}"}
+{"thinking": " on "}
+{"thinking": "the write line ensures "}
+{"thinking": "the "}
+{"thinking": "2D grid "}
+{"thinking": "is "}
+{"thinking": "being "}
+{"thinking": "refreshed. Let me include "}
+{"thinking": "it:"}
+{"thinking": " `"}
+{"thinking": "@guide {"}
+{"thinking": "table} {"}
+{"thinking": "table[i][w]:"}
+{"thinking": "lightblue}`"}
+{"thinking": ". Hmm, "}
+{"thinking": "wait — "}
+{"thinking": "would that "}
+{"thinking": "cause the "}
+{"thinking": "table to "}
+{"thinking": "render twice ("}
+{"thinking": "once as "}
+{"thinking": "full "}
+{"thinking": "grid, once "}
+{"thinking": "as... no, {"}
+{"thinking": "table[i]["}
+{"thinking": "w]} is "}
+{"thinking": "a highlight "}
+{"thinking": "token on the "}
+{"thinking": "same container, not "}
+{"thinking": "a separate card). "}
+{"thinking": "I "}
+{"thinking": "believe {table[i]["}
+{"thinking": "w]:"}
+{"thinking": "lightblue} "}
+{"thinking": "highlights "}
+{"thinking": "a cell in the "}
+{"thinking": "table "}
+{"thinking": "card. "}
+{"thinking": "And {table}"}
+{"thinking": " ensures the card "}
+{"thinking": "shows. "}
+{"thinking": "Actually, I think "}
+{"thinking": "just {"}
+{"thinking": "table[i]["}
+{"thinking": "w]:lightblue}"}
+{"thinking": " "}
+{"thinking": "would also "}
+{"thinking": "ensure the card "}
+{"thinking": "shows ("}
+{"thinking": "it references "}
+{"thinking": "table). "}
+{"thinking": "Let me "}
+{"thinking": "keep it simple: "}
+{"thinking": "on the write line,"}
+{"thinking": " `@guide {"}
+{"thinking": "table[i]["}
+{"thinking": "w]:lightblue}`"}
+{"thinking": ".\n\n   Hmm,"}
+{"thinking": " but actually —"}
+{"thinking": " I "}
+{"thinking": "want "}
+{"thinking": "the "}
+{"thinking": "full "}
+{"thinking": "table visible "}
+{"thinking": "at all times "}
+{"thinking": "so "}
+{"thinking": "students see the fill "}
+{"thinking": "progress. The "}
+{"thinking": "Container panel "}
+{"thinking": "card "}
+{"thinking": "for table persists "}
+{"thinking": "once "}
+{"thinking": "created. I'"}
+{"thinking": "m fairly "}
+{"thinking": "confident. OK.\n\n"}
+{"thinking": "Now let me also "}
+{"thinking": "reconsider: "}
+{"thinking": "maybe I'"}
+{"thinking": "m "}
+{"thinking": "overcomplicating the inner for "}
+{"thinking": "line. Let me "}
+{"thinking": "look at "}
+{"thinking": "the overall structure "}
+{"thinking": "and "}
+{"thinking": "simplify "}
+{"thinking": "narration:\n\n"}
+{"thinking": "Design "}
+{"thinking": "v2:\n\n```"}
+{"thinking": "cpp\n//"}
+{"thinking": " 教案："}
+{"thinking": "DP 課"}
+{"thinking": " ②——兩"}
+{"thinking": "層迴"}
+{"thinking": "圈把一張"}
+{"thinking": "表填滿"}
+{"thinking": "\n//"}
+{"thinking": " 跟第 "}
+{"thinking": "① 課"}
+{"thinking": "比只多一件事"}
+{"thinking": "：格子從一"}
+{"thinking": "列變成一張"}
+{"thinking": "表，所以編"}
+{"thinking": "號要兩個"}
+{"thinking": "（列 i、"}
+{"thinking": "行 w）。\n"}
+{"thinking": "// 這張"}
+{"thinking": "表的大小（"}
+{"thinking": "4 列 "}
+{"thinking": "7 行）和第"}
+{"thinking": " ③"}
+{"thinking": " 課的背包表"}
+{"thinking": "一模一樣，"}
+{"thinking": "中間的公式"}
+{"thinking": "故意寫得很"}
+{"thinking": "笨。\n#include "}
+{"thinking": "<iostream>\n#include "}
+{"thinking": "<vector>\n\nint "}
+{"thinking": "main() {\n    "}
+{"thinking": "std::vector<std::"}
+{"thinking": "vector<int>> "}
+{"thinking": "table(4, "}
+{"thinking": "std::vector<int>("}
+{"thinking": "7, "}
+{"thinking": "0)); "}
+{"thinking": " //@ @guide {"}
+{"thinking": "table} @"}
+{"thinking": "tts [next]"}
+{"thinking": " 先開一張"}
+{"thinking": " 4 列"}
+{"thinking": " 7 行的"}
+{"thinking": "表，每一格"}
+{"thinking": "都先放"}
+{"thinking": " 0，"}
+{"thinking": "等一下用"}
+{"thinking": "兩層"}
+{"thinking": "迴圈把它填"}
+{"thinking": "滿 @"}
+{"thinking": "layout sidebar:55 "}
+{"thinking": "open:container\n   "}
+{"thinking": " for (int "}
+{"thinking": "i = 1;"}
+{"thinking": " i <= "}
+{"thinking": "3; ++i)"}
+{"thinking": " {  //@ @"}
+{"thinking": "tts ["}
+{"thinking": "next] 外層"}
+{"thinking": "迴圈管"}
+{"thinking": "列："}
+{"thinking": "i 從 "}
+{"thinking": "1 數到 "}
+{"thinking": "3，一次"}
+{"thinking": "填一整"}
+{"thinking": "列 | @"}
+{"thinking": "2 [next] "}
+{"thinking": "這一列填"}
+{"thinking": "完了，看還"}
+{"thinking": "有沒有下一"}
+{"thinking": "列\n       "}
+{"thinking": " for (int "}
+{"thinking": "w = 0;"}
+{"thinking": " w <= "}
+{"thinking": "6; ++"}
+{"thinking": "w) {  //@"}
+{"thinking": " @tts ["}
+{"thinking": "next] 內"}
+{"thinking": "層迴"}
+{"thinking": "圈管行"}
+{"thinking": "：w 從"}
+{"thinking": " 0 數"}
+{"thinking": "到 6，"}
+{"thinking": "把這一列"}
+{"thinking": "一行一行填"}
+{"thinking": "滿 | @"}
+{"thinking": "2 [next] "}
+{"thinking": "這一行做完了"}
+{"thinking": "，看還有"}
+{"thinking": "沒有下一行"}
+{"thinking": "\n            int "}
+{"thinking": "value = i * "}
+{"thinking": "10 + w;"}
+{"thinking": "  //@ @"}
+{"thinking": "guide {value} @"}
+{"thinking": "tts ["}
+{"thinking": "next] 用"}
+{"thinking": "公式算出"}
+{"thinking": "這一格的值"}
+{"thinking": "：{i}"}
+{"thinking": " 乘 "}
+{"thinking": "10 加 {w}"}
+{"thinking": "，等於 {"}
+{"thinking": "value} | @"}
+{"thinking": "2 [next]"}
+{"thinking": " {i} "}
+{"thinking": "乘 10 加"}
+{"thinking": " {w}，"}
+{"thinking": "算"}
+{"thinking": "出 {value}\n"}
+{"thinking": "            table[i]["}
+{"thinking": "w] = "}
+{"thinking": "value;  //@ @"}
+{"thinking": "guide {table["}
+{"thinking": "i][w]:"}
+{"thinking": "lightblue} @"}
+{"thinking": "tts ["}
+{"thinking": "next] ["}
+{"thinking": "anim]把"}
+{"thinking": " {value}"}
+{"thinking": " 寫進第 {"}
+{"thinking": "i} 列"}
+{"thinking": "第 {w}"}
+{"thinking": " 行 | @"}
+{"thinking": "2 [next] ["}
+{"thinking": "anim]第"}
+{"thinking": " {i}"}
+{"thinking": " 列第 {"}
+{"thinking": "w} 行"}
+{"thinking": "寫入 {"}
+{"thinking": "value}"}
+{"thinking": " @layout pop:"}
+{"thinking": "table\n        }\n"}
+{"thinking": "    }\n    "}
+{"thinking": "int corner = table["}
+{"thinking": "3][6];"}
+{"thinking": "  //@ @"}
+{"thinking": "guide {table["}
+{"thinking": "3][6]:"}
+{"thinking": "orange} {corner}"}
+{"thinking": " @tts ["}
+{"thinking": "next] ["}
+{"thinking": "anim]表格"}
+{"thinking": "填滿了"}
+{"thinking": "，"}
+{"thinking": "讀出"}
+{"thinking": "右下角第"}
+{"thinking": " 3 列"}
+{"thinking": "第 6 行"}
+{"thinking": "，值"}
+{"thinking": "是 {corner}"}
+{"thinking": " @layout pop:"}
+{"thinking": "table:orange\n"}
+{"thinking": "    "}
+{"thinking": "std::cout << "}
+{"thinking": "corner << \"\\n\";"}
+{"thinking": "  //@ @"}
+{"thinking": "guide {corner} @"}
+{"thinking": "tts ["}
+{"thinking": "next] 把 {"}
+{"thinking": "corner} 印到"}
+{"thinking": "螢幕"}
+{"thinking": "上\n    "}
+{"thinking": "return 0; "}
+{"thinking": " //@ @"}
+{"thinking": "tts [next] "}
+{"thinking": "main 回傳 "}
+{"thinking": "0，程式正常"}
+{"thinking": "結束\n}"}
+{"thinking": "  //@ @"}
+{"thinking": "tts [continue]"}
+{"thinking": " 兩"}
+{"thinking": "層迴圈"}
+{"thinking": "把一張表"}
+{"thinking": "填滿，"}
+{"thinking": "這一"}
+{"thinking": "課到此"}
+{"thinking": "結束\n``"}
+{"thinking": "`\n\nWait,"}
+{"thinking": " there's an "}
+{"thinking": "issue with the inner "}
+{"thinking": "for "}
+{"thinking": "line's @2 "}
+{"thinking": "segment at "}
+{"thinking": "new-row "}
+{"thinking": "inits ("}
+{"thinking": "v9, v17)"}
+{"thinking": ". Let me "}
+{"thinking": "reconsider... "}
+{"thinking": "Actually, you know,"}
+{"thinking": " let me reconsider "}
+{"thinking": "the "}
+{"thinking": "phrasing "}
+{"thinking": "to be "}
+{"thinking": "truly direction-neutral "}
+{"thinking": "for the inner "}
+{"thinking": "loop. "}
+{"thinking": "What about:"}
+{"thinking": " `[next]"}
+{"thinking": " 內層"}
+{"thinking": "迴圈："}
+{"thinking": "w 走"}
+{"thinking": "到 {"}
+{"thinking": "w}`"}
+{"thinking": " —"}
+{"thinking": " hmm, at "}
+{"thinking": "v8 (loop "}
+{"thinking": "end), "}
+{"thinking": "w=6 ("}
+{"thinking": "last value), \""}
+{"thinking": "w 走到"}
+{"thinking": " 6\" "}
+{"thinking": "is fine. At "}
+{"thinking": "v9 (init),"}
+{"thinking": " w=0,"}
+{"thinking": " \""}
+{"thinking": "w 走到 "}
+{"thinking": "0\" —"}
+{"thinking": " fine ("}
+{"thinking": "it "}
+{"thinking": "walked to 0,"}
+{"thinking": " "}
+{"thinking": "starting fresh). At "}
+{"thinking": "mid, \""}
+{"thinking": "w 走到 "}
+{"thinking": "3\" —"}
+{"thinking": " fine. "}
+{"thinking": "Actually this "}
+{"thinking": "is "}
+{"thinking": "quite neutral! \""}
+{"thinking": "w 走到"}
+{"thinking": " {w}\" "}
+{"thinking": "describes the "}
+{"thinking": "state without "}
+{"thinking": "claiming direction. "}
+{"thinking": "Hmm, but "}
+{"thinking": "per §"}
+{"thinking": "2.2, at the "}
+{"thinking": "last stop {"}
+{"thinking": "w} shows "}
+{"thinking": "the last iteration's "}
+{"thinking": "value (6)"}
+{"thinking": " — \""}
+{"thinking": "w 走到 "}
+{"thinking": "6\" —"}
+{"thinking": " "}
+{"thinking": "fine.\n\n"}
+{"thinking": "Hmm wait, but "}
+{"thinking": "actually there's a "}
+{"thinking": "subtlety: "}
+{"thinking": "at v8 ("}
+{"thinking": "the "}
+{"thinking": "loop-end stop),"}
+{"thinking": " "}
+{"thinking": "is {"}
+{"thinking": "w} "}
+{"thinking": "even "}
+{"thinking": "valid? The "}
+{"thinking": "loop variable w is "}
+{"thinking": "declared "}
+{"thinking": "in the for "}
+{"thinking": "statement,"}
+{"thinking": " so after the "}
+{"thinking": "loop "}
+{"thinking": "ends... §"}
+{"thinking": "2.2 "}
+{"thinking": "says:"}
+{"thinking": " \""}
+{"thinking": "遞增段的最"}
+{"thinking": "後一次（"}
+{"thinking": "迴圈要結"}
+{"thinking": "束了）|"}
+{"thinking": " 最後一圈的"}
+{"thinking": "值（不是 "}
+{"thinking": "n）| 迴"}
+{"thinking": "圈結束後"}
+{"thinking": " i 已經不存在"}
+{"thinking": "，畫面"}
+{"thinking": "留著這一行"}
+{"thinking": "執行前的"}
+{"thinking": "值\""}
+{"thinking": ". So {"}
+{"thinking": "w} displays "}
+{"thinking": "6 ("}
+{"thinking": "the last "}
+{"thinking": "value,"}
+{"thinking": " from "}
+{"thinking": "the previous "}
+{"thinking": "state). OK "}
+{"thinking": "so \""}
+{"thinking": "w 走到 {"}
+{"thinking": "w}\" "}
+{"thinking": "would say \""}
+{"thinking": "w 走到 "}
+{"thinking": "6\" at "}
+{"thinking": "the end. "}
+{"thinking": "Fine.\n\n"}
+{"thinking": "But hmm, \""}
+{"thinking": "w 走到"}
+{"thinking": " {w}\" "}
+{"thinking": "for "}
+{"thinking": "every visit "}
+{"thinking": "2+ is "}
+{"thinking": "repetitive but informative. "}
+{"thinking": "Actually, let me "}
+{"thinking": "combine: `[next]"}
+{"thinking": " 內層"}
+{"thinking": "迴圈："}
+{"thinking": "w 走到"}
+{"thinking": " {w}` —"}
+{"thinking": " hmm, "}
+{"thinking": "it "}
+{"thinking": "doesn't say "}
+{"thinking": "what "}
+{"thinking": "w "}
+{"thinking": "means. "}
+{"thinking": "First visit "}
+{"thinking": "explains. "}
+{"thinking": "OK.\n\nActually "}
+{"thinking": "hold on, let "}
+{"thinking": "me reconsider. "}
+{"thinking": "Maybe simpler "}
+{"thinking": "and more robust: "}
+{"thinking": "for the inner for "}
+{"thinking": "line, @"}
+{"thinking": "2 "}
+{"thinking": "segment: `[next]"}
+{"thinking": " 內層"}
+{"thinking": "迴圈"}
+{"thinking": "繼續，"}
+{"thinking": "w={"}
+{"thinking": "w}`"}
+{"thinking": ". "}
+{"thinking": "At v8:"}
+{"thinking": " \"w="}
+{"thinking": "6\" ("}
+{"thinking": "last "}
+{"thinking": "value)"}
+{"thinking": " — fine. "}
+{"thinking": "At v9: \""}
+{"thinking": "w=0\""}
+{"thinking": " — fine ("}
+{"thinking": "fresh start). "}
+{"thinking": "Neutral. "}
+{"thinking": "Hmm, \""}
+{"thinking": "繼續"}
+{"thinking": "\" at "}
+{"thinking": "v8 ("}
+{"thinking": "about to "}
+{"thinking": "exit)"}
+{"thinking": "... \"內"}
+{"thinking": "層迴"}
+{"thinking": "圈繼"}
+{"thinking": "續\" "}
+{"thinking": "then "}
+{"thinking": "the loop exits — "}
+{"thinking": "minor "}
+{"thinking": "mismatch. \n\n"}
+{"thinking": "Or drop the "}
+{"thinking": "verb: `[next]"}
+{"thinking": " w={w}`"}
+{"thinking": " — "}
+{"thinking": "super neutral. At "}
+{"thinking": "v8: \""}
+{"thinking": "w=6\""}
+{"thinking": ". At v9:"}
+{"thinking": " \"w="}
+{"thinking": "0\". "}
+{"thinking": "Hmm, but "}
+{"thinking": "that's "}
+{"thinking": "very terse "}
+{"thinking": "and doesn't "}
+{"thinking": "help.\n\n"}
+{"thinking": "Let me think about "}
+{"thinking": "what the student "}
+{"thinking": "needs at each "}
+{"thinking": "inner-for stop:"}
+{"thinking": " "}
+{"thinking": "mainly to "}
+{"thinking": "see "}
+{"thinking": "w "}
+{"thinking": "advancing ("}
+{"thinking": "or "}
+{"thinking": "resetting). The "}
+{"thinking": "visual ("}
+{"thinking": "highlight "}
+{"thinking": "moving)"}
+{"thinking": " "}
+{"thinking": "does the "}
+{"thinking": "work. "}
+{"thinking": "The narration "}
+{"thinking": "can be "}
+{"thinking": "minimal. I'll go "}
+{"thinking": "with something like:\n\n"}
+{"thinking": "`[next]"}
+{"thinking": " 內層"}
+{"thinking": "迴圈管"}
+{"thinking": "行："}
+{"thinking": "w 從 "}
+{"thinking": "0 數到 "}
+{"thinking": "6，一行一行往"}
+{"thinking": "右填"}
+{"thinking": " | @2 ["}
+{"thinking": "next] "}
+{"thinking": "w 走到 {"}
+{"thinking": "w}`"}
+{"thinking": "\n\nHmm, "}
+{"thinking": "wait,"}
+{"thinking": " but \""}
+{"thinking": "w 走"}
+{"thinking": "到 {w}\""}
+{"thinking": " at v8 —"}
+{"thinking": " the loop "}
+{"thinking": "is "}
+{"thinking": "ending, "}
+{"thinking": "w "}
+{"thinking": "shows 6. \""}
+{"thinking": "w 走"}
+{"thinking": "到 6\""}
+{"thinking": " — "}
+{"thinking": "accurate. "}
+{"thinking": "At v9 —"}
+{"thinking": " "}
+{"thinking": "w=0, \""}
+{"thinking": "w 走"}
+{"thinking": "到 0\""}
+{"thinking": " — accurate ("}
+{"thinking": "it reset)"}
+{"thinking": ". OK "}
+{"thinking": "I like this. "}
+{"thinking": "Actually hmm, one "}
+{"thinking": "more consideration: "}
+{"thinking": "is \""}
+{"thinking": "走到"}
+{"thinking": "\" "}
+{"thinking": "natural "}
+{"thinking": "for "}
+{"thinking": "a reset? \""}
+{"thinking": "w 走到"}
+{"thinking": " 0\" "}
+{"thinking": "after "}
+{"thinking": "finishing row 1 —"}
+{"thinking": " the student sees "}
+{"thinking": "w "}
+{"thinking": "jumped back to "}
+{"thinking": "0. \"走到 "}
+{"thinking": "0\" "}
+{"thinking": "is... acceptable.\n\n"}
+{"thinking": "Alternatively: `[next]"}
+{"thinking": " 現在"}
+{"thinking": " w={w}`"}
+{"thinking": " — "}
+{"thinking": "fully neutral. "}
+{"thinking": "Let me go with "}
+{"thinking": "a "}
+{"thinking": "slightly "}
+{"thinking": "richer version: `["}
+{"thinking": "next] "}
+{"thinking": "w 走到 {"}
+{"thinking": "w}`"}
+{"thinking": ". Hmm, actually,"}
+{"thinking": " "}
+{"thinking": "hmm.\n\n"}
+{"thinking": "Wait, actually, "}
+{"thinking": "maybe I should reconsider "}
+{"thinking": "using @N thresholds "}
+{"thinking": "with "}
+{"thinking": "specific "}
+{"thinking": "justification. Rule 11:"}
+{"thinking": " \"@"}
+{"thinking": "N 門"}
+{"thinking": "檻只用來"}
+{"thinking": "區分「第一次"}
+{"thinking": "」與「之"}
+{"thinking": "後」，除非"}
+{"thinking": "有具體理由"}
+{"thinking": "，不要自創"}
+{"thinking": " @5、@"}
+{"thinking": "11 這類"}
+{"thinking": "數字。\""}
+{"thinking": " —"}
+{"thinking": " \""}
+{"thinking": "除非有具體"}
+{"thinking": "理由\" — "}
+{"thinking": "for the inner "}
+{"thinking": "for line, there "}
+{"thinking": "IS a "}
+{"thinking": "concrete reason: the "}
+{"thinking": "loop restarts "}
+{"thinking": "every "}
+{"thinking": "8 visits. But "}
+{"thinking": "the counts ("}
+{"thinking": "8, "}
+{"thinking": "16, "}
+{"thinking": "24) are "}
+{"thinking": "derived from the fixed "}
+{"thinking": "loop "}
+{"thinking": "bound "}
+{"thinking": "7. "}
+{"thinking": "It's "}
+{"thinking": "deterministic "}
+{"thinking": "for this program. "}
+{"thinking": "But "}
+{"thinking": "it makes the "}
+{"thinking": "lesson "}
+{"thinking": "brittle and "}
+{"thinking": "verbose. "}
+{"thinking": "The §"}
+{"thinking": "8.5 template "}
+{"thinking": "for "}
+{"thinking": "nested-ish loops ("}
+{"thinking": "coin change) uses @"}
+{"thinking": "3/@"}
+{"thinking": "6 "}
+{"thinking": "thresholds based "}
+{"thinking": "on... hmm, "}
+{"thinking": "that template: `["}
+{"thinking": "next]"}
+{"thinking": " 開始枚"}
+{"thinking": "舉硬幣"}
+{"thinking": "，coin[i]={"}
+{"thinking": "coin[i]} |"}
+{"thinking": " @"}
+{"thinking": "3 繼續枚"}
+{"thinking": "舉 | @"}
+{"thinking": "6 [next]"}
+{"thinking": " 下一枚`"}
+{"thinking": " — "}
+{"thinking": "those "}
+{"thinking": "thresholds are just \""}
+{"thinking": "first /"}
+{"thinking": " "}
+{"thinking": "after "}
+{"thinking": "3 / after "}
+{"thinking": "6\" "}
+{"thinking": "for "}
+{"thinking": "brevity "}
+{"thinking": "progression, not "}
+{"thinking": "for "}
+{"thinking": "direction "}
+{"thinking": "disambiguation. So the "}
+{"thinking": "official "}
+{"thinking": "style "}
+{"thinking": "accepts "}
+{"thinking": "arbitrary "}
+{"thinking": "thresholds for "}
+{"thinking": "pacing. "}
+{"thinking": "But rule 11 ("}
+{"thinking": "in the output rules,"}
+{"thinking": " "}
+{"thinking": "which "}
+{"thinking": "are stricter) says "}
+{"thinking": "only "}
+{"thinking": "first-vs-after unless specific reason.\n\n"}
+{"thinking": "I'll go with "}
+{"thinking": "the neutral phrasing "}
+{"thinking": "approach —"}
+{"thinking": " no "}
+{"thinking": "invented "}
+{"thinking": "thresholds. \n\n"}
+{"thinking": "Now,"}
+{"thinking": " similar issue "}
+{"thinking": "for the outer for "}
+{"thinking": "line: "}
+{"thinking": "visits "}
+{"thinking": "v1 (init "}
+{"thinking": "i=1), "}
+{"thinking": "v2 (after "}
+{"thinking": "row 1, "}
+{"thinking": "i=2), "}
+{"thinking": "v3 (after "}
+{"thinking": "row 2, "}
+{"thinking": "i=3), "}
+{"thinking": "v4 (after "}
+{"thinking": "row 3, "}
+{"thinking": "loop end,"}
+{"thinking": " i=3)"}
+{"thinking": ". @2 segment \""}
+{"thinking": "這一"}
+{"thinking": "列填完了，"}
+{"thinking": "看還有沒"}
+{"thinking": "有下一列\""}
+{"thinking": " — "}
+{"thinking": "correct "}
+{"thinking": "at v2, "}
+{"thinking": "v3, "}
+{"thinking": "v4. \n\n"}
+{"thinking": "Now the value "}
+{"thinking": "line: `"}
+{"thinking": "int value = "}
+{"thinking": "i * 10 +"}
+{"thinking": " w;` —"}
+{"thinking": " stops 21 "}
+{"thinking": "times (once per "}
+{"thinking": "cell). @"}
+{"thinking": "1 full, @"}
+{"thinking": "2+"}
+{"thinking": " brief. "}
+{"thinking": "Fine —"}
+{"thinking": " "}
+{"thinking": "every "}
+{"thinking": "visit is "}
+{"thinking": "the same kind of "}
+{"thinking": "event. \n\n"}
+{"thinking": "The write line: `"}
+{"thinking": "table[i]["}
+{"thinking": "w] = value;"}
+{"thinking": "` — "}
+{"thinking": "21 stops. @"}
+{"thinking": "1 full "}
+{"thinking": "with [anim], @"}
+{"thinking": "2+ brief "}
+{"thinking": "with [anim]. "}
+{"thinking": "pop:table "}
+{"thinking": "fires every stop. "}
+{"thinking": "Good.\n\nHmm wait,"}
+{"thinking": " one "}
+{"thinking": "thing about §"}
+{"thinking": "8.6: \""}
+{"thinking": "同一"}
+{"thinking": "行因"}
+{"thinking": "為別"}
+{"thinking": "的原因重繪"}
+{"thinking": "（例如輪"}
+{"thinking": "詢），不"}
+{"thinking": "會重複播"}
+{"thinking": "\" — pop "}
+{"thinking": "fires per stop. "}
+{"thinking": "Good.\n\nNow,"}
+{"thinking": " about ["}
+{"thinking": "anim] placement "}
+{"thinking": "in the write line:"}
+{"thinking": " `["}
+{"thinking": "next] ["}
+{"thinking": "anim]把 {"}
+{"thinking": "value} 寫"}
+{"thinking": "進第 {"}
+{"thinking": "i} 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "` — ["}
+{"thinking": "anim] right before "}
+{"thinking": "mentioning the position. "}
+{"thinking": "Actually the "}
+{"thinking": "position "}
+{"thinking": "mention is \"第"}
+{"thinking": " {i}"}
+{"thinking": " 列第 {"}
+{"thinking": "w} 行\","}
+{"thinking": " so [anim]"}
+{"thinking": " should "}
+{"thinking": "be just before \"第"}
+{"thinking": "\": `"}
+{"thinking": "把 {value}"}
+{"thinking": " 寫進["}
+{"thinking": "anim]第 {"}
+{"thinking": "i} 列"}
+{"thinking": "第 {w}"}
+{"thinking": " 行`. Hmm,"}
+{"thinking": " the §"}
+{"thinking": "8.6 example "}
+{"thinking": "puts ["}
+{"thinking": "anim] at "}
+{"thinking": "the "}
+{"thinking": "very start: `["}
+{"thinking": "next] ["}
+{"thinking": "anim]候選第"}
+{"thinking": " {r}"}
+{"thinking": " 列，"}
+{"thinking": "...`. The "}
+{"thinking": "rule "}
+{"thinking": "says \"緊"}
+{"thinking": "貼在提到位置"}
+{"thinking": "的那個詞"}
+{"thinking": "之前放 ["}
+{"thinking": "anim]\". "}
+{"thinking": "In the example,"}
+{"thinking": " "}
+{"thinking": "the sentence starts with "}
+{"thinking": "the position, so ["}
+{"thinking": "anim] is "}
+{"thinking": "at the start. "}
+{"thinking": "For my "}
+{"thinking": "sentence, "}
+{"thinking": "the position "}
+{"thinking": "comes "}
+{"thinking": "mid-sentence. Let me "}
+{"thinking": "place [anim] "}
+{"thinking": "right before \"第 {"}
+{"thinking": "i} 列"}
+{"thinking": "第 {w}"}
+{"thinking": " 行\": `把"}
+{"thinking": " {value}"}
+{"thinking": " 寫進["}
+{"thinking": "anim]第 {"}
+{"thinking": "i} 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "`. Hmm, "}
+{"thinking": "but "}
+{"thinking": "wait — "}
+{"thinking": "TTS reads \"["}
+{"thinking": "anim]\""}
+{"thinking": " as a "}
+{"thinking": "zero-duration marker, "}
+{"thinking": "so "}
+{"thinking": "the "}
+{"thinking": "spoken text "}
+{"thinking": "is \"把 "}
+{"thinking": "10 寫進第"}
+{"thinking": " "}
+{"thinking": "1 列第 "}
+{"thinking": "0 行\""}
+{"thinking": ". The pop fires "}
+{"thinking": "when "}
+{"thinking": "TTS reaches "}
+{"thinking": "the [anim] "}
+{"thinking": "position. "}
+{"thinking": "That "}
+{"thinking": "means \""}
+{"thinking": "把 "}
+{"thinking": "10 寫進"}
+{"thinking": "\" is spoken,"}
+{"thinking": " then "}
+{"thinking": "pop "}
+{"thinking": "fires, then \""}
+{"thinking": "第 "}
+{"thinking": "1 列第 "}
+{"thinking": "0 行\". "}
+{"thinking": "Hmm, "}
+{"thinking": "ideally the pop fires "}
+{"thinking": "as the "}
+{"thinking": "position is "}
+{"thinking": "mentioned. "}
+{"thinking": "Placing [anim]"}
+{"thinking": " right before \"第"}
+{"thinking": "\" is correct "}
+{"thinking": "per the rule.\n\n"}
+{"thinking": "Actually "}
+{"thinking": "hmm, wait. "}
+{"thinking": "Let me reconsider: "}
+{"thinking": "maybe "}
+{"thinking": "put [anim] "}
+{"thinking": "before the "}
+{"thinking": "whole "}
+{"thinking": "clause "}
+{"thinking": "so "}
+{"thinking": "the pop happens "}
+{"thinking": "as "}
+{"thinking": "we start talking about "}
+{"thinking": "the write: `["}
+{"thinking": "next] ["}
+{"thinking": "anim]把 {"}
+{"thinking": "value} 寫"}
+{"thinking": "進第 {"}
+{"thinking": "i} 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "`. The §"}
+{"thinking": "8.6 "}
+{"thinking": "example: `"}
+{"thinking": "@tts ["}
+{"thinking": "next] ["}
+{"thinking": "anim]候選第"}
+{"thinking": " {r}"}
+{"thinking": " 列，它的成本"}
+{"thinking": "比目前最好的還"}
+{"thinking": "小嗎`"}
+{"thinking": " — [anim]"}
+{"thinking": " at sentence start,"}
+{"thinking": " "}
+{"thinking": "position mentioned "}
+{"thinking": "immediately after. "}
+{"thinking": "In my case, \""}
+{"thinking": "把 {value}"}
+{"thinking": " 寫進\""}
+{"thinking": " comes "}
+{"thinking": "first (~"}
+{"thinking": "1 second "}
+{"thinking": "of speech), then "}
+{"thinking": "position. "}
+{"thinking": "If [anim] "}
+{"thinking": "is at "}
+{"thinking": "the start, the "}
+{"thinking": "pop fires ~"}
+{"thinking": "1s before the position "}
+{"thinking": "is spoken. "}
+{"thinking": "If [anim] "}
+{"thinking": "is right before \"第"}
+{"thinking": "\", "}
+{"thinking": "pop fires "}
+{"thinking": "exactly "}
+{"thinking": "then. "}
+{"thinking": "The rule says \""}
+{"thinking": "緊貼在"}
+{"thinking": "提到位置的那個"}
+{"thinking": "詞之前\""}
+{"thinking": " — "}
+{"thinking": "right before the "}
+{"thinking": "word "}
+{"thinking": "mentioning the position. "}
+{"thinking": "So: `把 {"}
+{"thinking": "value} 寫"}
+{"thinking": "進[anim]"}
+{"thinking": "第 {i}"}
+{"thinking": " 列第 {"}
+{"thinking": "w} 行`"}
+{"thinking": ". \n\nHmm, "}
+{"thinking": "but there's a "}
+{"thinking": "subtlety: ["}
+{"thinking": "anim] "}
+{"thinking": "placement —"}
+{"thinking": " does it "}
+{"thinking": "need "}
+{"thinking": "a space?"}
+{"thinking": " "}
+{"thinking": "The example "}
+{"thinking": "shows `[anim]兩"}
+{"thinking": "邊加起"}
+{"thinking": "來"}
+{"thinking": "...` —"}
+{"thinking": " no space "}
+{"thinking": "needed. And `["}
+{"thinking": "next] ["}
+{"thinking": "anim]候"}
+{"thinking": "選"}
+{"thinking": "...` — "}
+{"thinking": "after "}
+{"thinking": "the command prefix. "}
+{"thinking": "I'll write `把"}
+{"thinking": " {value}"}
+{"thinking": " 寫進["}
+{"thinking": "anim]第 {"}
+{"thinking": "i} 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "`.\n\n"}
+{"thinking": "Wait, actually,"}
+{"thinking": " hmm,"}
+{"thinking": " one "}
+{"thinking": "concern: "}
+{"thinking": "the "}
+{"thinking": "write line's @"}
+{"thinking": "1 segment: `["}
+{"thinking": "next] 把"}
+{"thinking": " {value}"}
+{"thinking": " 寫進["}
+{"thinking": "anim]第 {"}
+{"thinking": "i} 列第"}
+{"thinking": " {w} 行"}
+{"thinking": "`. And @"}
+{"thinking": "2: `[next]"}
+{"thinking": " [anim]第"}
+{"thinking": " {i}"}
+{"thinking": " 列第 {"}
+{"thinking": "w} 行"}
+{"thinking": "寫入 {"}
+{"thinking": "value}` — "}
+{"thinking": "here position "}
+{"thinking": "is at the start,"}
+{"thinking": " so [anim]"}
+{"thinking": " at start. "}
+{"thinking": "OK.\n\n"}
+{"thinking": "Now the corner line:"}
+{"thinking": " `int corner ="}
+{"thinking": " table[3]["}
+{"thinking": "6];`\n"}
+{"thinking": "- @guide:"}
+{"thinking": " `{table["}
+{"thinking": "3][6]:"}
+{"thinking": "orange} {corner}`"}
+{"thinking": " — "}
+{"thinking": "highlight the "}
+{"thinking": "corner cell "}
+{"thinking": "orange, show "}
+{"thinking": "corner "}
+{"thinking": "value. \n- @"}
+{"thinking": "tts: `["}
+{"thinking": "next] [anim]"}
+{"thinking": "表格填滿"}
+{"thinking": "了，讀"}
+{"thinking": "出右下角"}
+{"thinking": "第 "}
+{"thinking": "3 列第 "}
+{"thinking": "6 行的"}
+{"thinking": "值，是 {"}
+{"thinking": "corner}`"}
+{"thinking": " — "}
+{"thinking": "mentions position →"}
+{"thinking": " [anim] "}
+{"thinking": "before it. "}
+{"thinking": "Let me "}
+{"thinking": "structure: `[next]"}
+{"thinking": " 兩"}
+{"thinking": "層迴圈"}
+{"thinking": "結束，表格"}
+{"thinking": "填滿了"}
+{"thinking": "。["}
+{"thinking": "anim]右下"}
+{"thinking": "角第 "}
+{"thinking": "3 列第 "}
+{"thinking": "6 行的值"}
+{"thinking": "是 {corner}`"}
+{"thinking": ". ["}
+{"thinking": "anim] "}
+{"thinking": "right before \"右下"}
+{"thinking": "角第"}
+{"thinking": " 3 列"}
+{"thinking": "第 6 行"}
+{"thinking": "\". \n- @"}
+{"thinking": "layout: `"}
+{"thinking": "pop:table:"}
+{"thinking": "orange` — "}
+{"thinking": "pop the "}
+{"thinking": "orange-highlighted "}
+{"thinking": "cell. \n\nWait, "}
+{"thinking": "but per §"}
+{"thinking": "8.6, the "}
+{"thinking": "highlight must be in @"}
+{"thinking": "guide "}
+{"thinking": "of the same line —"}
+{"thinking": " yes, {"}
+{"thinking": "table[3]["}
+{"thinking": "6]:orange}"}
+{"thinking": ". And pop:"}
+{"thinking": "table:orange "}
+{"thinking": "pops "}
+{"thinking": "orange cells. Good.\n\n"}
+{"thinking": "Hmm, "}
+{"thinking": "one "}
+{"thinking": "issue: {"}
+{"thinking": "corner} — "}
+{"thinking": "at "}
+{"thinking": "this line, corner "}
+{"thinking": "is assigned "}
+{"thinking": "table[3]["}
+{"thinking": "6] = "}
+{"thinking": "36. Per §"}
+{"thinking": "2.2, {"}
+{"thinking": "corner} shows the "}
+{"thinking": "value after the line "}
+{"thinking": "executes:"}
+{"thinking": " 36. "}
+{"thinking": "Good. And {"}
+{"thinking": "table[3]["}
+{"thinking": "6]}"}
+{"thinking": " shows "}
+{"thinking": "36. Good.\n\nThe "}
+{"thinking": "cout line: `"}
+{"thinking": "std::cout << "}
+{"thinking": "corner << \"\\n\";"}
+{"thinking": "`\n- @"}
+{"thinking": "guide: {"}
+{"thinking": "corner}? "}
+{"thinking": "It's already "}
+{"thinking": "shown. Maybe omit "}
+{"thinking": "guide. Rule 12:"}
+{"thinking": " omit if "}
+{"thinking": "nothing to show. "}
+{"thinking": "But showing {corner}"}
+{"thinking": " is harmless. "}
+{"thinking": "Hmm, actually "}
+{"thinking": "the "}
+{"thinking": "Visualizer panel shows "}
+{"thinking": "the guide "}
+{"thinking": "content per line —"}
+{"thinking": " showing {corner}"}
+{"thinking": " "}
+{"thinking": "there is fine. "}
+{"thinking": "Let me "}
+{"thinking": "include "}
+{"thinking": "it "}
+{"thinking": "for "}
+{"thinking": "continuity. Actually, "}
+{"thinking": "let me keep it "}
+{"thinking": "minimal: "}
+{"thinking": "omit @guide "}
+{"thinking": "here since "}
+{"thinking": "corner "}
+{"thinking": "is already displayed. "}
+{"thinking": "Hmm, but "}
+{"thinking": "the "}
+{"thinking": "visualizer panel "}
+{"thinking": "would show "}
+{"thinking": "nothing "}
+{"thinking": "for this "}
+{"thinking": "line... that's "}
+{"thinking": "fine. Actually, let "}
+{"thinking": "me include {corner}"}
+{"thinking": " — it "}
+{"thinking": "reinforces the "}
+{"thinking": "output "}
+{"thinking": "value. "}
+{"thinking": "Eh. I'll include "}
+{"thinking": "it.\n\n"}
+{"thinking": "Wait, actually —"}
+{"thinking": " "}
+{"thinking": "there's a "}
+{"thinking": "consideration about the "}
+{"thinking": "Visualizer panel: \""}
+{"thinking": "Visualizer 只替"}
+{"thinking": "「自己也寫"}
+{"thinking": "了 @guide」"}
+{"thinking": "的行畫"}
+{"thinking": "格子\". So "}
+{"thinking": "lines "}
+{"thinking": "with @guide get "}
+{"thinking": "rows in the "}
+{"thinking": "visualizer trace table. "}
+{"thinking": "Including {corner} "}
+{"thinking": "on the cout line "}
+{"thinking": "adds a "}
+{"thinking": "trace row. Fine.\n\n"}
+{"thinking": "- @"}
+{"thinking": "tts: `["}
+{"thinking": "next] 把 {"}
+{"thinking": "corner} 印"}
+{"thinking": "出來，"}
+{"thinking": "螢幕上"}
+{"thinking": "會"}
+{"thinking": "出現 "}
+{"thinking": "36` — hmm,"}
+{"thinking": " hardcoding "}
+{"thinking": "36... "}
+{"thinking": "The "}
+{"thinking": "value is "}
+{"thinking": "deterministic ("}
+{"thinking": "i*10+w "}
+{"thinking": "with i=3,"}
+{"thinking": "w=6 → "}
+{"thinking": "36). "}
+{"thinking": "Hardcoding \""}
+{"thinking": "36\" in "}
+{"thinking": "narration —"}
+{"thinking": " §"}
+{"thinking": "9.5 "}
+{"thinking": "warns about "}
+{"thinking": "hardcoded numbers if "}
+{"thinking": "test data changes;"}
+{"thinking": " here "}
+{"thinking": "there's no "}
+{"thinking": "input, "}
+{"thinking": "the program is "}
+{"thinking": "fixed. But "}
+{"thinking": "better practice: use {"}
+{"thinking": "corner}"}
+{"thinking": ". \"把 {"}
+{"thinking": "corner} 印出"}
+{"thinking": "來\""}
+{"thinking": " — "}
+{"thinking": "TTS reads "}
+{"thinking": "the value. Good,"}
+{"thinking": " "}
+{"thinking": "avoid hardcoding.\n\n"}
+{"thinking": "- "}
+{"thinking": "Actually "}
+{"thinking": "wait, should the "}
+{"thinking": "cout line "}
+{"thinking": "be "}
+{"thinking": "the last ["}
+{"thinking": "continue]?"}
+{"thinking": " No — "}
+{"thinking": "after "}
+{"thinking": "cout, `return "}
+{"thinking": "0;` "}
+{"thinking": "stops, then `}`"}
+{"thinking": " stops. "}
+{"thinking": "The final "}
+{"thinking": "stop is `"}
+{"thinking": "}` with ["}
+{"thinking": "continue].\n\n`"}
+{"thinking": "return 0;"}
+{"thinking": "` "}
+{"thinking": "line:\n- @"}
+{"thinking": "tts: `["}
+{"thinking": "next] main 回傳"}
+{"thinking": " 0，程"}
+{"thinking": "式正常結束"}
+{"thinking": "`\n- No @"}
+{"thinking": "guide ("}
+{"thinking": "nothing "}
+{"thinking": "meaningful to show;"}
+{"thinking": " rule 12 "}
+{"thinking": "says omit).\n\n"}
+{"thinking": "`"}
+{"thinking": "}` ("}
+{"thinking": "main closing):\n"}
+{"thinking": "- @tts:"}
+{"thinking": " `[continue]"}
+{"thinking": " 兩層"}
+{"thinking": "迴圈把一"}
+{"thinking": "張表填"}
+{"thinking": "滿，這一"}
+{"thinking": "課到此結束"}
+{"thinking": "`\n"}
+{"thinking": "- "}
+{"thinking": "This is the last "}
+{"thinking": "stop → [continue]"}
+{"thinking": ". \n\n"}
+{"thinking": "Hmm wait, "}
+{"thinking": "actually — after "}
+{"thinking": "main's closing brace,"}
+{"thinking": " does "}
+{"thinking": "the program end? "}
+{"thinking": "With "}
+{"thinking": "GDB,"}
+{"thinking": " "}
+{"thinking": "stopping at main's `"}
+{"thinking": "}` "}
+{"thinking": "then "}
+{"thinking": "continue → program runs "}
+{"thinking": "to exit. Yes.\n\n"}
+{"thinking": "But hold on —"}
+{"thinking": " is `return "}
+{"thinking": "0;` "}
+{"thinking": "really a stop? "}
+{"thinking": "With `next` "}
+{"thinking": "from "}
+{"thinking": "the cout line, "}
+{"thinking": "yes, "}
+{"thinking": "GDB stops at `"}
+{"thinking": "return 0;"}
+{"thinking": "`. Then `"}
+{"thinking": "next` from `"}
+{"thinking": "return 0;`"}
+{"thinking": " stops at `}`"}
+{"thinking": " of main. "}
+{"thinking": "Then ["}
+{"thinking": "continue] "}
+{"thinking": "ends "}
+{"thinking": "it. \n\n"}
+{"thinking": "Hmm, actually,"}
+{"thinking": " one "}
+{"thinking": "question: does "}
+{"thinking": "GDB stop at "}
+{"thinking": "the closing brace of "}
+{"thinking": "main?"}
+{"thinking": " "}
+{"thinking": "In "}
+{"thinking": "many GDB versions,"}
+{"thinking": " "}
+{"thinking": "yes —"}
+{"thinking": " the closing brace "}
+{"thinking": "has a line "}
+{"thinking": "entry. The guide "}
+{"thinking": "explicitly says "}
+{"thinking": "function right braces "}
+{"thinking": "stop (\"含"}
+{"thinking": "函式的右大"}
+{"thinking": "括號行、"}
+{"thinking": "main 的收尾"}
+{"thinking": "行\"). So "}
+{"thinking": "annotate "}
+{"thinking": "it.\n\nNow —"}
+{"thinking": " the loop closing "}
+{"thinking": "braces. "}
+{"thinking": "Rule 10: "}
+{"thinking": "don't "}
+{"thinking": "annotate. But wait,"}
+{"thinking": " will GDB "}
+{"thinking": "stop "}
+{"thinking": "at them? "}
+{"thinking": "With `next` "}
+{"thinking": "from `table[i]["}
+{"thinking": "w] = "}
+{"thinking": "value;`, "}
+{"thinking": "GDB "}
+{"thinking": "steps "}
+{"thinking": "to... the "}
+{"thinking": "next line "}
+{"thinking": "in "}
+{"thinking": "execution order. "}
+{"thinking": "After "}
+{"thinking": "the "}
+{"thinking": "write,"}
+{"thinking": " the inner loop "}
+{"thinking": "increments ("}
+{"thinking": "for line)"}
+{"thinking": ". So "}
+{"thinking": "next stop "}
+{"thinking": "is the inner for "}
+{"thinking": "line. "}
+{"thinking": "The `"}
+{"thinking": "}` of the "}
+{"thinking": "inner for is not "}
+{"thinking": "a stop ("}
+{"thinking": "no code)"}
+{"thinking": ". "}
+{"thinking": "Similarly "}
+{"thinking": "for "}
+{"thinking": "outer. "}
+{"thinking": "OK, "}
+{"thinking": "no "}
+{"thinking": "annotations on those "}
+{"thinking": "braces. \n\n"}
+{"thinking": "Hmm, but actually —"}
+{"thinking": " I "}
+{"thinking": "recall that "}
+{"thinking": "in some GDB/"}
+{"thinking": "gcc "}
+{"thinking": "combos, "}
+{"thinking": "stepping "}
+{"thinking": "does land on "}
+{"thinking": "closing braces. "}
+{"thinking": "But the guide'"}
+{"thinking": "s rule 10 "}
+{"thinking": "explicitly says "}
+{"thinking": "only function "}
+{"thinking": "right braces and main'"}
+{"thinking": "s closing line "}
+{"thinking": "stop. Trust "}
+{"thinking": "it. "}
+{"thinking": "Also the "}
+{"thinking": "check script ("}
+{"thinking": "§"}
+{"thinking": "9.1)"}
+{"thinking": " "}
+{"thinking": "presumably knows "}
+{"thinking": "this.\n\nNow,"}
+{"thinking": " "}
+{"thinking": "layout "}
+{"thinking": "tokens:\n- Declaration:"}
+{"thinking": " `sidebar:"}
+{"thinking": "55 open:container`"}
+{"thinking": " — "}
+{"thinking": "open container panel,"}
+{"thinking": " "}
+{"thinking": "decent width.\n- "}
+{"thinking": "Maybe "}
+{"thinking": "also "}
+{"thinking": "open "}
+{"thinking": "visualizer? "}
+{"thinking": "The "}
+{"thinking": "Visualizer panel shows "}
+{"thinking": "the guide "}
+{"thinking": "trace. "}
+{"thinking": "Default "}
+{"thinking": "panels? "}
+{"thinking": "Not "}
+{"thinking": "sure "}
+{"thinking": "what's open "}
+{"thinking": "by default. "}
+{"thinking": "The "}
+{"thinking": "examples "}
+{"thinking": "often "}
+{"thinking": "just open container/"}
+{"thinking": "callgraph. "}
+{"thinking": "Since "}
+{"thinking": "there's no "}
+{"thinking": "callgraph ("}
+{"thinking": "only main), "}
+{"thinking": "don't open "}
+{"thinking": "callgraph. "}
+{"thinking": "Let me "}
+{"thinking": "do `sidebar:"}
+{"thinking": "55 open:container`"}
+{"thinking": " on the "}
+{"thinking": "first line. "}
+{"thinking": "Subsequent lines "}
+{"thinking": "don't need to "}
+{"thinking": "repeat "}
+{"thinking": "open ("}
+{"thinking": "settings persist). "}
+{"thinking": "Per §"}
+{"thinking": "4.9, "}
+{"thinking": "sidebar/"}
+{"thinking": "pair/"}
+{"thinking": "font are settings "}
+{"thinking": "that "}
+{"thinking": "persist. "}
+{"thinking": "open/close —"}
+{"thinking": " I "}
+{"thinking": "believe they "}
+{"thinking": "also persist ("}
+{"thinking": "they're "}
+{"thinking": "panel "}
+{"thinking": "state "}
+{"thinking": "changes). "}
+{"thinking": "The examples "}
+{"thinking": "repeat open "}
+{"thinking": "on some lines "}
+{"thinking": "but "}
+{"thinking": "it's "}
+{"thinking": "likely "}
+{"thinking": "idempotent. I'll "}
+{"thinking": "set "}
+{"thinking": "it "}
+{"thinking": "once "}
+{"thinking": "at "}
+{"thinking": "the start,"}
+{"thinking": " maybe adjust "}
+{"thinking": "sidebar "}
+{"thinking": "later.\n\n- "}
+{"thinking": "For the corner/"}
+{"thinking": "final "}
+{"thinking": "section, maybe `"}
+{"thinking": "sidebar:60`"}
+{"thinking": "? "}
+{"thinking": "Eh, "}
+{"thinking": "keep "}
+{"thinking": "it "}
+{"thinking": "simple. Actually, "}
+{"thinking": "let me "}
+{"thinking": "add a "}
+{"thinking": "small layout "}
+{"thinking": "touch: on the "}
+{"thinking": "corner line, `"}
+{"thinking": "pop:table:"}
+{"thinking": "orange` ("}
+{"thinking": "already)"}
+{"thinking": ". \n\n"}
+{"thinking": "Font: "}
+{"thinking": "the table is "}
+{"thinking": "7 columns —"}
+{"thinking": " "}
+{"thinking": "might be "}
+{"thinking": "fine "}
+{"thinking": "at default "}
+{"thinking": "font. Could set "}
+{"thinking": "font:"}
+{"thinking": "1.0 ("}
+{"thinking": "default). Skip.\n\n"}
+{"thinking": "Now, "}
+{"thinking": "TTS "}
+{"thinking": "speed: maybe ["}
+{"thinking": "speed:"}
+{"thinking": "1.0] "}
+{"thinking": "default. "}
+{"thinking": "For the first "}
+{"thinking": "declaration line, could "}
+{"thinking": "slow down slightly?"}
+{"thinking": " Not "}
+{"thinking": "necessary. "}
+{"thinking": "Skip "}
+{"thinking": "speed tokens "}
+{"thinking": "to keep "}
+{"thinking": "clean. Hmm, "}
+{"thinking": "actually "}
+{"thinking": "the guide "}
+{"thinking": "suggests "}
+{"thinking": "using "}
+{"thinking": "speed for complex/"}
+{"thinking": "simple sections. "}
+{"thinking": "This "}
+{"thinking": "lesson is simple;"}
+{"thinking": " "}
+{"thinking": "default speed "}
+{"thinking": "fine.\n\nNow "}
+{"thinking": "let me reconsider the @"}
+{"thinking": "guide for the "}
+{"thinking": "for lines. "}
+{"thinking": "Rule 12: \"@"}
+{"thinking": "guide 只放要"}
+{"thinking": "顯示在"}
+{"thinking": "右側面板的"}
+{"thinking": "變數或容器"}
+{"thinking": "（{x}"}
+{"thinking": "、{v["}
+{"thinking": "i]}），敘"}
+{"thinking": "述一律寫"}
+{"thinking": "在 @"}
+{"thinking": "tts...沒有可"}
+{"thinking": "顯示的"}
+{"thinking": "變數就省"}
+{"thinking": "略 @guide。"}
+{"thinking": "程式只有 "}
+{"thinking": "main、沒有其他"}
+{"thinking": "函式時"}
+{"thinking": "沒有呼叫圖"}
+{"thinking": "：不寫"}
+{"thinking": " [標籤"}
+{"thinking": "#顏"}
+{"thinking": "色]，也不"}
+{"thinking": "寫純文字"}
+{"thinking": "的 @guide。"}
+{"thinking": "\"\n\nSo for "}
+{"thinking": "for lines: "}
+{"thinking": "could show {i}"}
+{"thinking": " / {w}?"}
+{"thinking": " "}
+{"thinking": "Per §"}
+{"thinking": "2.2, for-line {"}
+{"thinking": "i} is \""}
+{"thinking": "next iteration's "}
+{"thinking": "value\" — "}
+{"thinking": "showing it "}
+{"thinking": "is "}
+{"thinking": "allowed (\""}
+{"thinking": "for 行可以引用"}
+{"thinking": "迴圈變數"}
+{"thinking": "\"). But "}
+{"thinking": "is it "}
+{"thinking": "useful? "}
+{"thinking": "On the outer for "}
+{"thinking": "line, showing {"}
+{"thinking": "i}"}
+{"thinking": "... "}
+{"thinking": "at "}
+{"thinking": "v2 ("}
+{"thinking": "after row 1),"}
+{"thinking": " {"}
+{"thinking": "i}="}
+{"thinking": "2 —"}
+{"thinking": " "}
+{"thinking": "shows \"next "}
+{"thinking": "row\""}
+{"thinking": ". "}
+{"thinking": "Hmm, could be "}
+{"thinking": "confusing with "}
+{"thinking": "narration \"這一"}
+{"thinking": "列填完了\""}
+{"thinking": ". "}
+{"thinking": "Maybe show {table}"}
+{"thinking": " to keep the "}
+{"thinking": "grid visible? Or "}
+{"thinking": "omit.\n\n"}
+{"thinking": "Actually —"}
+{"thinking": " "}
+{"thinking": "important "}
+{"thinking": "question: does the "}
+{"thinking": "Container panel'"}
+{"thinking": "s table card persist "}
+{"thinking": "without "}
+{"thinking": "repeated "}
+{"thinking": "references? "}
+{"thinking": "Let me think about "}
+{"thinking": "the engine:"}
+{"thinking": " "}
+{"thinking": "the "}
+{"thinking": "container "}
+{"thinking": "snapshot "}
+{"thinking": "refreshes \""}
+{"thinking": "每次"}
+{"thinking": "執行到"}
+{"thinking": "該變數"}
+{"thinking": "宣告所在的那個"}
+{"thinking": "函式自己的程"}
+{"thinking": "式碼行"}
+{"thinking": "時\" — "}
+{"thinking": "i.e., every "}
+{"thinking": "line "}
+{"thinking": "execution in main "}
+{"thinking": "refreshes the "}
+{"thinking": "snapshot of table ("}
+{"thinking": "since "}
+{"thinking": "table is declared in "}
+{"thinking": "main). The "}
+{"thinking": "panel displays "}
+{"thinking": "containers "}
+{"thinking": "that... hmm, I "}
+{"thinking": "think "}
+{"thinking": "once "}
+{"thinking": "a container "}
+{"thinking": "has been referenced in "}
+{"thinking": "a guide and "}
+{"thinking": "thus "}
+{"thinking": "added to the "}
+{"thinking": "panel, "}
+{"thinking": "it stays "}
+{"thinking": "and updates. "}
+{"thinking": "The §"}
+{"thinking": "2.3 "}
+{"thinking": "note about "}
+{"thinking": "reference-passed containers "}
+{"thinking": "says the snapshot "}
+{"thinking": "doesn't "}
+{"thinking": "update "}
+{"thinking": "during "}
+{"thinking": "subfunction "}
+{"thinking": "execution — "}
+{"thinking": "implying it "}
+{"thinking": "does update "}
+{"thinking": "on "}
+{"thinking": "each line "}
+{"thinking": "of the declaring function "}
+{"thinking": "regardless "}
+{"thinking": "of "}
+{"thinking": "guide references. "}
+{"thinking": "So "}
+{"thinking": "the table card,"}
+{"thinking": " once "}
+{"thinking": "created ("}
+{"thinking": "at declaration line'"}
+{"thinking": "s {table}),"}
+{"thinking": " "}
+{"thinking": "should keep updating "}
+{"thinking": "as "}
+{"thinking": "main'"}
+{"thinking": "s lines execute. \n\n"}
+{"thinking": "I'll "}
+{"thinking": "still reference {table}"}
+{"thinking": " on a few "}
+{"thinking": "key lines for "}
+{"thinking": "robustness:"}
+{"thinking": " declaration, write "}
+{"thinking": "line ("}
+{"thinking": "implicitly via {table["}
+{"thinking": "i][w]:"}
+{"thinking": "lightblue}?"}
+{"thinking": " —"}
+{"thinking": " hmm, does "}
+{"thinking": "an indexed "}
+{"thinking": "reference "}
+{"thinking": "create/"}
+{"thinking": "update the card?"}
+{"thinking": " It should, "}
+{"thinking": "it "}
+{"thinking": "references the same container)"}
+{"thinking": ". Let me "}
+{"thinking": "explicitly include {table}"}
+{"thinking": " on the write "}
+{"thinking": "line too? "}
+{"thinking": "That might "}
+{"thinking": "make the "}
+{"thinking": "guide "}
+{"thinking": "line long: `{"}
+{"thinking": "table} {table["}
+{"thinking": "i][w]:"}
+{"thinking": "lightblue}`. "}
+{"thinking": "Hmm. Actually, "}
+{"thinking": "I "}
+{"thinking": "worry "}
+{"thinking": "that "}
+{"thinking": "including both "}
+{"thinking": "might "}
+{"thinking": "render the "}
+{"thinking": "table twice? No —"}
+{"thinking": " {table[i]["}
+{"thinking": "w]} is "}
+{"thinking": "a highlight "}
+{"thinking": "on the "}
+{"thinking": "existing table card, "}
+{"thinking": "not a "}
+{"thinking": "new card. "}
+{"thinking": "I "}
+{"thinking": "think "}
+{"thinking": "it's safe. "}
+{"thinking": "But to "}
+{"thinking": "be "}
+{"thinking": "conservative, I'll "}
+{"thinking": "just use {table["}
+{"thinking": "i][w]:"}
+{"thinking": "lightblue} on "}
+{"thinking": "the write line — "}
+{"thinking": "it references "}
+{"thinking": "table, so the "}
+{"thinking": "card "}
+{"thinking": "exists/updates.\n\n"}
+{"thinking": "Hmm, wait,"}
+{"thinking": " actually let me "}
+{"thinking": "reconsider. "}
+{"thinking": "I "}
+{"thinking": "recall "}
+{"thinking": "in these "}
+{"thinking": "systems, {"}
+{"thinking": "container["}
+{"thinking": "index]} "}
+{"thinking": "both "}
+{"thinking": "ensures the "}
+{"thinking": "container is "}
+{"thinking": "displayed AND "}
+{"thinking": "highlights the cell. "}
+{"thinking": "Yes. OK.\n\nFor "}
+{"thinking": "the "}
+{"thinking": "for lines, "}
+{"thinking": "let me omit @"}
+{"thinking": "guide ("}
+{"thinking": "nothing "}
+{"thinking": "essential to show;"}
+{"thinking": " "}
+{"thinking": "the "}
+{"thinking": "table card persists). "}
+{"thinking": "Actually hmm —"}
+{"thinking": " wait. Let "}
+{"thinking": "me reconsider "}
+{"thinking": "showing {"}
+{"thinking": "i} on "}
+{"thinking": "the outer for "}
+{"thinking": "and {w} "}
+{"thinking": "on the inner "}
+{"thinking": "for. "}
+{"thinking": "Per §"}
+{"thinking": "2.2's table, "}
+{"thinking": "for-line {i}"}
+{"thinking": " semantics "}
+{"thinking": "are "}
+{"thinking": "well-defined "}
+{"thinking": "and the "}
+{"thinking": "guide explicitly "}
+{"thinking": "permits referencing "}
+{"thinking": "loop variables on "}
+{"thinking": "for lines. "}
+{"thinking": "Showing {"}
+{"thinking": "w} on the "}
+{"thinking": "inner for line "}
+{"thinking": "gives "}
+{"thinking": "a "}
+{"thinking": "persistent "}
+{"thinking": "indicator of the current "}
+{"thinking": "column "}
+{"thinking": "in the "}
+{"thinking": "Visualizer panel. "}
+{"thinking": "It could "}
+{"thinking": "help. But "}
+{"thinking": "the "}
+{"thinking": "risk: "}
+{"thinking": "at the "}
+{"thinking": "loop-end "}
+{"thinking": "stop, {w}"}
+{"thinking": " shows the last "}
+{"thinking": "value (6) —"}
+{"thinking": " narration \""}
+{"thinking": "w 走"}
+{"thinking": "到 {"}
+{"thinking": "w}\" says "}
+{"thinking": "6 — "}
+{"thinking": "consistent. OK,"}
+{"thinking": " showing {w}"}
+{"thinking": " is "}
+{"thinking": "safe and "}
+{"thinking": "informative.\n\nHmm, "}
+{"thinking": "but "}
+{"thinking": "rule 12 says "}
+{"thinking": "guide should only "}
+{"thinking": "have variables —"}
+{"thinking": " {"}
+{"thinking": "w} is "}
+{"thinking": "a variable. "}
+{"thinking": "Fine. "}
+{"thinking": "Let me include:\n"}
+{"thinking": "- Outer for:"}
+{"thinking": " @guide {"}
+{"thinking": "i}? "}
+{"thinking": "At "}
+{"thinking": "v2,"}
+{"thinking": " {i}="}
+{"thinking": "2 (next row)"}
+{"thinking": ". Narration "}
+{"thinking": "says \"這一列"}
+{"thinking": "填完了\""}
+{"thinking": " ("}
+{"thinking": "row 1 done)"}
+{"thinking": ". Showing "}
+{"thinking": "i="}
+{"thinking": "2... the "}
+{"thinking": "student "}
+{"thinking": "might "}
+{"thinking": "think \""}
+{"thinking": "row 2 "}
+{"thinking": "done\"?"}
+{"thinking": " "}
+{"thinking": "Mildly confusing. "}
+{"thinking": "Hmm. "}
+{"thinking": "Maybe omit @guide "}
+{"thinking": "on the outer "}
+{"thinking": "for. Or show {"}
+{"thinking": "table}? \n\n"}
+{"thinking": "Let me think "}
+{"thinking": "about the "}
+{"thinking": "Visualizer panel:"}
+{"thinking": " it shows "}
+{"thinking": "a trace table "}
+{"thinking": "with "}
+{"thinking": "the guide content per "}
+{"thinking": "stopped line. If "}
+{"thinking": "for lines have no @"}
+{"thinking": "guide, "}
+{"thinking": "they just don't "}
+{"thinking": "add "}
+{"thinking": "rows. That's fine.\n\n"}
+{"thinking": "Decision: \n"}
+{"thinking": "- Outer for:"}
+{"thinking": " no @guide ("}
+{"thinking": "or... hmm). Let "}
+{"thinking": "me "}
+{"thinking": "actually "}
+{"thinking": "include "}
+{"thinking": "nothing. "}
+{"thinking": "The narration +"}
+{"thinking": " "}
+{"thinking": "table "}
+{"thinking": "animation "}
+{"thinking": "carries "}
+{"thinking": "it.\n- Inner "}
+{"thinking": "for: @guide {"}
+{"thinking": "w}? "}
+{"thinking": "Hmm. "}
+{"thinking": "Eh. Let me "}
+{"thinking": "think "}
+{"thinking": "once "}
+{"thinking": "more... "}
+{"thinking": "Actually, you know "}
+{"thinking": "what, "}
+{"thinking": "I'll include {"}
+{"thinking": "w} on the "}
+{"thinking": "inner for line — "}
+{"thinking": "it'"}
+{"thinking": "s the "}
+{"thinking": "loop'"}
+{"thinking": "s "}
+{"thinking": "key variable "}
+{"thinking": "and "}
+{"thinking": "shows "}
+{"thinking": "progression. And "}
+{"thinking": "for the outer for,"}
+{"thinking": " {i}"}
+{"thinking": ". "}
+{"thinking": "Wait, but the "}
+{"thinking": "confusion "}
+{"thinking": "at "}
+{"thinking": "loop-end... At "}
+{"thinking": "outer "}
+{"thinking": "for v4 ("}
+{"thinking": "loop end), {"}
+{"thinking": "i}"}
+{"thinking": " shows 3 ("}
+{"thinking": "last "}
+{"thinking": "value). Narration:"}
+{"thinking": " \"這一列"}
+{"thinking": "填完了，看"}
+{"thinking": "還有沒有"}
+{"thinking": "下一列\". "}
+{"thinking": "Showing i="}
+{"thinking": "3 — "}
+{"thinking": "the "}
+{"thinking": "last "}
+{"thinking": "row. "}
+{"thinking": "OK "}
+{"thinking": "that's consistent "}
+{"thinking": "actually (row "}
+{"thinking": "3 was just completed,"}
+{"thinking": " i "}
+{"thinking": "still "}
+{"thinking": "reads 3)"}
+{"thinking": ". At "}
+{"thinking": "v2:"}
+{"thinking": " {i}="}
+{"thinking": "2, narration \""}
+{"thinking": "這一列填"}
+{"thinking": "完了\""}
+{"thinking": " — row "}
+{"thinking": "1 "}
+{"thinking": "completed, i "}
+{"thinking": "now 2. "}
+{"thinking": "Showing \""}
+{"thinking": "i=2\""}
+{"thinking": "... the student sees "}
+{"thinking": "i=2 "}
+{"thinking": "and "}
+{"thinking": "hears \""}
+{"thinking": "this row "}
+{"thinking": "is done\". "}
+{"thinking": "Slight mismatch ("}
+{"thinking": "i "}
+{"thinking": "already "}
+{"thinking": "advanced). Hmm.\n\n"}
+{"thinking": "Per §"}
+{"thinking": "2.2's guidance,"}
+{"thinking": " the for-line {"}
+{"thinking": "i} is \""}
+{"thinking": "接"}
+{"thinking": "下來這一圈"}
+{"thinking": "\"的"}
+{"thinking": "值 — "}
+{"thinking": "the guide "}
+{"thinking": "explicitly "}
+{"thinking": "acknowledges this "}
+{"thinking": "and "}
+{"thinking": "still permits "}
+{"thinking": "referencing. The "}
+{"thinking": "example in §"}
+{"thinking": "2.2 shows `@"}
+{"thinking": "guide 外層"}
+{"thinking": "迴圈："}
+{"thinking": "一列一列"}
+{"thinking": "往下填` —"}
+{"thinking": " pure text on "}
+{"thinking": "the for line! "}
+{"thinking": "Wait:"}
+{"thinking": " `"}
+{"thinking": "for (int "}
+{"thinking": "i = 1;"}
+{"thinking": " i <= h;"}
+{"thinking": " ++i) {"}
+{"thinking": "      //@ @"}
+{"thinking": "guide 外層"}
+{"thinking": "迴圈：一"}
+{"thinking": "列一列往下"}
+{"thinking": "填 @"}
+{"thinking": "tts [next]"}
+{"thinking": " 開始一"}
+{"thinking": "列一列填"}
+{"thinking": " | @2 ["}
+{"thinking": "next] 這"}
+{"thinking": "一列填完了"}
+{"thinking": "，看還有"}
+{"thinking": "沒有下一列"}
+{"thinking": "`. "}
+{"thinking": "That's "}
+{"thinking": "from the official guide —"}
+{"thinking": " pure text @"}
+{"thinking": "guide "}
+{"thinking": "on a for "}
+{"thinking": "line. But rule "}
+{"thinking": "12 (output rules)"}
+{"thinking": " says:"}
+{"thinking": " \""}
+{"thinking": "程式只有 "}
+{"thinking": "main、沒有其他"}
+{"thinking": "函式時沒"}
+{"thinking": "有呼叫圖："}
+{"thinking": "不寫 ["}
+{"thinking": "標籤#"}
+{"thinking": "顏色]，"}
+{"thinking": "也不寫"}
+{"thinking": "純文字的 @"}
+{"thinking": "guide。\" — "}
+{"thinking": "no "}
+{"thinking": "pure-text @guide "}
+{"thinking": "when there's no "}
+{"thinking": "callgraph. "}
+{"thinking": "This program has "}
+{"thinking": "only main. So "}
+{"thinking": "no pure-text @"}
+{"thinking": "guide "}
+{"thinking": "anywhere. "}
+{"thinking": "OK.\n\nSo for "}
+{"thinking": "for lines: "}
+{"thinking": "either "}
+{"thinking": "variable-only @guide "}
+{"thinking": "or "}
+{"thinking": "none. I'll "}
+{"thinking": "go:\n- Outer "}
+{"thinking": "for: "}
+{"thinking": "omit @"}
+{"thinking": "guide. Hmm, or {"}
+{"thinking": "i}"}
+{"thinking": "... Let me "}
+{"thinking": "omit —"}
+{"thinking": " "}
+{"thinking": "cleaner,"}
+{"thinking": " avoids the "}
+{"thinking": "off-by-one confusion.\n"}
+{"thinking": "- Inner for:"}
+{"thinking": " omit "}
+{"thinking": "too? Or {"}
+{"thinking": "w}"}
+{"thinking": "... \n\nHmm,"}
+{"thinking": " hold on. "}
+{"thinking": "Let me reconsider. "}
+{"thinking": "Actually, for "}
+{"thinking": "teaching \""}
+{"thinking": "two loops "}
+{"thinking": "fill a table\", "}
+{"thinking": "seeing "}
+{"thinking": "i and w "}
+{"thinking": "is "}
+{"thinking": "central. "}
+{"thinking": "The Local Variables panel "}
+{"thinking": "would show "}
+{"thinking": "them anyway ("}
+{"thinking": "if open). "}
+{"thinking": "Should I open "}
+{"thinking": "locals?"}
+{"thinking": " "}
+{"thinking": "The layout "}
+{"thinking": "could "}
+{"thinking": "include "}
+{"thinking": "open:"}
+{"thinking": "locals... but §"}
+{"thinking": "8.3 "}
+{"thinking": "suggests "}
+{"thinking": "closing locals for "}
+{"thinking": "container-focused "}
+{"thinking": "lessons. "}
+{"thinking": "The "}
+{"thinking": "table card +"}
+{"thinking": " "}
+{"thinking": "highlights "}
+{"thinking": "should suffice.\n\nLet "}
+{"thinking": "me simplify: "}
+{"thinking": "omit @guide on "}
+{"thinking": "both for lines. "}
+{"thinking": "The "}
+{"thinking": "write line "}
+{"thinking": "highlights the cell;"}
+{"thinking": " the "}
+{"thinking": "value line "}
+{"thinking": "shows {value}"}
+{"thinking": ".\n\nHmm,"}
+{"thinking": " wait, but "}
+{"thinking": "actually — "}
+{"thinking": "hmm, "}
+{"thinking": "one more "}
+{"thinking": "thought "}
+{"thinking": "on the inner for "}
+{"thinking": "line. "}
+{"thinking": "There "}
+{"thinking": "are "}
+{"thinking": "24 stops "}
+{"thinking": "there. "}
+{"thinking": "With "}
+{"thinking": "no @"}
+{"thinking": "guide, "}
+{"thinking": "the Visualizer "}
+{"thinking": "shows nothing for those "}
+{"thinking": "stops. "}
+{"thinking": "Fine.\n\nActually, "}
+{"thinking": "let me reconsider "}
+{"thinking": "including {w} —"}
+{"thinking": " "}
+{"thinking": "I keep going back "}
+{"thinking": "and forth. Let "}
+{"thinking": "me look at the "}
+{"thinking": "value line: `"}
+{"thinking": "int value = "}
+{"thinking": "i * 10 +"}
+{"thinking": " w;` "}
+{"thinking": "with @guide {"}
+{"thinking": "value}. "}
+{"thinking": "The "}
+{"thinking": "Visualizer "}
+{"thinking": "row "}
+{"thinking": "shows \"value = "}
+{"thinking": "10\""}
+{"thinking": " etc. "}
+{"thinking": "Good. The write "}
+{"thinking": "line shows "}
+{"thinking": "the highlighted cell. "}
+{"thinking": "The "}
+{"thinking": "story is "}
+{"thinking": "visible. "}
+{"thinking": "For lines "}
+{"thinking": "without "}
+{"thinking": "guide: "}
+{"thinking": "OK.\n\n"}
+{"thinking": "Final decision: "}
+{"thinking": "no @guide on "}
+{"thinking": "for lines.\n\nHmm,"}
+{"thinking": " wait, actually —"}
+{"thinking": " one more "}
+{"thinking": "consideration. The "}
+{"thinking": "check script §"}
+{"thinking": "9.1 "}
+{"thinking": "checks \"每個停"}
+{"thinking": "駐點都有"}
+{"thinking": " @tts\""}
+{"thinking": " — for lines "}
+{"thinking": "have @"}
+{"thinking": "tts. Good. "}
+{"thinking": "It doesn't "}
+{"thinking": "require @guide.\n\n"}
+{"thinking": "Now,"}
+{"thinking": " let me "}
+{"thinking": "reconsider the "}
+{"thinking": "value line "}
+{"thinking": "narration. "}
+{"thinking": "First visit: \"用"}
+{"thinking": "公式算出這"}
+{"thinking": "一格的值："}
+{"thinking": "{i} "}
+{"thinking": "乘 10 加"}
+{"thinking": " {w}，"}
+{"thinking": "等於 {"}
+{"thinking": "value}\". "}
+{"thinking": "Wait — {i}"}
+{"thinking": " and {w}"}
+{"thinking": " at this line:"}
+{"thinking": " "}
+{"thinking": "the line "}
+{"thinking": "is inside "}
+{"thinking": "both loops, so "}
+{"thinking": "i and w are "}
+{"thinking": "current "}
+{"thinking": "iteration values. {"}
+{"thinking": "value} "}
+{"thinking": "after "}
+{"thinking": "execution = "}
+{"thinking": "i*10+"}
+{"thinking": "w. Good. "}
+{"thinking": "E.g., "}
+{"thinking": "first:"}
+{"thinking": " i="}
+{"thinking": "1, w="}
+{"thinking": "0, value="}
+{"thinking": "10. \""}
+{"thinking": "1 乘 "}
+{"thinking": "10 加 0，"}
+{"thinking": "等於 "}
+{"thinking": "10\". "}
+{"thinking": "Good.\n\n@"}
+{"thinking": "2+:"}
+{"thinking": " \"{"}
+{"thinking": "i} 乘"}
+{"thinking": " 10 加 {"}
+{"thinking": "w}，算"}
+{"thinking": "出 {value}\""}
+{"thinking": " — brief. "}
+{"thinking": "Good.\n\nHmm, "}
+{"thinking": "should the "}
+{"thinking": "value line mention \""}
+{"thinking": "這一格\"?"}
+{"thinking": " \""}
+{"thinking": "這一格的"}
+{"thinking": "值\" —"}
+{"thinking": " "}
+{"thinking": "mentions a cell "}
+{"thinking": "abstractly ("}
+{"thinking": "the current cell)"}
+{"thinking": ". Per §"}
+{"thinking": "8.6, if "}
+{"thinking": "narration mentions a specific "}
+{"thinking": "cell, "}
+{"thinking": "need highlight+pop+"}
+{"thinking": "anim. \""}
+{"thinking": "這一格\""}
+{"thinking": " is vague — "}
+{"thinking": "it refers to the "}
+{"thinking": "cell "}
+{"thinking": "about to be "}
+{"thinking": "written. "}
+{"thinking": "Hmm, "}
+{"thinking": "to be safe, "}
+{"thinking": "either ("}
+{"thinking": "a) highlight "}
+{"thinking": "the target cell "}
+{"thinking": "here too with "}
+{"thinking": "pop+anim, "}
+{"thinking": "or (b) "}
+{"thinking": "avoid "}
+{"thinking": "cell language. \n\n"}
+{"thinking": "Option:"}
+{"thinking": " on the "}
+{"thinking": "value line, highlight "}
+{"thinking": "the target cell {"}
+{"thinking": "table[i][w]:"}
+{"thinking": "lightblue}?"}
+{"thinking": " But the "}
+{"thinking": "value isn't written "}
+{"thinking": "yet — "}
+{"thinking": "highlighting the "}
+{"thinking": "target "}
+{"thinking": "with "}
+{"thinking": "lightblue ("}
+{"thinking": "the \""}
+{"thinking": "target\" color)"}
+{"thinking": " "}
+{"thinking": "before the "}
+{"thinking": "write... "}
+{"thinking": "then "}
+{"thinking": "the write line "}
+{"thinking": "also highlights "}
+{"thinking": "lightblue. Hmm,"}
+{"thinking": " that could work:"}
+{"thinking": " "}
+{"thinking": "value line highlights "}
+{"thinking": "the target cell ("}
+{"thinking": "lightblue), "}
+{"thinking": "write line "}
+{"thinking": "keeps it and "}
+{"thinking": "pops. But §"}
+{"thinking": "8.6's "}
+{"thinking": "three-part requirement: "}
+{"thinking": "highlight + pop + ["}
+{"thinking": "anim]"}
+{"thinking": " "}
+{"thinking": "for "}
+{"thinking": "position-mentioning "}
+{"thinking": "narration. If I "}
+{"thinking": "say \"算"}
+{"thinking": "出這一格的"}
+{"thinking": "值\" —"}
+{"thinking": " I'd "}
+{"thinking": "need "}
+{"thinking": "pop on the "}
+{"thinking": "value line too. "}
+{"thinking": "That's "}
+{"thinking": "a lot of "}
+{"thinking": "popping.\n\n"}
+{"thinking": "Simpler: "}
+{"thinking": "avoid cell language on "}
+{"thinking": "the value line: \""}
+{"thinking": "用公式算出"}
+{"thinking": "這個"}
+{"thinking": "數："}
+{"thinking": "{i} "}
+{"thinking": "乘 10 加"}
+{"thinking": " {w}，"}
+{"thinking": "等於 {"}
+{"thinking": "value}\""}
+{"thinking": " — \"這個"}
+{"thinking": "數\" "}
+{"thinking": "not \"這一格\""}
+{"thinking": ". Then no "}
+{"thinking": "highlight/"}
+{"thinking": "pop needed on the "}
+{"thinking": "value line. \n\n"}
+{"thinking": "Then the write line:"}
+{"thinking": " \"把 {"}
+{"thinking": "value} 寫進"}
+{"thinking": "[anim]第"}
+{"thinking": " {i}"}
+{"thinking": " 列第 {"}
+{"thinking": "w} 行\" —"}
+{"thinking": " mentions position → "}
+{"thinking": "highlight {"}
+{"thinking": "table[i]["}
+{"thinking": "w]:lightblue}"}
+{"thinking": " + pop:"}
+{"thinking": "table + ["}
+{"thinking": "anim]. ✓.\n\n"}
+{"thinking": "Hmm "}
+{"thinking": "wait, but pop:"}
+{"thinking": "table "}
+{"thinking": "pops ALL "}
+{"thinking": "highlighted cells ("}
+{"thinking": "or "}
+{"thinking": "with color:"}
+{"thinking": " pop:table "}
+{"thinking": "pops "}
+{"thinking": "default-yellow?"}
+{"thinking": " "}
+{"thinking": "no —)"}
+{"thinking": ". Let me "}
+{"thinking": "re-read §"}
+{"thinking": "4.10:"}
+{"thinking": " \"pop:容器"}
+{"thinking": "名稱 —"}
+{"thinking": " 停在"}
+{"thinking": "這一行時，"}
+{"thinking": "指定容器目前有"}
+{"thinking": "高亮的格子放大"}
+{"thinking": "再縮小"}
+{"thinking": "一下\". And \""}
+{"thinking": "只想跳其中一"}
+{"thinking": "個顏色"}
+{"thinking": "，在容器名"}
+{"thinking": "後面加 :"}
+{"thinking": "顏色\""}
+{"thinking": ". So `pop:"}
+{"thinking": "table` pops "}
+{"thinking": "all "}
+{"thinking": "highlighted cells "}
+{"thinking": "in "}
+{"thinking": "table; `pop:"}
+{"thinking": "table:"}
+{"thinking": "lightblue` pops only "}
+{"thinking": "lightblue "}
+{"thinking": "ones. On the "}
+{"thinking": "write line, "}
+{"thinking": "the only "}
+{"thinking": "highlight is {table["}
+{"thinking": "i][w]:"}
+{"thinking": "lightblue},"}
+{"thinking": " so "}
+{"thinking": "pop:table "}
+{"thinking": "pops "}
+{"thinking": "that cell. "}
+{"thinking": "Fine. But to "}
+{"thinking": "be "}
+{"thinking": "precise, "}
+{"thinking": "pop:table:"}
+{"thinking": "lightblue? "}
+{"thinking": "Hmm —"}
+{"thinking": " "}
+{"thinking": "wait, "}
+{"thinking": "actually "}
+{"thinking": "there's a "}
+{"thinking": "subtlety: "}
+{"thinking": "does the highlight "}
+{"thinking": "from "}
+{"thinking": "a "}
+{"thinking": "PREVIOUS stop "}
+{"thinking": "persist? "}
+{"thinking": "E.g., "}
+{"thinking": "at the write line "}
+{"thinking": "for "}
+{"thinking": "cell (1,"}
+{"thinking": "1), the "}
+{"thinking": "previous "}
+{"thinking": "stop "}
+{"thinking": "was the value line ("}
+{"thinking": "no highlight). "}
+{"thinking": "Highlights "}
+{"thinking": "are "}
+{"thinking": "per-stop: the "}
+{"thinking": "guide "}
+{"thinking": "tokens "}
+{"thinking": "of the current stop "}
+{"thinking": "determine "}
+{"thinking": "highlights. So "}
+{"thinking": "at "}
+{"thinking": "each "}
+{"thinking": "write-line stop, only "}
+{"thinking": "the current cell is "}
+{"thinking": "highlighted lightblue. "}
+{"thinking": "pop:table "}
+{"thinking": "pops it. "}
+{"thinking": "Good.\n\n"}
+{"thinking": "Hmm, "}
+{"thinking": "wait — actually, "}
+{"thinking": "do highlights persist across "}
+{"thinking": "stops? "}
+{"thinking": "I believe highlights are "}
+{"thinking": "recomputed "}
+{"thinking": "per stop from the "}
+{"thinking": "current "}
+{"thinking": "line's "}
+{"thinking": "guide. "}
+{"thinking": "The §"}
+{"thinking": "4.11 example "}
+{"thinking": "relies on this: \""}
+{"thinking": "orange/"}
+{"thinking": "lime 是前兩"}
+{"thinking": "行留下的高亮"}
+{"thinking": "\" — wait,"}
+{"thinking": " that says "}
+{"thinking": "the "}
+{"thinking": "orange/lime "}
+{"thinking": "highlights are "}
+{"thinking": "LEFT "}
+{"thinking": "by the previous two "}
+{"thinking": "lines! \""}
+{"thinking": "三"}
+{"thinking": "個顏色"}
+{"thinking": "（來源色"}
+{"thinking": "1、來源"}
+{"thinking": "色2、目"}
+{"thinking": "標色）都要"}
+{"thinking": "是這一行 @"}
+{"thinking": "guide 當"}
+{"thinking": "下真的有高"}
+{"thinking": "亮的顏色"}
+{"thinking": "...上例中"}
+{"thinking": " orange/lime 是"}
+{"thinking": "前兩行留下的"}
+{"thinking": "高亮，"}
+{"thinking": "lightblue 是這一行"}
+{"thinking": " @guide 自己標"}
+{"thinking": "的目標格"}
+{"thinking": "。\"\n\n"}
+{"thinking": "Interesting — so highlights "}
+{"thinking": "DO persist across "}
+{"thinking": "lines?!"}
+{"thinking": " \"前兩行"}
+{"thinking": "留下的高亮\""}
+{"thinking": " — the "}
+{"thinking": "highlights from "}
+{"thinking": "previous lines' "}
+{"thinking": "guides "}
+{"thinking": "persist. Hmm, so "}
+{"thinking": "highlight "}
+{"thinking": "state "}
+{"thinking": "accumulates?"}
+{"thinking": " "}
+{"thinking": "Let me re-read...\n\n"}
+{"thinking": "§"}
+{"thinking": "4.11 "}
+{"thinking": "example:\n"}
+{"thinking": "```cpp\n"}
+{"thinking": "int up = dp["}
+{"thinking": "i - 1]["}
+{"thinking": "j];    //@"}
+{"thinking": " @guide {"}
+{"thinking": "dp[i - "}
+{"thinking": "1][j]:"}
+{"thinking": "orange} 上面 @"}
+{"thinking": "tts ["}
+{"thinking": "next] 先看從"}
+{"thinking": "上面來的 @"}
+{"thinking": "layout pop:"}
+{"thinking": "dp:orange\n"}
+{"thinking": "int left = dp["}
+{"thinking": "i][j - "}
+{"thinking": "1];  //@"}
+{"thinking": " @guide {"}
+{"thinking": "dp[i][j "}
+{"thinking": "- 1]:"}
+{"thinking": "lime} 左邊"}
+{"thinking": " @tts ["}
+{"thinking": "next] 再看"}
+{"thinking": "從左邊"}
+{"thinking": "來的 @"}
+{"thinking": "layout pop:dp:"}
+{"thinking": "lime\n"}
+{"thinking": "dp[i][j]"}
+{"thinking": " = up + "}
+{"thinking": "left;     //@ @"}
+{"thinking": "guide {dp["}
+{"thinking": "i][j]:"}
+{"thinking": "lightblue} 兩"}
+{"thinking": "個數字飛"}
+{"thinking": "進來，變"}
+{"thinking": "成這一格的"}
+{"thinking": "值 @layout "}
+{"thinking": "pull:dp:"}
+{"thinking": "orange,lime->"}
+{"thinking": "lightblue\n```\n\n"}
+{"thinking": "\"三個"}
+{"thinking": "顏色"}
+{"thinking": "...都要是這一行"}
+{"thinking": " @"}
+{"thinking": "guide 當下"}
+{"thinking": "真的有高亮的"}
+{"thinking": "顏色"}
+{"thinking": "...上例中 "}
+{"thinking": "orange/lime 是前"}
+{"thinking": "兩行留下的高"}
+{"thinking": "亮\""}
+{"thinking": " —"}
+{"error": "模型把輸出額度都用在思考上，還沒寫出程式碼就到達上限。請把程式改短一點再試，或請管理員調高 LESSON_MAX_OUTPUT_TOKENS。"}
