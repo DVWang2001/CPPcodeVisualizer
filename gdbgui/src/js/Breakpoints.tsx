@@ -506,12 +506,16 @@ class Breakpoints extends React.Component {
     // add the breakpoint if it's not stored already
     let bkpts = store.get("breakpoints");
     if (bkpts.indexOf(bkpt) === -1) {
-      // 同一檔案同一行只允許一個 normal breakpoint（排除 child breakpoint）
+      // 同一檔案同一行只允許一個 normal breakpoint（排除 child breakpoint）。
+      // 教案載入的斷點還沒有檔名（applyProjectBundle 存成 ""），指的就是編輯器裡這份程式，
+      // 所以同一行有確認的斷點時也由它取代，否則中斷點面板會把這一行列兩次。
       if (bkpt.is_normal_breakpoint && !bkpt.is_child_breakpoint) {
         const _bkptFn = bkpt.fullname_to_display || "";
+        const unfiledMarker = (b: any) =>
+          typeof b.number === "string" && b.number.startsWith("frontend_") && !b.fullname_to_display;
         const dupIdx = bkpts.findIndex(
           (b: any) => b.line == bkpt.line && b.is_normal_breakpoint && !b.is_child_breakpoint
-            && (b.fullname_to_display || "") === _bkptFn
+            && ((b.fullname_to_display || "") === _bkptFn || unfiledMarker(b))
         );
         if (dupIdx !== -1) {
           bkpts.splice(dupIdx, 1); // 移除舊的，以新的取代
