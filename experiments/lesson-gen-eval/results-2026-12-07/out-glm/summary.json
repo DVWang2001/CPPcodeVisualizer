@@ -1,0 +1,61 @@
+{
+ "runs": 6,
+ "returned_a_lesson": 0,
+ "errors": {
+  "while_1": "模型把輸出額度都用在思考上，還沒寫出程式碼就到達上限。請把程式改短一點再試，或請管理員調高 LESSON_MAX_OUTPUT_TOKENS。",
+  "recursion_1": "模型把輸出額度都用在思考上，還沒寫出程式碼就到達上限。請把程式改短一點再試，或請管理員調高 LESSON_MAX_OUTPUT_TOKENS。",
+  "for_1": "模型把輸出額度都用在思考上，還沒寫出程式碼就到達上限。請把程式改短一點再試，或請管理員調高 LESSON_MAX_OUTPUT_TOKENS。",
+  "dp_1": "模型把輸出額度都用在思考上，還沒寫出程式碼就到達上限。請把程式改短一點再試，或請管理員調高 LESSON_MAX_OUTPUT_TOKENS。",
+  "vector_1": "模型把輸出額度都用在思考上，還沒寫出程式碼就到達上限。請把程式改短一點再試，或請管理員調高 LESSON_MAX_OUTPUT_TOKENS。",
+  "string_1": "模型把輸出額度都用在思考上，還沒寫出程式碼就到達上限。請把程式改短一點再試，或請管理員調高 LESSON_MAX_OUTPUT_TOKENS。"
+ },
+ "gates_pass": 0,
+ "gates_pass_rate": 0.0,
+ "first_pass_clean": 0,
+ "needed_repair": 0,
+ "with_warnings": 0,
+ "prose_guides_dropped_total": 0,
+ "runs_with_prose_dropped": 0,
+ "S_mean_all": null,
+ "S_mean_of_gate_passers": null,
+ "S_stdev_all": null,
+ "seconds_mean": 298,
+ "by_run": {
+  "while_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "recursion_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "for_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "dp_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "vector_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "string_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  }
+ }
+}

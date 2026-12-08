@@ -1,0 +1,14 @@
+{
+ "nr": {
+  "runs": 1,
+  "errors": 0,
+  "gate_pass_rate": 1.0,
+  "first_pass_gate_rate": 1.0,
+  "S_mean": 80,
+  "S_stdev": null,
+  "by_task": {
+   "for_1": 80
+  },
+  "gates_failed": {}
+ }
+}

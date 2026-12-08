@@ -1,0 +1,51 @@
+{
+ "variant": "baseline",
+ "task": "for",
+ "rep": 2,
+ "stats": {
+  "reasoning_chars": 21404,
+  "content_chars": 926,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-4a9071ed-d9a1-4e91-a652-57b8e9c4ccfe\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"_table\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688229,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-4a9071ed-d9a1-4e91-a652-57b8e9c4ccfe\",\"choices\":[],\"created\":1796688229,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27675,\"completion_tokens\":7964,\"total_tokens\":35639,\"prompt_tokens_details\":{\"cached_tokens\":2",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[8]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 1,
+    "note": "for 行引用自己的迴圈變數：[9]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 80
+ },
+ "seconds": 56
+}

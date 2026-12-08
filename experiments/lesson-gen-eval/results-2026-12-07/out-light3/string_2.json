@@ -1,0 +1,10 @@
+{
+ "task": "string",
+ "rep": 2,
+ "seconds": 8,
+ "http": 200,
+ "saw_repair": true,
+ "prose_guides_dropped": null,
+ "comments_restored": null,
+ "error": "模型改變了行數（原 27 行、輸出 30 行），已拒絕"
+}

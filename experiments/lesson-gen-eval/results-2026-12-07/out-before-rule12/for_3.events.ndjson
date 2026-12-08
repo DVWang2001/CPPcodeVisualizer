@@ -1,0 +1,154 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\nusing"}
+{"delta": " namespace std;\n\nint"}
+{"delta": " main() {\n   "}
+{"delta": " int n = "}
+{"delta": "12;        "}
+{"delta": " //@ @guide"}
+{"delta": " n"}
+{"delta": "={n} @"}
+{"delta": "tts [next"}
+{"delta": "] 我們"}
+{"delta": "要找 {"}
+{"delta": "n} 的所有"}
+{"delta": "因數 @"}
+{"delta": "layout"}
+{"delta": " sidebar:5"}
+{"delta": "0 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n    int sum"}
+{"delta": " = 0;"}
+{"delta": "        //@ @"}
+{"delta": "guide sum={sum"}
+{"delta": "} @tts"}
+{"delta": " [next] "}
+{"delta": "先把總和"}
+{"delta": " sum"}
+{"delta": " "}
+{"delta": "歸零，"}
+{"delta": "準"}
+{"delta": "備"}
+{"delta": "累加 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n    vector<int"}
+{"delta": "> factors; //"}
+{"delta": "@ @guide "}
+{"delta": "因數"}
+{"delta": "清"}
+{"delta": "單：{f"}
+{"delta": "actors} @tt"}
+{"delta": "s [next]"}
+{"delta": " 建立一"}
+{"delta": "個空向"}
+{"delta": "量，用來"}
+{"delta": "記"}
+{"delta": "錄"}
+{"delta": "找到的因數"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container close:loc"}
+{"delta": "als\n    for"}
+{"delta": " (int i ="}
+{"delta": " 1; i"}
+{"delta": " <= n; i"}
+{"delta": "++) { "}
+{"delta": " //@ @guide"}
+{"delta": " 外層"}
+{"delta": "迴圈：從"}
+{"delta": " 1 開始"}
+{"delta": "檢查每"}
+{"delta": "個數字"}
+{"delta": " @tt"}
+{"delta": "s [next]"}
+{"delta": " 開始從"}
+{"delta": " 1 到"}
+{"delta": " {n} "}
+{"delta": "逐一檢"}
+{"delta": "查 | @2"}
+{"delta": " [next] "}
+{"delta": "這一輪"}
+{"delta": "檢查完了"}
+{"delta": "，看還"}
+{"delta": "有沒有"}
+{"delta": "下一個數"}
+{"delta": "字 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n        if ("}
+{"delta": "n % i =="}
+{"delta": " 0) {"}
+{"delta": "  //@ @"}
+{"delta": "guide 判"}
+{"delta": "斷："}
+{"delta": "{"}
+{"delta": "n} 能"}
+{"delta": "否"}
+{"delta": "被 {i}"}
+{"delta": " 整除 @"}
+{"delta": "tts [next"}
+{"delta": "] 檢"}
+{"delta": "查 {n}"}
+{"delta": " 除以 {"}
+{"delta": "i} 是否"}
+{"delta": "有餘數 |"}
+{"delta": " @2"}
+{"delta": " [next] "}
+{"delta": "繼續判"}
+{"delta": "斷下一個"}
+{"delta": "數字 @layout"}
+{"delta": " sidebar:50"}
+{"delta": " open:container close"}
+{"delta": ":locals\n"}
+{"delta": "            sum += i"}
+{"delta": ";      //@"}
+{"delta": " @guide sum={"}
+{"delta": "sum} @tt"}
+{"delta": "s [next]"}
+{"delta": " {i} 是"}
+{"delta": "因數，把它"}
+{"delta": "加進"}
+{"delta": "總"}
+{"delta": "和 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n            factors.push"}
+{"delta": "_back(i); "}
+{"delta": " //@ @guide"}
+{"delta": " 因數清單"}
+{"delta": "：{factors"}
+{"delta": "} @tts"}
+{"delta": " [next]"}
+{"delta": " 把 {i}"}
+{"delta": " 記錄進"}
+{"delta": "因數清單 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n        }\n   "}
+{"delta": " }\n    return "}
+{"delta": "0;           //"}
+{"delta": "@ @guide 最終"}
+{"delta": "總"}
+{"delta": "和："}
+{"delta": "{sum}，"}
+{"delta": "因數清單："}
+{"delta": "{factors}"}
+{"delta": " @tts ["}
+{"delta": "continue"}
+{"delta": "] 所有因數"}
+{"delta": "都找完"}
+{"delta": "了，總和"}
+{"delta": "是 {sum}，"}
+{"delta": "因數清"}
+{"delta": "單是 {f"}
+{"delta": "actors} @layout"}
+{"delta": " sidebar:60"}
+{"delta": " open:container close"}
+{"delta": ":locals\n"}
+{"delta": "}"}
+{"done": true, "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 12;         //@ @guide n={n} @tts [next] 我們要找 {n} 的所有因數 @layout sidebar:50 open:container close:locals\n    int sum = 0;        //@ @guide sum={sum} @tts [next] 先把總和 sum 歸零，準備累加 @layout sidebar:50 open:container close:locals\n    vector<int> factors; //@ @guide 因數清單：{factors} @tts [next] 建立一個空向量，用來記錄找到的因數 @layout sidebar:55 open:container close:locals\n    for (int i = 1; i <= n; i++) {  //@ @guide 外層迴圈：從 1 開始檢查每個數字 @tts [next] 開始從 1 到 {n} 逐一檢查 | @2 [next] 這一輪檢查完了，看還有沒有下一個數字 @layout sidebar:50 open:container close:locals\n        if (n % i == 0) {  //@ @guide 判斷：{n} 能否被 {i} 整除 @tts [next] 檢查 {n} 除以 {i} 是否有餘數 | @2 [next] 繼續判斷下一個數字 @layout sidebar:50 open:container close:locals\n            sum += i;      //@ @guide sum={sum} @tts [next] {i} 是因數，把它加進總和 @layout sidebar:50 open:container close:locals\n            factors.push_back(i);  //@ @guide 因數清單：{factors} @tts [next] 把 {i} 記錄進因數清單 @layout sidebar:55 open:container close:locals\n        }\n    }\n    return 0;           //@ @guide 最終總和：{sum}，因數清單：{factors} @tts [continue] 所有因數都找完了，總和是 {sum}，因數清單是 {factors} @layout sidebar:60 open:container close:locals\n}", "warnings": [], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": []}

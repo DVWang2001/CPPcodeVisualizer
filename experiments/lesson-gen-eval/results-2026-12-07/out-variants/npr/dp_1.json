@@ -1,0 +1,51 @@
+{
+ "variant": "npr",
+ "task": "dp",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1349,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-85026224-1d8e-4f3a-a673-45303d96eee3\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688812,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-85026224-1d8e-4f3a-a673-45303d96eee3\",\"choices\":[],\"created\":1796688812,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28064,\"completion_tokens\":664,\"total_tokens\":28728,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 1,
+    "note": "純敘述的 @guide：[9, 10]"
+   }
+  },
+  "S_percent": 90
+ },
+ "seconds": 8
+}

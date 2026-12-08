@@ -1,0 +1,10 @@
+{
+ "task": "recursion",
+ "rep": 3,
+ "seconds": 10,
+ "http": 200,
+ "saw_repair": true,
+ "prose_guides_dropped": null,
+ "comments_restored": null,
+ "error": "模型改變了行數（原 29 行、輸出 28 行），已拒絕"
+}

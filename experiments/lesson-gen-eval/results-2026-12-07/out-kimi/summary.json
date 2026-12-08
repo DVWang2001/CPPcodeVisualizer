@@ -1,0 +1,62 @@
+{
+ "runs": 6,
+ "returned_a_lesson": 1,
+ "errors": {
+  "recursion_1": "模型 API 回傳 503：{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+  "while_1": "模型 API 回傳 503：{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+  "for_1": "模型 API 回傳 503：{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+  "string_1": "模型 API 回傳 503：{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+  "dp_1": "模型 API 回傳 503：{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}"
+ },
+ "gates_pass": 1,
+ "gates_pass_rate": 0.17,
+ "first_pass_clean": 1,
+ "needed_repair": 0,
+ "with_warnings": 1,
+ "prose_guides_dropped_total": 0,
+ "runs_with_prose_dropped": 0,
+ "S_mean_all": 75,
+ "S_mean_of_gate_passers": 75,
+ "S_stdev_all": null,
+ "seconds_mean": 19,
+ "by_run": {
+  "recursion_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "while_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "for_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "string_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "dp_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "vector_1": {
+   "S": 75,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  }
+ }
+}

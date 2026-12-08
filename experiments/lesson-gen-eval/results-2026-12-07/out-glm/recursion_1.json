@@ -1,0 +1,10 @@
+{
+ "task": "recursion",
+ "rep": 1,
+ "seconds": 299,
+ "http": 200,
+ "saw_repair": false,
+ "prose_guides_dropped": null,
+ "comments_restored": null,
+ "error": "模型把輸出額度都用在思考上，還沒寫出程式碼就到達上限。請把程式改短一點再試，或請管理員調高 LESSON_MAX_OUTPUT_TOKENS。"
+}

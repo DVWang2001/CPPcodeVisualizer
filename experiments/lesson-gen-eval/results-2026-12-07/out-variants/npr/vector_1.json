@@ -1,0 +1,69 @@
+{
+ "variant": "npr",
+ "task": "vector",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1590,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-d785dae3-6962-43aa-9959-9094f2384df7\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688793,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-d785dae3-6962-43aa-9959-9094f2384df7\",\"choices\":[],\"created\":1796688793,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28139,\"completion_tokens\":753,\"total_tokens\":28892,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 30 行），已拒絕"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[14, 15]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 92%，漏：[21]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 24 行），已拒絕"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1753,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-06ef622f-4894-4b47-a6eb-7f8393bdaf17\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688802,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-06ef622f-4894-4b47-a6eb-7f8393bdaf17\",\"choices\":[],\"created\":1796688802,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":29004,\"completion_tokens\":900,\"total_tokens\":29904,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 22
+}

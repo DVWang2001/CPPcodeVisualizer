@@ -1,0 +1,69 @@
+{
+ "variant": "nr",
+ "task": "vector",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1617,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-68118381-6625-4903-95f5-dd087cb88b99\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"container\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688745,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-68118381-6625-4903-95f5-dd087cb88b99\",\"choices\":[],\"created\":1796688745,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27897,\"completion_tokens\":744,\"total_tokens\":28641,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 34 行），已拒絕"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[18, 19]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 92%，漏：[25]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 24 行），已拒絕"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1860,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-ddbf7732-33ce-49ba-988a-ff4c1f57a0cb\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688752,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-ddbf7732-33ce-49ba-988a-ff4c1f57a0cb\",\"choices\":[],\"created\":1796688752,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28753,\"completion_tokens\":907,\"total_tokens\":29660,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 13
+}

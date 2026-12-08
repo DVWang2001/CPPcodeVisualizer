@@ -1,0 +1,54 @@
+{
+ "variant": "nothink",
+ "task": "recursion",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2321,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-7fc21640-3bbb-4e94-99b2-1baf6b498afd\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688631,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-7fc21640-3bbb-4e94-99b2-1baf6b498afd\",\"choices\":[],\"created\":1796688631,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27886,\"completion_tokens\":1000,\"total_tokens\":28886,\"prompt_tokens_details\":{\"cached_tokens\":2",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕",
+   "G3": "8:這是停駐點卻沒有 @tts：if (n <= 1) {; 12:這是停駐點卻沒有 @tts：if (memo[n] >= 0) {"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[7]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 81%，漏：[8, 12, 21]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "seconds": 11
+}

@@ -1,0 +1,6 @@
+start 2026-12-08T00:03:48+00:00 image=cppcodevisualizer-gdbgui:latest 8a39d588649b model=nvidia/nemotron-3.5-super-vl-120b-a12b
+done 60
+variants EXIT=0 2026-12-08T00:13:56+00:00
+done 18
+before-rule12 EXIT=0 2026-12-08T00:14:50+00:00
+EXIT=0

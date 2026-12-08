@@ -1,0 +1,141 @@
+{
+ "runs": 18,
+ "returned_a_lesson": 16,
+ "errors": {
+  "vector_1": "模型 API 回傳 503：{\"message\":\"Service is not ready\",\"type\":\"Service Unavailable\",\"code\":503}",
+  "string_1": "模型 API 回傳 503：{\"message\":\"Service is not ready\",\"type\":\"Service Unavailable\",\"code\":503}"
+ },
+ "gates_pass": 16,
+ "gates_pass_rate": 0.89,
+ "first_pass_clean": 10,
+ "needed_repair": 6,
+ "with_warnings": 6,
+ "prose_guides_dropped_total": 0,
+ "runs_with_prose_dropped": 0,
+ "S_mean_all": 80.1,
+ "S_mean_of_gate_passers": 80.1,
+ "S_stdev_all": 12.1,
+ "seconds_mean": 8,
+ "by_run": {
+  "for_2": {
+   "S": 80,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "for_1": {
+   "S": 90,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "for_3": {
+   "S": 80,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_1": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_2": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_3": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "recursion_3": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "vector_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "recursion_2": {
+   "S": 90,
+   "repair": true,
+   "warn": [
+    "已自動移除第 26 行註解裡的 {total}（該行還沒賦值，會顯示垃圾值）"
+   ],
+   "gates_failed": []
+  },
+  "recursion_1": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "dp_1": {
+   "S": 90,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 3 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "vector_3": {
+   "S": 62,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "vector_2": {
+   "S": 50,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "string_1": {
+   "S": null,
+   "repair": false,
+   "warn": null,
+   "gates_failed": null
+  },
+  "dp_2": {
+   "S": 70,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 3 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "dp_3": {
+   "S": 80,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 3 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "string_2": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "string_3": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  }
+ }
+}

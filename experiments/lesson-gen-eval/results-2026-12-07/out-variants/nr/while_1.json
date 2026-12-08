@@ -1,0 +1,67 @@
+{
+ "variant": "nr",
+ "task": "while",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1353,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-d579e7ff-045d-4b48-a93c-896f87fcc747\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688734,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-d579e7ff-045d-4b48-a93c-896f87fcc747\",\"choices\":[],\"created\":1796688734,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27685,\"completion_tokens\":601,\"total_tokens\":28286,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[7, 12]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 90
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G4": "17:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1357,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-1a329980-7b75-4640-9e36-89834e9a30ac\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796688739,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-1a329980-7b75-4640-9e36-89834e9a30ac\",\"choices\":[],\"created\":1796688739,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28399,\"completion_tokens\":601,\"total_tokens\":29000,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 10
+}

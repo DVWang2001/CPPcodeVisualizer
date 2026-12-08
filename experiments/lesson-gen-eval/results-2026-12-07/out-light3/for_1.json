@@ -1,0 +1,49 @@
+{
+ "task": "for",
+ "rep": 1,
+ "seconds": 4,
+ "http": 200,
+ "saw_repair": false,
+ "prose_guides_dropped": 1,
+ "comments_restored": 0,
+ "repaired": false,
+ "warnings": [
+  "沒有呼叫圖的程式，已移除 1 行純敘述的 @guide（敘述請放 @tts）"
+ ],
+ "breakpoints": [],
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[8]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 1,
+    "note": "for 行引用自己的迴圈變數：[9]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 80
+ }
+}

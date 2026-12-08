@@ -1,0 +1,58 @@
+{
+ "task": "recursion",
+ "rep": 1,
+ "seconds": 28,
+ "http": 200,
+ "saw_repair": true,
+ "prose_guides_dropped": 0,
+ "comments_restored": 0,
+ "repaired": true,
+ "warnings": [
+  "已自動移除第 26 行註解裡的 {total}（該行還沒賦值，會顯示垃圾值）",
+  "第 12 行：這是停駐點卻沒有 @tts：result = n;",
+  "第 16 行：這是停駐點卻沒有 @tts：result = memo[n];"
+ ],
+ "breakpoints": [
+  {
+   "line": 11,
+   "why": "遞迴函式 fib 的入口"
+  }
+ ],
+ "score": {
+  "gates_failed": {
+   "G3": "12:這是停駐點卻沒有 @tts：result = n;; 16:這是停駐點卻沒有 @tts：result = memo[n];"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 80%，漏：[12, 16, 24]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ }
+}

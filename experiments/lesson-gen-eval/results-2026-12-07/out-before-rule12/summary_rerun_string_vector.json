@@ -1,0 +1,34 @@
+{
+ "runs": 2,
+ "returned_a_lesson": 1,
+ "errors": {
+  "string_1": "模型改變了行數（原 27 行、輸出 26 行），已拒絕"
+ },
+ "gates_pass": 1,
+ "gates_pass_rate": 0.5,
+ "first_pass_clean": 1,
+ "needed_repair": 0,
+ "with_warnings": 1,
+ "prose_guides_dropped_total": 0,
+ "runs_with_prose_dropped": 0,
+ "S_mean_all": 62,
+ "S_mean_of_gate_passers": 62,
+ "S_stdev_all": null,
+ "seconds_mean": 8,
+ "by_run": {
+  "vector_1": {
+   "S": 62,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "string_1": {
+   "S": null,
+   "repair": true,
+   "warn": null,
+   "gates_failed": null
+  }
+ }
+}

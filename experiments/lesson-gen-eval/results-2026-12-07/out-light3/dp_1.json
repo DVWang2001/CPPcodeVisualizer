@@ -1,0 +1,54 @@
+{
+ "task": "dp",
+ "rep": 1,
+ "seconds": 8,
+ "http": 200,
+ "saw_repair": true,
+ "prose_guides_dropped": 4,
+ "comments_restored": 0,
+ "repaired": true,
+ "warnings": [
+  "沒有呼叫圖的程式，已移除 4 行純敘述的 @guide（敘述請放 @tts）"
+ ],
+ "breakpoints": [
+  {
+   "line": 17,
+   "why": "[continue] 之後的落腳行"
+  }
+ ],
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 100
+ }
+}

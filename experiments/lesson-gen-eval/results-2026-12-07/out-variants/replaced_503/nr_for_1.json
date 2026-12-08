@@ -1,0 +1,6 @@
+{
+ "variant": "nr",
+ "task": "for",
+ "rep": 1,
+ "error": "HTTPError('503 Server Error: Service Unavailable for url: https://integrate.api.nvidia.com/v1/chat/completions')"
+}

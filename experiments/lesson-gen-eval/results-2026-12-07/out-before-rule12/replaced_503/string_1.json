@@ -1,0 +1,10 @@
+{
+ "task": "string",
+ "rep": 1,
+ "seconds": 0,
+ "http": 200,
+ "saw_repair": false,
+ "prose_guides_dropped": null,
+ "comments_restored": null,
+ "error": "模型 API 回傳 503：{\"message\":\"Service is not ready\",\"type\":\"Service Unavailable\",\"code\":503}"
+}

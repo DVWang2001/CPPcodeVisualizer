@@ -1,0 +1,54 @@
+{
+ "variant": "baseline",
+ "task": "vector",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 45367,
+  "content_chars": 1711,
+  "finish": "length",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-95133a6a-f1d8-4bfa-8a07-fe4d237589fb\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"一個\"},\"finish_reason\":\"length\",\"logprobs\":null}],\"created\":1796688352,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-95133a6a-f1d8-4bfa-8a07-fe4d237589fb\",\"choices\":[],\"created\":1796688352,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27897,\"completion_tokens\":16384,\"total_tokens\":44281,\"prompt_tokens_details\":{\"cached_tokens\":",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕",
+   "G4": "26:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[13, 14]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "seconds": 159
+}

@@ -1,0 +1,222 @@
+{
+ "baseline": {
+  "runs": 12,
+  "errors": 0,
+  "gate_pass_rate": 0.42,
+  "first_pass_gate_rate": 0.42,
+  "S_mean": 32.9,
+  "S_stdev": 39.0,
+  "by_task": {
+   "while_1": 0,
+   "for_2": 80,
+   "for_1": 80,
+   "while_2": 0,
+   "recursion_1": 0,
+   "recursion_2": 0,
+   "vector_1": 0,
+   "dp_1": 80,
+   "vector_2": 75,
+   "dp_2": 80,
+   "string_1": 0,
+   "string_2": 0
+  },
+  "gates_failed": {
+   "while_1": {
+    "G3": "12:這是停駐點卻沒有 @tts：} else {"
+   },
+   "while_2": {
+    "G3": "12:這是停駐點卻沒有 @tts：} else {"
+   },
+   "recursion_1": {
+    "G1": "模型改變了行數（原 29 行、輸出 0 行），已拒絕"
+   },
+   "recursion_2": {
+    "G1": "模型改變了行數（原 29 行、輸出 0 行），已拒絕"
+   },
+   "vector_1": {
+    "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕",
+    "G4": "26:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+   },
+   "string_1": {
+    "G1": "模型改變了行數（原 27 行、輸出 0 行），已拒絕"
+   },
+   "string_2": {
+    "G1": "模型改變了行數（原 27 行、輸出 0 行），已拒絕"
+   }
+  }
+ },
+ "nothink": {
+  "runs": 12,
+  "errors": 0,
+  "gate_pass_rate": 0.33,
+  "first_pass_gate_rate": 0.33,
+  "S_mean": 26.7,
+  "S_stdev": 37.9,
+  "by_task": {
+   "for_1": 80,
+   "for_2": 80,
+   "while_1": 0,
+   "while_2": 90,
+   "recursion_1": 0,
+   "recursion_2": 0,
+   "vector_1": 0,
+   "vector_2": 0,
+   "dp_1": 0,
+   "dp_2": 0,
+   "string_1": 70,
+   "string_2": 0
+  },
+  "gates_failed": {
+   "while_1": {
+    "G3": "12:這是停駐點卻沒有 @tts：} else {"
+   },
+   "recursion_1": {
+    "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕",
+    "G3": "8:這是停駐點卻沒有 @tts：if (n <= 1) {; 12:這是停駐點卻沒有 @tts：if (memo[n] >= 0) {"
+   },
+   "recursion_2": {
+    "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕"
+   },
+   "vector_1": {
+    "G1": "模型改變了行數（原 29 行、輸出 24 行），已拒絕"
+   },
+   "vector_2": {
+    "G1": "模型改變了行數（原 29 行、輸出 24 行），已拒絕"
+   },
+   "dp_1": {
+    "G1": "模型改變了行數（原 18 行、輸出 15 行），已拒絕",
+    "G4": "14:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+   },
+   "dp_2": {
+    "G1": "模型改變了行數（原 18 行、輸出 15 行），已拒絕"
+   },
+   "string_2": {
+    "G1": "模型改變了行數（原 27 行、輸出 26 行），已拒絕"
+   }
+  }
+ },
+ "np": {
+  "runs": 12,
+  "errors": 0,
+  "gate_pass_rate": 0.5,
+  "first_pass_gate_rate": 0.5,
+  "S_mean": 40,
+  "S_stdev": 40.4,
+  "by_task": {
+   "for_1": 0,
+   "for_2": 80,
+   "while_1": 0,
+   "while_2": 90,
+   "recursion_1": 0,
+   "recursion_2": 90,
+   "vector_1": 0,
+   "vector_2": 0,
+   "dp_1": 80,
+   "dp_2": 0,
+   "string_1": 70,
+   "string_2": 70
+  },
+  "gates_failed": {
+   "for_1": {
+    "G4": "15:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+   },
+   "while_1": {
+    "G4": "17:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+   },
+   "recursion_1": {
+    "G4": "28:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+   },
+   "vector_1": {
+    "G1": "模型改變了行數（原 29 行、輸出 24 行），已拒絕"
+   },
+   "vector_2": {
+    "G1": "模型改變了行數（原 29 行、輸出 24 行），已拒絕"
+   },
+   "dp_2": {
+    "G1": "模型改變了行數（原 18 行、輸出 15 行），已拒絕",
+    "G4": "14:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+   }
+  }
+ },
+ "nr": {
+  "runs": 12,
+  "errors": 1,
+  "gate_pass_rate": 0.33,
+  "first_pass_gate_rate": 0.17,
+  "S_mean": 30,
+  "S_stdev": 40.0,
+  "by_task": {
+   "for_1": "HTTPError('503 Server Error: Service Unavailable for url: https://integrate.api.nvidia.com/v1/chat/completions')",
+   "for_2": 80,
+   "while_1": 90,
+   "while_2": 90,
+   "recursion_1": 0,
+   "vector_1": 0,
+   "recursion_2": 0,
+   "dp_1": 0,
+   "vector_2": 0,
+   "dp_2": 0,
+   "string_1": 70,
+   "string_2": 0
+  },
+  "gates_failed": {
+   "recursion_1": {
+    "G1": "模型改變了行數（原 29 行、輸出 32 行），已拒絕"
+   },
+   "vector_1": {
+    "G1": "模型改變了行數（原 29 行、輸出 34 行），已拒絕"
+   },
+   "recursion_2": {
+    "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕"
+   },
+   "dp_1": {
+    "G1": "模型改變了行數（原 18 行、輸出 15 行），已拒絕"
+   },
+   "vector_2": {
+    "G1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：泡沫排序（Bubble Sort）—— 相鄰兩個比一比，比錯順序就交換\n改：#include <iostream>"
+   },
+   "dp_2": {
+    "G1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：DP 課 ②——兩層迴圈把一張表填滿\n改：#include <iostream>"
+   },
+   "string_2": {
+    "G1": "模型改變了行數（原 27 行、輸出 26 行），已拒絕"
+   }
+  }
+ },
+ "npr": {
+  "runs": 12,
+  "errors": 0,
+  "gate_pass_rate": 0.67,
+  "first_pass_gate_rate": 0.5,
+  "S_mean": 54.2,
+  "S_stdev": 38.8,
+  "by_task": {
+   "for_1": 80,
+   "while_1": 90,
+   "for_2": 80,
+   "while_2": 90,
+   "recursion_1": 0,
+   "recursion_2": 0,
+   "vector_1": 0,
+   "dp_1": 90,
+   "dp_2": 80,
+   "vector_2": 0,
+   "string_1": 70,
+   "string_2": 70
+  },
+  "gates_failed": {
+   "recursion_1": {
+    "G1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：費氏數列 top-down（遞迴 + 記憶化）——fib(6) 只會呼叫 11 次\n改：#include <iostream>"
+   },
+   "recursion_2": {
+    "G1": "模型改變了行數（原 29 行、輸出 32 行），已拒絕"
+   },
+   "vector_1": {
+    "G1": "模型改變了行數（原 29 行、輸出 30 行），已拒絕"
+   },
+   "vector_2": {
+    "G1": "模型改變了行數（原 29 行、輸出 34 行），已拒絕"
+   }
+  }
+ }
+}

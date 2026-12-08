@@ -1,0 +1,63 @@
+{
+ "runs": 6,
+ "returned_a_lesson": 5,
+ "errors": {
+  "recursion_1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：費氏數列 top-down（遞迴 + 記憶化）——fib(6) 只會呼叫 11 次\n改：#include <iostream>"
+ },
+ "gates_pass": 5,
+ "gates_pass_rate": 0.83,
+ "first_pass_clean": 4,
+ "needed_repair": 1,
+ "with_warnings": 3,
+ "prose_guides_dropped_total": 5,
+ "runs_with_prose_dropped": 2,
+ "S_mean_all": 85,
+ "S_mean_of_gate_passers": 85,
+ "S_stdev_all": 11.0,
+ "seconds_mean": 8,
+ "by_run": {
+  "for_1": {
+   "S": 90,
+   "repair": false,
+   "warn": [
+    "沒有呼叫圖的程式，已移除 1 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "vector_1": {
+   "S": 75,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "while_1": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "dp_1": {
+   "S": 100,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 3 行 // 註解或空行，已放回原位",
+    "沒有呼叫圖的程式，已移除 4 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "recursion_1": {
+   "S": null,
+   "repair": true,
+   "warn": null,
+   "gates_failed": null
+  },
+  "string_1": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  }
+ }
+}
