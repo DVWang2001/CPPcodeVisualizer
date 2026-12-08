@@ -436,6 +436,7 @@ def generate_lesson():
             yield json.dumps({"error": reason}, ensure_ascii=False) + "\n"
             return
         code, restored = lesson_gen.restore_dropped_comments(source, code)
+        code, realigned = lesson_gen.realign_comment_lines(source, code)
         changed = lesson_gen.code_unchanged(source, code)
         problems = [] if changed else lesson_gen.find_problems(check, code)
         repaired = False
@@ -452,8 +453,9 @@ def generate_lesson():
             # 修正回合壞了（上游錯誤、空輸出、又改了程式）就退回第一份，不讓它比沒修還糟。
             if not error2 and code2.strip():
                 code2, restored2 = lesson_gen.restore_dropped_comments(source, code2)
+                code2, realigned2 = lesson_gen.realign_comment_lines(source, code2)
             if not error2 and code2.strip() and not lesson_gen.code_unchanged(source, code2):
-                code, repaired, restored = code2, True, restored2
+                code, repaired, restored, realigned = code2, True, restored2, realigned2
                 changed = None
                 problems = lesson_gen.find_problems(check, code)
         if changed:
@@ -462,6 +464,8 @@ def generate_lesson():
         warnings = []
         if restored:
             warnings.append(f"模型刪掉了 {restored} 行 // 註解或空行，已放回原位")
+        if realigned:
+            warnings.append(f"模型改動或移動了 {realigned} 行 // 註解或空行，已改回原樣")
         code, prose = lesson_gen.drop_prose_guides(code)
         if prose:
             warnings.append(f"沒有呼叫圖的程式，已移除 {prose} 行純敘述的 @guide（敘述請放 @tts）")

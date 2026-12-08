@@ -158,6 +158,16 @@ def test_dropped_header_comment_is_restored_without_a_repair_round(flask_app, up
     assert any("已放回原位" in w for w in done["warnings"]) and len(payloads) == 1
 
 
+def test_include_moved_above_the_header_comment_is_put_back_without_a_repair_round(flask_app, upstream):
+    # 實測（遞迴題）：模型把 #include 搬到說明註解前面。程式碼行的內容與順序都沒變，伺服器以原始碼為準排回。
+    scripted, payloads = upstream
+    scripted.append("#include <iostream>\n// 說明\n" + GOOD.split("\n", 1)[1])
+    done = _last(_generate(flask_app, source="// 說明\n" + SRC))
+    assert done.get("done"), done
+    assert done["code"] == ("// 說明\n" + GOOD).strip() and not done["repaired"] and len(payloads) == 1
+    assert any("已改回原樣" in w for w in done["warnings"])
+
+
 def test_rate_limit_gets_a_readable_message(flask_app, monkeypatch):
     class _Limited(_FakeUpstream):
         status_code = 429

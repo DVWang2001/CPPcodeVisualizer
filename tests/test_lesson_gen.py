@@ -203,6 +203,45 @@ def test_restore_dropped_comments_never_restores_real_code():
     assert restored == 0 and lesson_gen.code_unchanged(src, fixed) is not None
 
 
+_HEADER_SRC = "// 教案：說明一\n// 說明二\n#include <iostream>\n\nint main() {\n    return 0;\n}\n"
+# 實測（遞迴題）：模型把 #include 搬到開頭的說明註解前面，行數沒變，第 1 行就對不上而被拒絕。
+_INCLUDE_MOVED_UP = (
+    "#include <iostream>\n// 教案：說明一\n// 說明二\n\n"
+    "int main() {  //@ @tts [next] 開始\n    return 0;  //@ @tts [continue] 結束\n}"
+)
+
+
+def test_realign_puts_the_header_comments_back_above_a_moved_include():
+    fixed, n = lesson_gen.realign_comment_lines(_HEADER_SRC, _INCLUDE_MOVED_UP)
+    assert fixed.split("\n") == [
+        "// 教案：說明一", "// 說明二", "#include <iostream>", "",
+        "int main() {  //@ @tts [next] 開始", "    return 0;  //@ @tts [continue] 結束", "}",
+    ]
+    assert n == 2 and lesson_gen.code_unchanged(_HEADER_SRC, fixed) is None
+
+
+def test_realign_restores_a_rewritten_comment_line():
+    out = (_HEADER_SRC.replace("// 說明二", "// 說明二（模型改寫）")
+           .replace("return 0;", "return 0;  //@ @tts [continue] 結束"))
+    fixed, n = lesson_gen.realign_comment_lines(_HEADER_SRC, out)
+    assert n == 1 and "\n// 說明二\n" in fixed and "return 0;  //@ @tts [continue] 結束" in fixed
+    assert lesson_gen.code_unchanged(_HEADER_SRC, fixed) is None
+
+
+def test_realign_leaves_changed_code_for_code_unchanged_to_reject():
+    # 實測 string 題：模型把 left++; 與 right--; 併成一行。這是改了程式碼，不是註解，原樣交回。
+    src = "int a = 1;\nint b = 2;\n"
+    out = "int a = 1; int b = 2;"
+    assert lesson_gen.realign_comment_lines(src, out) == (out, 0)
+
+
+def test_realign_does_not_touch_an_output_that_already_passes():
+    # 已經通過 code_unchanged 的輸出一字不改，連註解行上的 //@ 也留著。
+    src = "// 說明\nint main() {\n}\n"
+    out = "// 說明  //@ @guide 標題\nint main() {  //@ @tts [continue] 完\n}"
+    assert lesson_gen.realign_comment_lines(src, out) == (out, 0)
+
+
 _MAIN_ONLY = (
     "int main() {\n"
     "   int sum = 0;  //@ @guide [初始化#blue] 宣告 sum @tts [next] 開始\n"

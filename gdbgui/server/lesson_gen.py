@@ -196,6 +196,36 @@ def restore_dropped_comments(source, code):
     return "\n".join(result), restored
 
 
+def _is_code_line(line):
+    """去掉 //@ 後，既不是空行、也不是整行 `//` 說明註解的行。"""
+    text = _ANNOT_RE.sub("", line).strip()
+    return bool(text) and not text.startswith("//")
+
+
+def realign_comment_lines(source, code):
+    """程式碼行與原始碼逐行相同、只有說明註解或空行對不上時，以原始碼為準排回。回傳 (新程式碼, 改回幾行)。
+
+    實測（results-2026-12-08-pitfalls）：遞迴題的模型常把 `#include` 搬到開頭的 `// 教案：…` 說明前面，
+    行數沒變、第 1 行對不上，修正一輪也一樣，整份被拒絕；restore_dropped_comments 只補被刪的行，補不回來。
+    說明註解與空行一律用原始碼的；每個程式碼行用模型輸出的那一行（帶著它的 //@）。程式碼行只要有一行
+    不同（改寫、合併、增刪、換順序），就原樣交回，留給 code_unchanged 擋。已經通過 code_unchanged 的輸出不動。
+    """
+    if code_unchanged(source, code) is None:
+        return code, 0
+    original = source.strip("\n").splitlines()
+    produced = code.strip("\n").splitlines()
+    produced_code = [ln for ln in produced if _is_code_line(ln)]
+    original_code = [_ANNOT_RE.sub("", ln).rstrip() for ln in original if _is_code_line(ln)]
+    if [_ANNOT_RE.sub("", ln).rstrip() for ln in produced_code] != original_code:
+        return code, 0
+    lines = iter(produced_code)
+    result = [next(lines) if _is_code_line(ln) else ln for ln in original]
+    before = [_ANNOT_RE.sub("", ln).rstrip() for ln in produced]
+    fixed = sum(1 for i, ln in enumerate(original)
+                if not _is_code_line(ln) and (i >= len(before) or before[i] != ln.rstrip()))
+    return "\n".join(result), fixed
+
+
 def load_checker(root):
     """載入 scripts/check_lesson.py 的 check()；找不到回 None（驗證就只剩 code_unchanged）。
 
