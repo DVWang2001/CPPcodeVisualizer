@@ -53,26 +53,15 @@ def load_task(name):
 # --- 變體 -----------------------------------------------------------------------------
 
 def v_baseline(guide, source):
-    return lesson_gen.build_messages(guide, source)
+    return lesson_gen.build_messages(guide, source, pitfalls=False)
 
 
-#: 「常見錯誤」附在系統提示最後。不思考時模型最常犯的三件事（見 nothink 的 12 份實測）。
-#: 系統提示後面不會再 .format，所以大括號直接寫單個。
-PITFALLS = (
-    "\n常見錯誤（逐條自我檢查後再輸出）：\n"
-    "A. 宣告行不得引用該行才宣告的變數。錯：`int n = 10;  //@ @guide n={n}`（此刻 n 還沒值）。"
-    "正確：把 {n} 移到下一行的註解。for 行不引用自己宣告的迴圈變數；"
-    "`int sum = 0;`、`int left = 0;` 這類宣告行的 guide／tts 都不可寫 {sum}、{left}。\n"
-    "B. 每一個會停駐的行都要有 @tts：包括 if／else if 條件行、`result = ...;` 賦值行、return 行、"
-    "迴圈內每一行；不可只標「重要」的行。\n"
-    "C. 原始碼的每一行都要原樣保留，包括開頭的 // 說明註解與空行，一行都不能少、不能合併。\n"
-)
-
-
+#: 「常見錯誤」清單（lesson_gen.PITFALLS）附在系統提示最後；2026-12-08 起上線版也帶這份清單。
+#: 舊版清單的 A 條寫「宣告行不得引用該行才宣告的變數」，是停駐顯示「執行前」狀態時的規則；
+#: 2026-11-25 改成顯示執行後的狀態，只剩 [step-in] 呼叫行要避開，A 條隨之改寫。
+#: 2026-12-08 以前的 np／npr 結果用的是舊版 A 條。
 def v_pitfalls(guide, source):
-    msgs = lesson_gen.build_messages(guide, source)
-    msgs[0]["content"] += PITFALLS
-    return msgs
+    return lesson_gen.build_messages(guide, source, pitfalls=True)
 
 
 NOTHINK = {"chat_template_kwargs": {"thinking": False}}

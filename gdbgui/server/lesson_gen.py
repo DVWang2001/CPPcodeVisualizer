@@ -71,12 +71,29 @@ _SYSTEM_TEMPLATE = (
 )
 
 
-def build_messages(guide_md, source, instruction=""):
+#: 附在系統提示最後的「常見錯誤」清單：關閉思考時模型最常犯的三件事，要它輸出前逐條自我檢查。
+#: 三條都是上面規則的重述（A＝規則 6 的 [step-in] 例外，B＝規則 5，C＝規則 2），放在最後提醒。
+#: 上線前在同一映像、同一小時經實際路由各跑 6 份 × 3 次：不帶清單 15/18、帶清單 16/18 通過門檻
+#: （experiments/lesson-gen-eval/results-2026-12-08-pitfalls）。這段不再 .format，大括號直接寫單個。
+PITFALLS = (
+    "\n常見錯誤（逐條自我檢查後再輸出）：\n"
+    "A. 標 [step-in] 的呼叫行停在呼叫當下、這一行還沒執行：這一行才要賦值的變數不得在同一行註解的 {變數} 中引用。"
+    "錯：`int r = fib(n - 1);  //@ @tts [step-in] r={r}`（此刻 r 還沒有值）。正確：把 {r} 移到下一行的註解。"
+    "for 行不引用自己宣告的迴圈變數。\n"
+    "B. 每一個會停駐的行都要有 @tts：包括 if／else if 條件行、`result = ...;` 賦值行、return 行、"
+    "迴圈內每一行；不可只標「重要」的行。\n"
+    "C. 原始碼的每一行都要原樣保留，包括開頭的 // 說明註解與空行，一行都不能少、不能合併。\n"
+)
+
+
+def build_messages(guide_md, source, instruction="", pitfalls=True):
+    """pitfalls=False 只給實驗用（比較有無常見錯誤清單）；上線的路由一律帶清單。"""
     user = "請為以下 C++ 程式碼加上 //@ 教案註解：\n\n" + source
     if instruction and instruction.strip():
         user += "\n\n老師的額外指示：" + instruction.strip()
+    system = _SYSTEM_TEMPLATE.format(guide=guide_md) + (PITFALLS if pitfalls else "")
     return [
-        {"role": "system", "content": _SYSTEM_TEMPLATE.format(guide=guide_md)},
+        {"role": "system", "content": system},
         {"role": "user", "content": user},
     ]
 

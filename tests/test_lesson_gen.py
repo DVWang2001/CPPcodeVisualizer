@@ -49,6 +49,30 @@ def test_build_messages_without_instruction():
     assert "額外指示" not in msgs[1]["content"]
 
 
+def test_build_messages_ends_with_the_pitfalls_list():
+    msgs = lesson_gen.build_messages("G", "code")
+    assert msgs[0]["content"].endswith(lesson_gen.PITFALLS)
+    assert "常見錯誤" in msgs[0]["content"]
+
+
+def test_build_messages_without_pitfalls_is_the_plain_template():
+    """實驗的對照組（nothink、nr）要的是不帶清單的提示，其餘一字不差。"""
+    with_list = lesson_gen.build_messages("G", "code")[0]["content"]
+    without = lesson_gen.build_messages("G", "code", pitfalls=False)[0]["content"]
+    assert "常見錯誤" not in without
+    assert with_list == without + lesson_gen.PITFALLS
+
+
+def test_pitfalls_follow_the_after_state_rule():
+    """停駐時顯示執行後的狀態：一般宣告行引用自己的變數沒問題，只有 [step-in] 呼叫行要避開。
+
+    舊版清單寫「宣告行不得引用該行才宣告的變數」，和系統提示的規則 6 互相矛盾。
+    """
+    rule_a = lesson_gen.PITFALLS.split("B.")[0]
+    assert "[step-in]" in rule_a
+    assert "宣告行不得引用" not in lesson_gen.PITFALLS
+
+
 def test_env_key_allowed_default_base_url():
     assert lesson_gen.env_key_allowed(lesson_gen.DEFAULT_BASE_URL) is True
 
