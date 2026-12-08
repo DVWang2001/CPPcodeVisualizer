@@ -1,0 +1,49 @@
+{
+ "task": "dp",
+ "rep": 3,
+ "seconds": 4,
+ "http": 200,
+ "saw_repair": false,
+ "prose_guides_dropped": 0,
+ "comments_restored": 3,
+ "repaired": false,
+ "warnings": [
+  "模型刪掉了 3 行 // 註解或空行，已放回原位"
+ ],
+ "breakpoints": [],
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[9, 10]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 80
+ }
+}

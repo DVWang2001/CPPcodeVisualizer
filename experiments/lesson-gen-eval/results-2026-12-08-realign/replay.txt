@@ -1,0 +1,19 @@
+still results-2026-12-07/out-before-rule12/string_1.events.ndjson | 模型改變了行數（原 27 行、輸出 26 行），已拒絕 | pass1 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 26 行），已拒絕 ; pass2 empty
+FIXED results-2026-12-07/out-default-preview/recursion_1.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+still results-2026-12-07/out-light3/recursion_1.events.ndjson | 模型改變了行數（原 29 行、輸出 28 行），已拒絕 | pass1 restore 3 realign 0 -> 模型改變了行數（原 29 行、輸出 28 行），已拒絕 ; pass2 restore 0 realign 0 -> 模型改變了行數（原 29 行、輸出 28 行），已拒絕
+still results-2026-12-07/out-light3/recursion_3.events.ndjson | 模型改變了行數（原 29 行、輸出 28 行），已拒絕 | pass1 restore 3 realign 0 -> 模型改變了行數（原 29 行、輸出 28 行），已拒絕 ; pass2 restore 0 realign 0 -> 模型改變了行數（原 29 行、輸出 28 行），已拒絕
+still results-2026-12-07/out-light3/string_2.events.ndjson | 模型改變了行數（原 27 行、輸出 30 行），已拒絕 | pass1 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 30 行），已拒絕 ; pass2 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 30 行），已拒絕
+still results-2026-12-07/out-ultra3/string_1.events.ndjson | 模型改變了行數（原 27 行、輸出 30 行），已拒絕 | pass1 restore 1 realign 0 -> 模型改變了行數（原 27 行、輸出 30 行），已拒絕 ; pass2 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 30 行），已拒絕
+still results-2026-12-07/out-ultra3/string_2.events.ndjson | 模型改變了行數（原 27 行、輸出 32 行），已拒絕 | pass1 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 32 行），已拒絕 ; pass2 restore 1 realign 0 -> 模型改變了行數（原 27 行、輸出 32 行），已拒絕
+still results-2026-12-07/out-ultra3/string_3.events.ndjson | 模型改變了行數（原 27 行、輸出 33 行），已拒絕 | pass1 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 33 行），已拒絕 ; pass2 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 32 行），已拒絕
+FIXED results-2026-12-08-pitfalls/out-ab-with/recursion_1.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+FIXED results-2026-12-08-pitfalls/out-ab-with/recursion_2.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+FIXED results-2026-12-08-pitfalls/out-ab-without/recursion_2.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+still results-2026-12-08-pitfalls/out-ab-without/string_1.events.ndjson | 模型改變了行數（原 27 行、輸出 26 行），已拒絕 | pass1 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 26 行），已拒絕 ; pass2 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 26 行），已拒絕
+FIXED results-2026-12-08-pitfalls/out-control/recursion_2.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+FIXED results-2026-12-08-pitfalls/out-control/recursion_3.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+FIXED results-2026-12-08-pitfalls/out-gate/recursion_1.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+still results-2026-12-08-pitfalls/out-gate/string_1.events.ndjson | 模型改變了行數（原 27 行、輸出 28 行），已拒絕 | pass1 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 28 行），已拒絕 ; pass2 restore 0 realign 0 -> 模型改變了行數（原 27 行、輸出 28 行），已拒絕
+FIXED results-2026-12-08-pitfalls/out-live/recursion_1.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+FIXED results-2026-12-08-pitfalls/out-live/recursion_3.events.ndjson | 模型修改了第 1 行的程式碼，已拒絕： | pass1 restore 0 realign 4 -> OK ; pass2 restore 0 realign 4 -> OK
+rejected runs replayed: 18; no longer rejected: 9

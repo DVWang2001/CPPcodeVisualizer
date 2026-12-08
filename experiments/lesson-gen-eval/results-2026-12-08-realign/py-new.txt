@@ -1,0 +1,1077 @@
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 59%]
+........................................................................ [ 74%]
+.............................................................F.......... [ 89%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+______________ test_an_out_of_range_page_is_clamped_not_an_error _______________
+
+flask_app = <Flask 'gdbgui.server.app'>
+
+    def test_an_out_of_range_page_is_clamped_not_an_error(flask_app):
+        """status 200 本身不足以證明有夾——sqlite 的 OFFSET 超界也只是回空結果，
+        照樣 200。真正要釘住的是「顯示的 page 被夾回 last_page」，否則
+        ?page=99999999999 進到 db.search_lessons 的 offset 完全沒被擋。"""
+        user = register_user(flask_app, display_name="rt_f")
+        last_page = max(1, -(-db.search_count() // db.LESSONS_PER_PAGE))
+        response = user.http.get("/?page=99999999999")
+        assert response.status_code == 200
+        body = response.data.decode("utf-8")
+>       assert f"{last_page} / {last_page}" in body, body
+E       AssertionError: 
+E         <!DOCTYPE html>
+E         <html lang="zh-Hant">
+E           <head>
+E             <meta charset="utf-8" />
+E             <meta name="viewport" content="width=device-width, initial-scale=1" />
+E             <title>教案庫 · IRIS</title>
+E             <link rel="icon" href="/static/favicon.ico" sizes="32x32" />
+E             <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+E             <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
+E             <link rel="preconnect" href="https://fonts.googleapis.com" />
+E             <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+E             <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+E             <style>
+E               :root {
+E                 color-scheme: light;
+E                 /* 與 gdbgui.css 的 :root 同值（設計方向 A「鳶尾」） */
+E                 --paper: #f4f3f9; /* app background */
+E                 --surface: #ffffff; /* cards, cells */
+E                 --ink: #1e1b2e; /* primary text */
+E                 --ink-soft: #5c5873; /* labels, captions */
+E                 --ink-faint: #6c6885; /* placeholders, line numbers (4.8:1 on --paper) */
+E                 --line: #e5e2ef; /* hairline dividers */
+E                 --struct-border: #c9c4dc; /* resting node border */
+E                 --accent: #4a3aa0; /* iris violet: brand, actionable, 「等下一層」 */
+E                 --accent-soft: #ece9f8; /* iris tint background */
+E                 --highlight: #f2be0f; /* signal yellow: 「現在」 fills and thick bars only */
+E                 --highlight-soft: #fff5cc; /* paused-line tint */
+E                 --highlight-strong: #b38600; /* thin edges of yellow things (3.3:1 on white) */
+E                 --ok: #2d7a4e; /* returned / correct */
+E                 --ok-soft: #e5f3ea; /* green tint background */
+E                 --danger: #b42318; /* errors */
+E                 --visited: #a6a2bc; /* already processed */
+E                 --empty-bg: #f1eff7; /* empty slots / unused capacity */
+E                 --directive-comment: #6f64b0; /* //@ teaching-directive comments in Monaco */
+E         
+E                 /* 卡片語彙：ide-theme.css、tutorial.css、_auth_base.html 共用 */
+E                 --ide-line: #e3dff3;
+E                 --ide-title: #f7f5fc;
+E                 --ide-ink: #4a3aa0;
+E                 --ide-ink-rgb: 74, 58, 160; /* 陰影用：rgba(var(--ide-ink-rgb), α) */
+E                 --ide-shadow: 0 10px 28px rgba(74, 58, 160, 0.1), 0 2px 6px rgba(30, 27, 46, 0.05);
+E                 --ide-grad: linear-gradient(135deg, #6656c4, #4a3aa0);
+E                 --ide-page-bg: #e8e5f3;
+E                 --ide-page-grad: linear-gradient(180deg, #f3f1fa 0%, #e8e5f3 100%);
+E         
+E                 --font-display: "Space Grotesk", system-ui, sans-serif;
+E                 --font-body: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+E                 --font-mono: "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+E               }
+E         
+E               * { box-sizing: border-box; }
+E               /* 不要程式字型連字（<= 不能畫成 ≤）；!important 才擋得住後面的 font: 簡寫 */
+E               *, *::before, *::after { font-variant-ligatures: none !important; }
+E               html { background: var(--ide-page-bg); }
+E         
+E               body {
+E                 margin: 0;
+E                 min-height: 100vh;
+E                 padding: 0 1rem 2rem;
+E                 /* 與正式 IDE（ide-theme.css）同一層底（--ide-page-grad）：淡紫灰漸層，卡片浮在上面。 */
+E                 background: var(--ide-page-grad) fixed;
+E                 color: var(--ink);
+E                 font-family: var(--font-body);
+E                 line-height: 1.6;
+E                 -webkit-font-smoothing: antialiased;
+E               }
+E         
+E               /* 頂欄跟 IDE 的 #top 一樣：半透明白、底線、背景模糊。抵銷 body 的左右 padding
+E                  讓它撐滿整個視窗寬，裡面的 nav 再回到內容寬度。 */
+E               .site-header {
+E                 margin: 0 -1rem; position: sticky; top: 0; z-index: 20;
+E                 background: rgba(255, 255, 255, 0.82);
+E                 border-bottom: 1px solid #dcdff0;
+E                 backdrop-filter: blur(8px);
+E               }
+E               .site-nav {
+E                 display: flex; align-items: center; gap: 0.9rem; min-height: 3.75rem;
+E                 width: min(74rem, calc(100% - 2rem)); margin: 0 auto;
+E               }
+E               .site-nav-spacer { flex: 1; }
+E               /* 頂欄的框只給可以按的東西：帳號與登出放在白底細框的圓角膠囊裡，和 IDE 頂欄那排白框按鈕同一個規則。
+E                  品牌字標不加框：圖示本身已經是一個紫色方塊，再包一層框會像一顆按鈕。 */
+E               .nav-capsule {
+E                 display: inline-flex; align-items: center; height: 2.5rem; box-sizing: border-box;
+E                 border: 1px solid #dcdff0; border-radius: 12px; background: var(--surface);
+E               }
+E               .nav-group { gap: 2px; padding: 3px; }
+E               .nav-item {
+E                 display: inline-flex; align-items: center; gap: 0.5rem; height: 2rem; padding: 0 0.75rem;
+E                 border-radius: 9px; font-size: 0.82rem; color: var(--ink-soft); text-decoration: none;
+E                 transition: background 140ms ease, color 140ms ease;
+E               }
+E               .nav-item:hover { background: var(--ide-title); color: var(--ide-ink); text-decoration: none; }
+E               .nav-item svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+E               /* 「新建教案」是頂欄上唯一的主要動作（只在沒有自己大按鈕的頁面出現） */
+E               .nav-item-primary { background: var(--ide-grad); color: #fff; font-weight: 600; }
+E               .nav-item-primary:hover { background: var(--ide-grad); color: #fff; filter: brightness(1.08); }
+E               .site-account { padding-left: 0.4rem; color: var(--ink); font-family: var(--font-mono); font-size: 0.82rem; }
+E               .nav-avatar {
+E                 width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none;
+E                 display: flex; align-items: center; justify-content: center;
+E                 background: var(--accent-soft); color: var(--ide-ink);
+E                 font-family: var(--font-body); font-weight: 700; font-size: 0.75rem;
+E               }
+E               .nav-sep { width: 1px; height: 20px; background: #dcdff0; }
+E               main.card { margin: 1.5rem auto 0; }
+E         
+E               /* ── 品牌 wordmark：鳶尾圖示＋IRIS，直接放在頂欄上，不加框。圖示就是 favicon.svg（同一個檔，瀏覽器只抓一次）：
+E                  紫底白花，垂瓣上的黃色斑紋對應介面裡「黃色只標現在」的規則。
+E                  min-height 保留原本膠囊 40px 高的點擊範圍；圓角讓鍵盤焦點的外框不是直角。 ──────────── */
+E               .wordmark {
+E                 display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.5rem; border-radius: 8px;
+E                 font-family: var(--font-display); font-weight: 700; font-size: 1.3rem;
+E                 color: var(--ink); text-decoration: none; letter-spacing: -0.02em;
+E               }
+E               /* 字標是 logo，滑過時不加全站連結的底線 */
+E               .wordmark:hover { text-decoration: none; }
+E               .slogan {
+E                 margin: 0; font-family: var(--font-display); font-weight: 600;
+E                 font-size: 2.6rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink);
+E               }
+E               .wordmark-mark { width: 1.75rem; height: 1.75rem; flex: none; display: block; }
+E         
+E               .auth-shell {
+E                 display: flex; align-items: center; justify-content: center;
+E                 gap: 3rem; flex-wrap: wrap; min-height: calc(100vh - 3.75rem - 3rem);
+E               }
+E               .auth-shell .brand-col { display: flex; flex-direction: column; gap: 1.5rem; flex: 0 1 28.75rem; max-width: 28.75rem; }
+E               .auth-shell .card { flex: none; margin: 0; }
+E               /* 沒有品牌欄內容的頁面（註冊）：整欄不佔位，卡片才會置中 */
+E               .auth-shell .brand-col.is-empty { display: none; }
+E         
+E               /* 卡片＝IDE 的面板：20px 大圓角、靛藍調陰影。內距交給 .card-body，這樣可以有
+E                  一條貼邊的 .card-head 標題列（淡靛底，跟 IDE 右欄面板標題列同一種）。 */
+E               .card {
+E                 width: min(var(--card-width, 26rem), 100%);
+E                 background: var(--surface);
+E                 border: 1px solid var(--ide-line);
+E                 border-radius: 20px;
+E                 box-shadow: var(--ide-shadow);
+E                 overflow: hidden;
+E               }
+E               .card-body { padding: 1.75rem; }
+E               .card-head {
+E                 display: flex; gap: 0.4rem; padding: 0.6rem 1rem;
+E                 background: var(--ide-title); border-bottom: 1px solid #eceef9;
+E               }
+E               .card-tab {
+E                 padding: 0.2rem 1rem; border-radius: 8px;
+E                 font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); text-decoration: none;
+E               }
+E               a.card-tab:hover { color: var(--ide-ink); text-decoration: none; background: rgba(255, 255, 255, 0.6); }
+E               .card-tab.is-active { background: #fff; color: var(--ide-ink); font-weight: 700; }
+E         
+E               /* ── 首頁 hero：實際的容器視覺化畫法，不是插畫 ──────────────────────
+E                  frame／cell／「↑ top」標籤／{ } 括號全部照 ContainerVisualizer.tsx
+E                  與 LinearPlugin.tsx 現有的渲染規則，這樣品牌畫面跟老師課堂上真正
+E                  看到的東西是同一種語言，不是行銷用的另一套皮。 */
+E               .demo-card {
+E                 border: 1px solid var(--ide-line); border-radius: 16px; background: var(--surface);
+E                 box-shadow: var(--ide-shadow); overflow: hidden;
+E               }
+E               .demo-head {
+E                 display: flex; justify-content: space-between; align-items: center;
+E                 gap: 0.4rem; padding: 0.5rem 1rem;
+E                 background: var(--ide-title); border-bottom: 1px solid #eceef9;
+E               }
+E               .demo-name { font-family: var(--font-mono); font-weight: 700; color: var(--ide-ink); font-size: 0.82rem; }
+E               .demo-type {
+E                 color: var(--ink-soft); font-weight: 400; font-size: 0.85em;
+E                 border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; margin-left: 2px;
+E               }
+E               .demo-chip {
+E                 font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-soft);
+E                 background: var(--accent-soft); border-radius: 999px; padding: 2px 8px;
+E               }
+E               .demo-toggle { font-family: var(--font-body); font-size: 0.7rem; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+E               .demo-row { display: flex; align-items: stretch; gap: 4px; padding: 0.85rem 1rem 0.4rem; }
+E               .demo-frame {
+E                 display: flex; border: 1px solid var(--line); border-radius: 10px;
+E                 background: var(--paper); padding: 6px; gap: 4px; flex-grow: 1;
+E               }
+E               .demo-cell {
+E                 flex: 1; min-width: 34px; padding: 10px 8px; text-align: center;
+E                 font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink);
+E                 background: var(--surface); border: 1px solid var(--struct-border); border-radius: 6px;
+E               }
+E               .demo-cell.is-current {
+E                 font-weight: 700; background: var(--highlight-soft); border-color: var(--highlight-strong);
+E               }
+E               .demo-tag {
+E                 display: flex; align-items: center; padding: 0 8px; color: var(--accent);
+E                 font-weight: 700; font-family: var(--font-display); font-size: 0.72em;
+E                 text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+E               }
+E               .demo-brace { color: var(--accent); font-weight: 700; font-size: 1.4rem; display: flex; align-items: center; padding: 0 8px; }
+E               .demo-caption { padding: 0 1rem 0.7rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); }
+E               .demo-tree-note { text-align: center; font-size: 0.62rem; color: var(--ink-faint); margin-top: -4px; }
+E         
+E               @media (max-width: 640px) {
+E                 .auth-shell { flex-direction: column; }
+E                 .auth-shell .brand-col { align-items: center; text-align: center; }
+E               }
+E         
+E               /* ── 標題 ─────────────────────────────────────────────── */
+E               h1 {
+E                 font-family: var(--font-display);
+E                 font-size: 1.35rem;
+E                 font-weight: 600;
+E                 letter-spacing: -0.01em;
+E                 margin: 0 0 0.25rem;
+E               }
+E               h2 {
+E                 font-family: var(--font-display);
+E                 font-size: 0.72rem;
+E                 font-weight: 600;
+E                 text-transform: uppercase;
+E                 letter-spacing: 0.09em;
+E                 color: var(--ink-faint);
+E                 margin: 1.6rem 0 0.5rem;
+E               }
+E               .lede { margin: 0 0 1.5rem; color: var(--ink-soft); font-size: 0.9rem; }
+E         
+E               /* ── 識別碼一律等寬：使用者名稱、時間、計數本來就是識別碼 ── */
+E               time, .ident, .count {
+E                 font-family: var(--font-mono);
+E                 font-variant-numeric: tabular-nums;
+E               }
+E               .ident { color: var(--ink-soft); font-size: 0.9rem; }
+E         
+E               /* ── 表單 ─────────────────────────────────────────────── */
+E               label {
+E                 display: block;
+E                 font-size: 0.7rem;
+E                 font-weight: 600;
+E                 text-transform: uppercase;
+E                 letter-spacing: 0.08em;
+E                 color: var(--ink-faint);
+E                 margin: 1rem 0 0.35rem;
+E               }
+E               input[type="text"], input[type="password"] {
+E                 width: 100%;
+E                 height: 2.9rem; padding: 0 0.9rem;
+E                 border: 1px solid var(--struct-border);
+E                 border-radius: 12px;
+E                 font-size: 1rem;
+E                 font-family: inherit;
+E                 color: var(--ink);
+E                 background: var(--surface);
+E                 transition: border-color 140ms ease, box-shadow 140ms ease;
+E               }
+E               /* 使用者名稱是識別碼，不是散文 */
+E               input[name="username"] { font-family: var(--font-mono); }
+E               input:focus-visible {
+E                 outline: none;
+E                 border-color: var(--accent);
+E                 box-shadow: 0 0 0 3px var(--accent-soft);
+E               }
+E         
+E               button {
+E                 margin-top: 1.5rem;
+E                 width: 100%;
+E                 padding: 0.6rem; min-height: 3rem;
+E                 border: 0;
+E                 border-radius: 12px;
+E                 background: var(--ide-grad);
+E                 box-shadow: 0 8px 20px rgba(var(--ide-ink-rgb), 0.28);
+E                 color: #fff;
+E                 font: inherit;
+E                 font-weight: 600;
+E                 cursor: pointer;
+E                 transition: filter 140ms ease, transform 140ms ease;
+E               }
+E               /* 只有「按鈕」會飄——連結、卡片、列表行都不加，頁面其餘部分一律安靜。
+E                  飄起幅度刻意很小（2px），是確認可以按，不是裝飾。 */
+E               button:hover { filter: brightness(1.08); transform: translateY(-2px); }
+E               button:focus-visible, a:focus-visible {
+E                 outline: 2px solid var(--accent);
+E                 outline-offset: 2px;
+E               }
+E         
+E               /* 底線預設關掉：導覽列、教案標題、分頁這些連結本來就長在「這裡可以
+E                  點」的位置（清單一行、導覽列一格），底線只是讓整頁看起來像沒套過
+E                  樣式的預設瀏覽器連結。hover 時補回底線當作確認。真正需要底線的是
+E                  一句話中間夾的那種行內連結（.lede/.hint/.empty/.error 裡的），那裡
+E                  底線本身就是唯一的視覺線索，不能只靠 hover 才看得到。 */
+E               a { color: var(--accent); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+E               a:hover { text-decoration: underline; }
+E               .lede a, .hint a, .empty a, .error a { text-decoration: underline; }
+E         
+E               .error {
+E                 margin: 0 0 1.25rem;
+E                 padding: 0.6rem 0.75rem;
+E                 border-radius: 8px;
+E                 background: #fef2f2;
+E                 border: 1px solid #fecaca;
+E                 color: var(--danger);
+E                 font-size: 0.9rem;
+E               }
+E               .hint { margin-top: 1.25rem; font-size: 0.85rem; color: var(--ink-soft); }
+E         
+E               /* ── 頁尾導覽 ─────────────────────────────────────────── */
+E               .nav {
+E                 display: flex;
+E                 flex-wrap: wrap;
+E                 gap: 0.9rem;
+E                 margin-top: 1.75rem;
+E                 padding-top: 1rem;
+E                 border-top: 1px solid var(--line);
+E                 font-size: 0.85rem;
+E               }
+E         
+E               /* ── 簽名元素：行號槽 ──────────────────────────────────
+E                  只用在教案列表。這個產品的每個介面都是「有行號槽的程式碼清單」，
+E                  而列表確實是「一串有狀態的行」，所以這裡是字面為真而非比喻。
+E                  登入表單上不放——那會是戲服。
+E         
+E                  槽裡的琥珀色圓點沿用 app 的規則：顏色代表**狀態**（這是你的），
+E                  不代表類別。掃過教案庫時，自己的教案就像檔案裡的中斷點一樣醒目。 */
+E               .listing { list-style: none; margin: 0; padding: 0; }
+E               .listing .row {
+E                 display: grid;
+E                 grid-template-columns: 2.6rem 1fr;
+E                 align-items: start;
+E                 border-bottom: 1px solid var(--line);
+E               }
+E               .listing > .row:last-child { border-bottom: 0; }
+E         
+E               .gutter {
+E                 display: flex;
+E                 align-items: center;
+E                 justify-content: flex-end;
+E                 gap: 0.35rem;
+E                 padding: 0.8rem 0.7rem 0.8rem 0;
+E                 border-right: 1px solid var(--line);
+E                 font-family: var(--font-mono);
+E                 font-size: 0.75rem;
+E                 font-variant-numeric: tabular-nums;
+E                 color: var(--ink-faint);
+E                 user-select: none;
+E               }
+E               .bp {
+E                 width: 7px; height: 7px; border-radius: 50%;
+E                 /* 7px 小點：亮黃在白底上只有 1.7:1，用深金色（仍是圖例說的琥珀色） */
+E                 background: var(--highlight-strong);
+E                 flex: none;
+E               }
+E               .row-main { padding: 0.8rem 0 0.8rem 0.9rem; min-width: 0; }
+E               .row-title { display: block; font-weight: 500; overflow-wrap: anywhere; }
+E               .row-meta {
+E                 margin-top: 0.15rem;
+E                 font-size: 0.8rem;
+E                 color: var(--ink-faint);
+E                 display: flex;
+E                 flex-wrap: wrap;
+E                 align-items: center;
+E                 gap: 0.5rem;
+E               }
+E               .row-meta a { color: var(--ink-soft); }
+E               /* .row-title／.row-meta 也被 profile.html 的教案清單借用，那邊沒有
+E                  .lesson-row（也沒有 position:relative 的撐滿層）——下面這些規則
+E                  全部要鎖在 .lesson-row 底下，不然 profile 頁那個「儲存標籤」
+E                  按鈕會被一層看不見的連結蓋住，按不到。 */
+E               .lesson-row .row-meta { position: relative; z-index: 1; }
+E         
+E               .library-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: start; margin-bottom: 1.4rem; }
+E               .library-columns, .listing .lesson-row { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) minmax(7rem, .34fr) 7.5rem 3.375rem; }
+E               .library-columns { border-bottom: 1px solid var(--struct-border); color: var(--ink-faint); font-size: .68rem; font-weight: 600; letter-spacing: .08em; padding: .45rem 0; text-transform: uppercase; }
+E               .listing .lesson-row { align-items: center; min-height: 4.5rem; }
+E               .listing .lesson-row .row-main { padding-right: .9rem; }
+E               .lesson-row .row-author, .lesson-row .row-updated { color: var(--ink-soft); font-size: .82rem; min-width: 0; overflow-wrap: anywhere; }
+E               .lesson-row .row-author { position: relative; z-index: 1; }
+E               .lesson-row .row-actions { padding-right: .75rem; text-align: right; position: relative; z-index: 1; }
+E               .lesson-row .tag { overflow-wrap: anywhere; white-space: normal; }
+E         
+E               /* 整列都是一個大按鈕：標題連結的 ::after 撐滿整列（stretched link）
+E                  點空白處一樣會開啟教案；作者、標籤、刪除鈕疊在撐滿層上面
+E                  （position:relative + z-index:1），各自仍然可以獨立點。hover 或
+E                  鍵盤 focus 到列裡任何東西，整列飄起 2px、外框亮起來，跟按鈕
+E                  hover 是同一種語言——這一列本身就是按鈕，不是「裝了連結的列」。 */
+E               .lesson-row {
+E                 position: relative;
+E                 border-radius: 8px;
+E                 transition: transform 140ms ease, box-shadow 140ms ease;
+E               }
+E               .lesson-row:hover, .lesson-row:focus-within {
+E                 transform: translateY(-2px);
+E                 box-shadow: 0 0 0 1px var(--accent), 0 4px 10px rgba(27, 31, 36, 0.08);
+E                 z-index: 1;
+E               }
+E               .lesson-row .row-title::after { content: ""; position: absolute; inset: 0; }
+E         
+E               .lesson-delete {
+E                 width: auto;
+E                 margin: 0;
+E                 padding: 0.1rem 0.5rem;
+E                 font-size: 0.75rem;
+E                 font-weight: 500;
+E                 background: transparent;
+E                 color: var(--danger);
+E                 border: 1px solid #fecaca;
+E               }
+E               .lesson-delete:hover { background: #fef2f2; filter: none; }
+E               /* 全域按鈕變成大漸層按鈕之後，頁面上的小按鈕（刪除、儲存標籤）要退回小尺寸 */
+E               .lesson-delete, .tag-edit button { min-height: 0; box-shadow: none; border-radius: 8px; }
+E         
+E               .empty { margin: 0; padding: 1.25rem 0; color: var(--ink-soft); font-size: 0.9rem; }
+E         
+E               /* ── 搜尋框 ───────────────────────────────────────────── */
+E               .search-form { margin: 0 0 0.9rem; }
+E               .search-row { display: flex; gap: 0.5rem; }
+E               .search-row input[type="search"] {
+E                 flex: 1 1 auto;
+E                 min-width: 0;
+E                 padding: 0.55rem 0.7rem;
+E                 border: 1px solid var(--struct-border);
+E                 border-radius: 8px;
+E                 font-size: 1rem;
+E                 font-family: inherit;
+E                 color: var(--ink);
+E                 background: var(--surface);
+E               }
+E               .search-row input[type="search"]:focus-visible {
+E                 outline: none;
+E                 border-color: var(--accent);
+E                 box-shadow: 0 0 0 3px var(--accent-soft);
+E               }
+E               .search-row button { margin-top: 0; width: auto; flex: none; padding: 0.55rem 1rem; }
+E         
+E               /* ── 標籤 ─────────────────────────────────────────────
+E                  標籤列只列出目前結果集裡存在的標籤，所以點不出空清單。 */
+E               .facets {
+E                 display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+E                 margin: 0 0 0.4rem;
+E               }
+E               .facets .facet-label {
+E                 font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+E                 letter-spacing: 0.08em; color: var(--ink-faint); flex: none;
+E               }
+E               .tag {
+E                 display: inline-flex; align-items: center; gap: 0.3rem;
+E                 font-size: 0.72rem; line-height: 1.5;
+E                 padding: 0.05rem 0.45rem;
+E                 border: 1px solid var(--struct-border);
+E                 border-radius: 999px;
+E                 color: var(--ink-soft);
+E                 background: var(--surface);
+E                 text-decoration: none;
+E                 white-space: nowrap;
+E               }
+E               .tag:hover { border-color: var(--accent); color: var(--accent); }
+E               .tag.on {
+E                 border-color: var(--accent); background: var(--accent-soft);
+E                 color: var(--accent); font-weight: 600;
+E               }
+E               .tag .n {
+E                 font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+E                 font-size: 0.68rem; color: var(--ink-faint);
+E               }
+E               .tag.on .n { color: var(--accent); }
+E         
+E               /* ── 標籤編輯（只在自己的個人檔案頁出現）───────────────── */
+E               .tag-edit {
+E                 margin-top: 0.5rem;
+E                 display: flex;
+E                 gap: 0.5rem;
+E                 align-items: center;
+E                 flex-wrap: wrap;
+E               }
+E               .tag-edit input[type="text"] {
+E                 flex: 1 1 16rem;
+E                 min-width: 0;
+E                 padding: 0.35rem 0.5rem;
+E                 font-family: var(--font-mono);
+E                 font-size: 0.82rem;
+E                 border-radius: 6px;
+E               }
+E               .tag-edit button {
+E                 margin-top: 0; width: auto; flex: none;
+E                 padding: 0.35rem 0.75rem; font-size: 0.8rem;
+E               }
+E               .tag-edit .status { font-size: 0.78rem; color: var(--ink-faint); }
+E               .tag-edit .status.bad { color: var(--danger); }
+E         
+E         
+E               @media (prefers-reduced-motion: reduce) {
+E                 * { transition: none !important; animation: none !important; }
+E               }
+E         
+E               @media (max-width: 640px) {
+E                 .site-nav { flex-wrap: wrap; gap: 0.5rem; }
+E                 .site-nav .wordmark { order: -1; }
+E                 /* 手機寬度：頭像與「登出」二字讓位，頂欄才塞得進一行 */
+E                 .nav-avatar, .nav-label { display: none; }
+E                 .nav-item { padding: 0 0.6rem; }
+E                 .site-account { padding-left: 0.6rem; }
+E                 .library-heading { align-items: stretch; flex-direction: column; }
+E                 .library-columns { display: none; }
+E                 .listing .lesson-row { grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: start; }
+E                 .lesson-row .row-author, .lesson-row .row-updated { grid-column: 2; margin-top: .1rem; }
+E                 .lesson-row .row-actions { grid-column: 3; grid-row: 1 / span 3; padding-top: .8rem; }
+E               }
+E             </style>
+E           </head>
+E           <body class="app-shell page-library">
+E             <header class="site-header" data-testid="site-header">
+E               <nav class="site-nav" aria-label="主要導覽">
+E                 <a class="wordmark" href="/"><img class="wordmark-mark" src="/static/favicon.svg" alt="" width="28" height="28" />IRIS</a>
+E                 
+E                   <span class="site-nav-spacer"></span>
+E                   <div class="nav-capsule nav-group">
+E                     
+E                     <a class="nav-item site-account"
+E                        href="/u/u7x393"
+E                        data-testid="account-nav-profile"><span class="nav-avatar" aria-hidden="true">U</span>@u7x393</a>
+E                     <span class="nav-sep" aria-hidden="true"></span>
+E                     <a class="nav-item" href="/logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg><span class="nav-label">登出</span></a>
+E                   </div>
+E                 
+E               </nav>
+E             </header>
+E             
+E               <main class="card">
+E                 
+E                 <div class="card-body">
+E                   
+E           
+E           <style>
+E             /* 內容卡變透明：卡片本身由下面各區塊自己畫 */
+E             .page-library main.card { --card-width: 74rem; width: min(74rem, 100%); background: transparent; border: 0; box-shadow: none; overflow: visible; }
+E             .page-library .card-body { padding: 0; }
+E         
+E             .lib-top { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: stretch; margin-bottom: 1.25rem; }
+E             .lib-panel { background: var(--surface); border: 1px solid var(--ide-line); border-radius: 20px; box-shadow: var(--ide-shadow); }
+E             .lib-search { flex: 999 1 34rem; min-width: 0; padding: 1.6rem 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
+E             .lib-search .library-heading { margin: 0; }
+E             .lib-search .library-heading h1 { font-size: 2rem; letter-spacing: -0.02em; margin: 0; }
+E             .lib-search .lede { margin: 0.15rem 0 0; font-size: 0.95rem; }
+E             .lib-search .search-form { margin: 0; }
+E             .lib-search .facets { margin: 0; }
+E         
+E             .lib-side { flex: 1 1 19rem; min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
+E             /* 入口卡：整張卡是一個動作。新建＝實心漸層（整頁唯一的主要動作），教學＝白卡 */
+E             .lib-action {
+E               flex: 1 1 0; display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem;
+E               border-radius: 20px; text-decoration: none; color: var(--ink);
+E               transition: transform 140ms ease, box-shadow 140ms ease;
+E             }
+E             a.lib-action:hover { text-decoration: none; transform: translateY(-2px); }
+E             .lib-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+E             .lib-action .la-icon {
+E               flex: none; width: 2.9rem; height: 2.9rem; border-radius: 14px;
+E               display: flex; align-items: center; justify-content: center;
+E             }
+E             .lib-action .la-icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+E             .lib-action .la-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+E             .lib-action .la-title { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
+E             .lib-action .la-sub { font-size: 0.82rem; }
+E             .lib-action-primary { background: var(--ide-grad); color: #fff; box-shadow: 0 10px 28px rgba(var(--ide-ink-rgb, 74, 58, 160), 0.28); }
+E             .lib-action-primary:hover { color: #fff; box-shadow: 0 14px 32px rgba(var(--ide-ink-rgb, 74, 58, 160), 0.34); }
+E             .lib-action-primary .la-icon { background: rgba(255, 255, 255, 0.18); color: #fff; }
+E             .lib-action-primary .la-sub { color: rgba(255, 255, 255, 0.92); }
+E             .tutorial-banner { background: var(--surface); border: 1px solid var(--ide-line); box-shadow: var(--ide-shadow); }
+E             .tutorial-banner .la-icon { background: var(--accent-soft); color: var(--ide-ink); }
+E             .tutorial-banner .la-sub { color: var(--ink-soft); }
+E             .tutorial-banner .la-go { margin-top: 0.35rem; font-weight: 600; font-size: 0.9rem; white-space: nowrap; align-self: flex-start; }
+E         
+E             /* 搜尋框與按鈕：跟 IDE 的輸入欄同一個圓角 */
+E             .page-library .search-row { gap: 0.6rem; }
+E             .page-library .search-row input[type="search"] { height: 2.9rem; padding: 0 0.9rem 0 2.6rem; border-radius: 12px; }
+E             .page-library .search-row button { height: 2.9rem; min-height: 0; padding: 0 1.4rem; background: var(--accent); box-shadow: none; }
+E             .search-field { position: relative; flex: 1 1 auto; min-width: 0; display: flex; }
+E             .search-field input { width: 100%; }
+E             .search-field svg { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); width: 1.1rem; height: 1.1rem; fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+E         
+E             /* 標籤：淡靛底小膠囊（選中＝實心靛） */
+E             .page-library .tag { background: var(--accent-soft); border-color: transparent; color: var(--ide-ink); font-size: 0.8rem; padding: 0.1rem 0.7rem; }
+E             .page-library .tag:hover { border-color: var(--accent); }
+E             .page-library .tag.on { background: var(--accent); color: #fff; }
+E             .page-library .tag .n { color: var(--ink-soft); }
+E             .page-library .tag.on .n { color: #fff; }
+E             .page-library .facets .facet-label { color: var(--ink-soft); }
+E         
+E             /* 清單卡：IDE 面板（淡靛標題列）。圓角靠標題列自己帶，不用 overflow 以免吃掉列的 hover 浮起 */
+E             .listing-card { border: 1px solid var(--ide-line); border-radius: 20px; background: var(--surface); box-shadow: var(--ide-shadow); padding: 0 0 0.25rem; }
+E             .list-titlebar {
+E               display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1.5rem;
+E               background: var(--ide-title); border-bottom: 1px solid #eceef9; border-radius: 20px 20px 0 0;
+E             }
+E             .list-titlebar b { font-size: 0.85rem; color: var(--ide-ink); }
+E             .list-titlebar .lt-count { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); }
+E             .list-titlebar .lt-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--ink-soft); }
+E             .listing-card .library-columns { margin: 0 1.5rem; padding: 0.6rem 0; }
+E             .listing-card .listing, .listing-card .empty { margin-left: 1.5rem; margin-right: 1.5rem; }
+E             .listing-card .listing .row:last-child { border-bottom: 0; }
+E         
+E             /* 分頁參考 Google 搜尋結果的排法：置中一排頁碼，目前頁是深色粗體、
+E                不是連結，其餘頁碼是可點的連結，頁碼太多時中間縮成刪節號，
+E                上一頁／下一頁放在兩端。 */
+E             .pager { display: flex; align-items: center; justify-content: center; gap: 0.15rem; margin-top: 1.75rem; font-size: 0.9rem; }
+E             .pager .page-nav { color: var(--accent); text-decoration: none; padding: 0.35rem 0.7rem; border-radius: 6px; }
+E             .pager .page-nav:hover { background: var(--accent-soft); }
+E             .pager .page-nav.is-disabled { color: var(--ink-faint); }
+E             .pager .page-num {
+E               display: inline-block; min-width: 1.7rem; text-align: center;
+E               padding: 0.35rem 0.4rem; margin: 0 0.1rem; border-radius: 6px;
+E               color: var(--accent); text-decoration: none; font-family: var(--font-mono);
+E             }
+E             .pager a.page-num:hover { background: var(--accent-soft); }
+E             .pager .page-num.is-current { color: var(--ink); font-weight: 700; background: var(--accent-soft); }
+E             .pager .page-ellipsis { color: var(--ink-faint); padding: 0 0.3rem; }
+E         
+E             @media (max-width: 640px) {
+E               .lib-search { padding: 1.25rem; }
+E               .lib-search .library-heading h1 { font-size: 1.6rem; }
+E               .list-titlebar { padding: 0.6rem 1rem; }
+E               .list-titlebar .lt-legend { display: none; }
+E               .listing-card .library-columns { margin: 0 1rem; }
+E               .listing-card .listing, .listing-card .empty { margin-left: 1rem; margin-right: 1rem; }
+E             }
+E           </style>
+E         
+E           
+E           
+E         
+E           <div class="lib-top">
+E             <section class="lib-panel lib-search">
+E               <div class="library-heading">
+E                 <div>
+E                   <h1>教案庫</h1>
+E                   <p class="lede">
+E                     
+E                       共 <span class="count" data-testid="lesson-browse-total">316</span> 篇教案，最近更新的在前。
+E                     
+E                   </p>
+E                 </div>
+E               </div>
+E         
+E               <form class="search-form" method="get" action="/">
+E                 
+E                 
+E                 <div class="search-row">
+E                   <span class="search-field">
+E                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+E                     <input type="search" name="q" value=""
+E                            placeholder="搜尋標題、作者或標籤…"
+E                            aria-label="搜尋教案"
+E                            data-testid="lesson-browse-search" />
+E                   </span>
+E                   <button type="submit">搜尋</button>
+E                 </div>
+E               </form>
+E         
+E               
+E                 <p class="facets">
+E                   <span class="facet-label">標籤</span>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl1b5d6df1"
+E                        data-testid="lesson-browse-facet">stl1b5d6df1 <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl1bad1f3a"
+E                        data-testid="lesson-browse-facet">stl1bad1f3a <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl2af0fc37"
+E                        data-testid="lesson-browse-facet">stl2af0fc37 <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl34d91bfd"
+E                        data-testid="lesson-browse-facet">stl34d91bfd <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl4791d208"
+E                        data-testid="lesson-browse-facet">stl4791d208 <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl6c07efcd"
+E                        data-testid="lesson-browse-facet">stl6c07efcd <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl7104a9bf"
+E                        data-testid="lesson-browse-facet">stl7104a9bf <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl7321d241"
+E                        data-testid="lesson-browse-facet">stl7321d241 <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl8319e553"
+E                        data-testid="lesson-browse-facet">stl8319e553 <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl8bd23f9d"
+E                        data-testid="lesson-browse-facet">stl8bd23f9d <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl92a56048"
+E                        data-testid="lesson-browse-facet">stl92a56048 <span class="n">2</span></a>
+E                   
+E                     
+E                     <a class="tag "
+E                        href="/?tag=stl99daa8db"
+E                        data-testid="lesson-browse-facet">stl99daa8db <span class="n">2</span></a>
+E                   
+E                   
+E                     <a class="tag" href="/?alltags=1">全部 152 個 →</a>
+E                   
+E                 </p>
+E               
+E             </section>
+E         
+E             <div class="lib-side">
+E               <a class="lib-action lib-action-primary" href="/edit">
+E                 <span class="la-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+E                 <span class="la-text"><span class="la-title">新建教案</span><span class="la-sub">空白草稿，或讓 AI 先生成</span></span>
+E               </a>
+E               
+E               
+E               <div class="lib-action tutorial-banner" data-testid="tutorial-banner">
+E                 <span class="la-icon" aria-hidden="true">
+E                   <svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>
+E                 </span>
+E                 <span class="la-text">
+E                   <span class="la-title">第一次來？看教學</span>
+E                   <span class="la-sub">25 課 //@ 註解，改一行、按 Enter 就看到效果。</span>
+E                   <a class="la-go" data-testid="tutorial-entry" href="/tutorial">開始教學 →</a>
+E                 </span>
+E               </div>
+E               
+E             </div>
+E           </div>
+E         
+E           <div class="listing-card">
+E           <div class="list-titlebar">
+E             <b>最近更新</b>
+E             <span class="lt-count">316</span>
+E             <span class="lt-legend"><span class="bp" aria-hidden="true"></span>琥珀圓點＝你的教案</span>
+E           </div>
+E           <div class="library-columns" aria-hidden="true" data-testid="lesson-browse-columns">
+E             <span>#</span><span>教案</span><span>作者</span><span>更新</span><span></span>
+E           </div>
+E           
+E             <ul class="listing" data-testid="lesson-browse-list">
+E               
+E                 
+E                 <li class="row lesson-row" data-testid="lesson-browse-item">
+E                   
+E                   <span class="gutter" aria-hidden="true">
+E                     311
+E                   </span>
+E                   <span class="row-main">
+E                     <a class="row-title"
+E                        href="/edit?lesson=6"
+E                        data-testid="lesson-browse-title">二</a>
+E                     <span class="row-meta">
+E                       
+E                     </span>
+E                   </span>
+E                   <span class="row-author"><a href="/u/u7x47"
+E                      data-testid="lesson-browse-author">quota_d</a></span>
+E                   <time class="row-updated" datetime="2026-12-08T05:12:29+00:00">2026-12-08T05:12:29+00:00</time>
+E                   <span class="row-actions">
+E                     
+E                   </span>
+E                 </li>
+E               
+E                 
+E                 <li class="row lesson-row" data-testid="lesson-browse-item">
+E                   
+E                   <span class="gutter" aria-hidden="true">
+E                     312
+E                   </span>
+E                   <span class="row-main">
+E                     <a class="row-title"
+E                        href="/edit?lesson=5"
+E                        data-testid="lesson-browse-title">一</a>
+E                     <span class="row-meta">
+E                       
+E                     </span>
+E                   </span>
+E                   <span class="row-author"><a href="/u/u7x47"
+E                      data-testid="lesson-browse-author">quota_d</a></span>
+E                   <time class="row-updated" datetime="2026-12-08T05:12:29+00:00">2026-12-08T05:12:29+00:00</time>
+E                   <span class="row-actions">
+E                     
+E                   </span>
+E                 </li>
+E               
+E                 
+E                 <li class="row lesson-row" data-testid="lesson-browse-item">
+E                   
+E                   <span class="gutter" aria-hidden="true">
+E                     313
+E                   </span>
+E                   <span class="row-main">
+E                     <a class="row-title"
+E                        href="/edit?lesson=4"
+E                        data-testid="lesson-browse-title">剛好在上限內</a>
+E                     <span class="row-meta">
+E                       
+E                     </span>
+E                   </span>
+E                   <span class="row-author"><a href="/u/u7x44"
+E                      data-testid="lesson-browse-author">quota_a</a></span>
+E                   <time class="row-updated" datetime="2026-12-08T05:12:28+00:00">2026-12-08T05:12:28+00:00</time>
+E                   <span class="row-actions">
+E                     
+E                   </span>
+E                 </li>
+E               
+E                 
+E                 <li class="row lesson-row" data-testid="lesson-browse-item">
+E                   
+E                   <span class="gutter" aria-hidden="true">
+E                     314
+E                   </span>
+E                   <span class="row-main">
+E                     <a class="row-title"
+E                        href="/edit?lesson=3"
+E                        data-testid="lesson-browse-title">&#39;); DROP TABLE users; --</a>
+E                     <span class="row-meta">
+E                       
+E                     </span>
+E                   </span>
+E                   <span class="row-author"><a href="/u/u7x25"
+E                      data-testid="lesson-browse-author">Test u7x25</a></span>
+E                   <time class="row-updated" datetime="2026-07-29">2026-07-29</time>
+E                   <span class="row-actions">
+E                     
+E                   </span>
+E                 </li>
+E               
+E                 
+E                 <li class="row lesson-row" data-testid="lesson-browse-item">
+E                   
+E                   <span class="gutter" aria-hidden="true">
+E                     315
+E                   </span>
+E                   <span class="row-main">
+E                     <a class="row-title"
+E                        href="/edit?lesson=2"
+E                        data-testid="lesson-browse-title">BOB-LESSON-c3d4</a>
+E                     <span class="row-meta">
+E                       
+E                     </span>
+E                   </span>
+E                   <span class="row-author"><a href="/u/u7x21"
+E                      data-testid="lesson-browse-author">Test u7x21</a></span>
+E                   <time class="row-updated" datetime="2026-07-29">2026-07-29</time>
+E                   <span class="row-actions">
+E                     
+E                   </span>
+E                 </li>
+E               
+E                 
+E                 <li class="row lesson-row" data-testid="lesson-browse-item">
+E                   
+E                   <span class="gutter" aria-hidden="true">
+E                     316
+E                   </span>
+E                   <span class="row-main">
+E                     <a class="row-title"
+E                        href="/edit?lesson=1"
+E                        data-testid="lesson-browse-title">ALICE-LESSON-a1b2</a>
+E                     <span class="row-meta">
+E                       
+E                     </span>
+E                   </span>
+E                   <span class="row-author"><a href="/u/u7x20"
+E                      data-testid="lesson-browse-author">Test u7x20</a></span>
+E                   <time class="row-updated" datetime="2026-07-29">2026-07-29</time>
+E                   <span class="row-actions">
+E                     
+E                   </span>
+E                 </li>
+E               
+E             </ul>
+E           
+E           </div>
+E         
+E           
+E             
+E             
+E             
+E               
+E                 
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E             
+E               
+E                 
+E               
+E             
+E               
+E                 
+E               
+E             
+E               
+E                 
+E               
+E             
+E             <nav class="pager" aria-label="分頁" data-testid="lesson-browse-page">
+E               
+E                 <a class="page-nav" href="/?page=31"
+E                    data-testid="lesson-browse-prev">上一頁</a>
+E               
+E         
+E               
+E               
+E                 
+E                 
+E                   <a class="page-num" href="/?page=1">1</a>
+E                 
+E                 
+E               
+E                 <span class="page-ellipsis">&hellip;</span>
+E                 
+E                   <a class="page-num" href="/?page=30">30</a>
+E                 
+E                 
+E               
+E                 
+E                 
+E                   <a class="page-num" href="/?page=31">31</a>
+E                 
+E                 
+E               
+E                 
+E                 
+E                   <span class="page-num is-current" aria-current="page">32</span>
+E                 
+E                 
+E               
+E         
+E               
+E                 <span class="page-nav is-disabled" aria-disabled="true">下一頁</span>
+E               
+E             </nav>
+E           
+E         
+E           
+E           <script data-csrf="e644ba2c7222fd50ebf07bd01113c87040c7c5ac">
+E             (function () {
+E               var token = document.currentScript.getAttribute("data-csrf");
+E               document.querySelectorAll(".lesson-delete").forEach(function (button) {
+E                 button.addEventListener("click", function () {
+E                   var id = button.getAttribute("data-lesson-id");
+E                   if (!window.confirm("刪除這篇教案？此操作無法復原。")) return;
+E                   fetch("/api/lessons/" + encodeURIComponent(id), {
+E                     method: "DELETE",
+E                     headers: { "x-csrftoken": token },
+E                     credentials: "same-origin"
+E                   }).then(function (response) {
+E                     if (response.ok) { window.location.reload(); }
+E                     else { window.alert("刪除失敗。"); }
+E                   });
+E                 });
+E               });
+E             })();
+E           </script>
+E         
+E                 </div>
+E               </main>
+E             
+E             <script>
+E               // 伺服器給的是 UTC ISO 字串。轉成本地短格式；關掉 JS 就退回顯示原字串。
+E               for (const el of document.querySelectorAll("time[datetime]")) {
+E                 const d = new Date(el.getAttribute("datetime"));
+E                 if (isNaN(d)) continue;
+E                 el.title = el.textContent.trim();
+E                 el.textContent =
+E                   (d.getMonth() + 1) + "/" + d.getDate() + " " +
+E                   String(d.getHours()).padStart(2, "0") + ":" +
+E                   String(d.getMinutes()).padStart(2, "0");
+E               }
+E             </script>
+E             
+E             <script type="module" src="/static/engine/prewarm.js"></script>
+E           </body>
+E         </html>
+E       assert '32 / 32' in '\n<!DOCTYPE html>\n<html lang="zh-Hant">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="...n      }\n    </script>\n    \n    <script type="module" src="/static/engine/prewarm.js"></script>\n  </body>\n</html>'
+
+tests/test_routes_swap.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_routes_swap.py::test_an_out_of_range_page_is_clamped_not_an_error
+1 failed, 482 passed in 79.71s (0:01:19)

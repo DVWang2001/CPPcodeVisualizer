@@ -1,0 +1,9 @@
+start 2026-12-08T05:16:55+00:00 image=cppcodevisualizer-gdbgui:latest 1f7279638976 model=nvidia/nemotron-3.5-super-vl-120b-a12b
+live container image: 1f7279638976, StartedAt 2026-12-08T05:16:10.898071767Z
+lesson_gen.py in the image: 1d35a976c77e, tested copy: 1d35a976c77e
+done 18
+live EXIT=0 2026-12-08T05:17:48+00:00
+done 18
+control EXIT=0 2026-12-08T05:18:38+00:00
+live StartedAt after: 2026-12-08T05:16:10.898071767Z
+EXIT=0 2026-12-08T05:18:38+00:00

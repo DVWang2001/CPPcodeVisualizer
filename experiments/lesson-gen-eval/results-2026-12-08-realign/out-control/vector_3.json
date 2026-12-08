@@ -1,0 +1,49 @@
+{
+ "task": "vector",
+ "rep": 3,
+ "seconds": 5,
+ "http": 200,
+ "saw_repair": false,
+ "prose_guides_dropped": 0,
+ "comments_restored": 5,
+ "repaired": false,
+ "warnings": [
+  "模型刪掉了 5 行 // 註解或空行，已放回原位"
+ ],
+ "breakpoints": [],
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[13, 14]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 92%，漏：[20]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 62
+ }
+}

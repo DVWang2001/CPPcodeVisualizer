@@ -1,0 +1,591 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\n\n//"}
+{"delta": " 教案：費"}
+{"delta": "氏數列 top"}
+{"delta": "-down（遞"}
+{"delta": "迴 + "}
+{"delta": "記憶化"}
+{"delta": "）——fib(6"}
+{"delta": ") 只會"}
+{"delta": "呼叫 1"}
+{"delta": "1 次\n"}
+{"delta": "// 沒有"}
+{"delta": "記憶時"}
+{"delta": " fib(6)"}
+{"delta": " 要呼叫"}
+{"delta": " 25"}
+{"delta": " 次；有 memo"}
+{"delta": " 之後每個"}
+{"delta": " n 只真"}
+{"delta": "正展開一次"}
+{"delta": "，其餘直接"}
+{"delta": "查表。\n//"}
+{"delta": " 公式：呼"}
+{"delta": "叫次數 ="}
+{"delta": " 2n -"}
+{"delta": " 1（n"}
+{"delta": " = 6 →"}
+{"delta": " 11"}
+{"delta": " 次）。看呼"}
+{"delta": "叫樹：左"}
+{"delta": "邊一路"}
+{"delta": "往下算，"}
+{"delta": "右邊全"}
+{"delta": "是查表葉"}
+{"delta": "節點。\nstd"}
+{"delta": "::vector<int>"}
+{"delta": " memo(7,"}
+{"delta": " -1);  "}
+{"delta": " // memo[n]"}
+{"delta": " ＝ fib(n"}
+{"delta": ")，-1 "}
+{"delta": "＝ 還"}
+{"delta": "沒算過"}
+{"delta": "\n\nint fib(int"}
+{"delta": " n) {\n   "}
+{"delta": " int result;"}
+{"delta": "        "}
+{"delta": " //@ @guide"}
+{"delta": " ["}
+{"delta": "遞迴入"}
+{"delta": "口#blue]"}
+{"delta": " n={n}"}
+{"delta": " @tt"}
+{"delta": "s [step"}
+{"delta": "-in] 進"}
+{"delta": "入 fib，目前"}
+{"delta": " n 是"}
+{"delta": " {n} |"}
+{"delta": " @2 [next"}
+{"delta": "]"}
+{"delta": " 再次進入"}
+{"delta": " fib，n={"}
+{"delta": "n} @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:call"}
+{"delta": "graph,container\n"}
+{"delta": "    if (n"}
+{"delta": " <= 1)"}
+{"delta": " {       //@"}
+{"delta": " @guide [終"}
+{"delta": "止條件#"}
+{"delta": "red] n={"}
+{"delta": "n} @tt"}
+{"delta": "s [next]"}
+{"delta": " n 等於"}
+{"delta": " 0"}
+{"delta": " 或 1"}
+{"delta": " 嗎？目前"}
+{"delta": " n 是"}
+{"delta": " {n} |"}
+{"delta": " @2 [continue"}
+{"delta": "]"}
+{"delta": " 已"}
+{"delta": "熟悉，"}
+{"delta": "跳過 @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:callgraph"}
+{"delta": "\n        result ="}
+{"delta": " n;     //"}
+{"delta": "@ @guide ["}
+{"delta": "base case#"}
+{"delta": "green"}
+{"delta": "] result"}
+{"delta": "={"}
+{"delta": "n} @tt"}
+{"delta": "s [next]"}
+{"delta": " base"}
+{"delta": " case，直接回"}
+{"delta": "傳 n"}
+{"delta": "={n} @"}
+{"delta": "layout sidebar:4"}
+{"delta": "0 open:call"}
+{"delta": "graph\n        return"}
+{"delta": " result;  //"}
+{"delta": "@ @guide "}
+{"delta": "回傳 {"}
+{"delta": "result} ← base"}
+{"delta": " case ("}
+{"delta": "n≤1)"}
+{"delta": " @tts ["}
+{"delta": "next] 回"}
+{"delta": "傳 {result"}
+{"delta": "} @layout sidebar"}
+{"delta": ":40 open"}
+{"delta": ":callgraph\n"}
+{"delta": "    }\n    if"}
+{"delta": " (memo[n"}
+{"delta": "] >= 0"}
+{"delta": ") { //@"}
+{"delta": " @guide [查"}
+{"delta": "表命"}
+{"delta": "中#pur"}
+{"delta": "ple] memo"}
+{"delta": "[{"}
+{"delta": "n}]={m"}
+{"delta": "emo[n]} @"}
+{"delta": "tts [next"}
+{"delta": "]"}
+{"delta": " 查表"}
+{"delta": "，memo[{"}
+{"delta": "n}]"}
+{"delta": " 已經算"}
+{"delta": "過了"}
+{"delta": "嗎？目前"}
+{"delta": "是 {memo"}
+{"delta": "[n"}
+{"delta": "]} | @2"}
+{"delta": " [continue]"}
+{"delta": " 命中，"}
+{"delta": "直接查"}
+{"delta": "表，"}
+{"delta": "跳過 @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:callgraph"}
+{"delta": "\n        result ="}
+{"delta": " memo[n]; //"}
+{"delta": "@ @guide ["}
+{"delta": "查表命中"}
+{"delta": "#pur"}
+{"delta": "ple] result={"}
+{"delta": "memo[n]}"}
+{"delta": " @tts ["}
+{"delta": "next] 直接"}
+{"delta": "從"}
+{"delta": " memo 取值"}
+{"delta": "，result={"}
+{"delta": "memo[n]}"}
+{"delta": " @layout sidebar:"}
+{"delta": "40 open:"}
+{"delta": "callgraph\n       "}
+{"delta": " return result; "}
+{"delta": " //@ @guide"}
+{"delta": " 回傳"}
+{"delta": " {result} ←"}
+{"delta": " 直接查記"}
+{"delta": "憶表 @"}
+{"delta": "tt"}
+{"delta": "s [next]"}
+{"delta": " 回傳"}
+{"delta": " {result} @"}
+{"delta": "layout sidebar:4"}
+{"delta": "0 open:call"}
+{"delta": "graph\n    }\n"}
+{"delta": "    int a ="}
+{"delta": " fib(n - "}
+{"delta": "1); //@"}
+{"delta": " @guide [左"}
+{"delta": "子"}
+{"delta": "問題"}
+{"delta": "#blue"}
+{"delta": "] n={n"}
+{"delta": "} @"}
+{"delta": "tts [step"}
+{"delta": "-in] 先"}
+{"delta": "算左邊"}
+{"delta": "的子問題 fib"}
+{"delta": "({"}
+{"delta": "n-1})"}
+{"delta": " | @2 ["}
+{"delta": "next]"}
+{"delta": " 左邊子"}
+{"delta": "問題 fib({n"}
+{"delta": "-1}) @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:call"}
+{"delta": "graph,container\n"}
+{"delta": "    int b ="}
+{"delta": " fib(n - "}
+{"delta": "2); //@"}
+{"delta": " @guide [右"}
+{"delta": "子問題#blue"}
+{"delta": "] n={n"}
+{"delta": "} @tts"}
+{"delta": " [step-in]"}
+{"delta": " 再算右"}
+{"delta": "邊的子"}
+{"delta": "問題 fib({n"}
+{"delta": "-2}) |"}
+{"delta": " @2 [next"}
+{"delta": "] 右邊"}
+{"delta": "子問題 fib({"}
+{"delta": "n-2})"}
+{"delta": " @layout sidebar:"}
+{"delta": "50 open:"}
+{"delta": "callgraph,container"}
+{"delta": "\n    result ="}
+{"delta": " a + b;"}
+{"delta": "     //@ @"}
+{"delta": "guide [合"}
+{"delta": "併結果"}
+{"delta": "]"}
+{"delta": " result={a}+"}
+{"delta": "{b}={"}
+{"delta": "result} @tt"}
+{"delta": "s [next]"}
+{"delta": " 左邊"}
+{"delta": " {a} 加"}
+{"delta": "右邊 {"}
+{"delta": "b}，結果是"}
+{"delta": " {result} @"}
+{"delta": "layout sidebar:4"}
+{"delta": "0 open:call"}
+{"delta": "graph\n    memo"}
+{"delta": "[n] = result"}
+{"delta": ";   //@"}
+{"delta": " @guide ["}
+{"delta": "寫回"}
+{"delta": " memo"}
+{"delta": "] memo[{n"}
+{"delta": "}]={result}"}
+{"delta": " @tts ["}
+{"delta": "next] 把"}
+{"delta": "結果"}
+{"delta": "寫進 memo[{"}
+{"delta": "n}]={"}
+{"delta": "result"}
+{"delta": "} @layout sidebar"}
+{"delta": ":40 open"}
+{"delta": ":container\n   "}
+{"delta": " return result;     "}
+{"delta": " //@ @guide"}
+{"delta": " 回傳"}
+{"delta": " {result} ←"}
+{"delta": " {a} +"}
+{"delta": " {b} @"}
+{"delta": "tts [next"}
+{"delta": "] 回"}
+{"delta": "傳 {result}"}
+{"delta": " @layout sidebar:"}
+{"delta": "40 open:"}
+{"delta": "callgraph\n}\n"}
+{"delta": "int main() {\n"}
+{"delta": "    int total ="}
+{"delta": " fib(6);"}
+{"delta": " //@ @guide"}
+{"delta": " [main"}
+{"delta": " 呼叫#"}
+{"delta": "blue] n="}
+{"delta": "6 @tts"}
+{"delta": " [next] "}
+{"delta": "從 main"}
+{"delta": " 呼叫 fib"}
+{"delta": "(6) |"}
+{"delta": " @2 [next"}
+{"delta": "] 遞"}
+{"delta": "迴全部結"}
+{"delta": "束，回到"}
+{"delta": " main，fib("}
+{"delta": "6)={total"}
+{"delta": "} @layout sidebar"}
+{"delta": ":50 open"}
+{"delta": ":callgraph\n"}
+{"delta": "    std::cout"}
+{"delta": " << total << std"}
+{"delta": "::endl; //"}
+{"delta": "@ @guide"}
+{"delta": " [輸出"}
+{"delta": "結果"}
+{"delta": "] total={total"}
+{"delta": "} @tts"}
+{"delta": " [next] 最終"}
+{"delta": "答案是 {total"}
+{"delta": "} @layout sidebar"}
+{"delta": ":40 open"}
+{"delta": ":callgraph\n"}
+{"delta": "    return 0"}
+{"delta": ";           //@"}
+{"delta": " @guide [程"}
+{"delta": "式結束]"}
+{"delta": " @tts ["}
+{"delta": "next] 程"}
+{"delta": "式結束 @"}
+{"delta": "layout sidebar:4"}
+{"delta": "0 open:call"}
+{"delta": "graph\n}"}
+{"status": "檢查發現 1 個問題，自動修正一輪…"}
+{"reset": true}
+{"delta": "//"}
+{"delta": " 教案：費"}
+{"delta": "氏數列 top"}
+{"delta": "-down（遞"}
+{"delta": "迴 + "}
+{"delta": "記憶化"}
+{"delta": "）——fib(6"}
+{"delta": ") 只會"}
+{"delta": "呼叫 1"}
+{"delta": "1 次\n"}
+{"delta": "// 沒有"}
+{"delta": "記憶時"}
+{"delta": " fib(6)"}
+{"delta": " 要呼叫"}
+{"delta": " 25"}
+{"delta": " 次；有 memo"}
+{"delta": " 之後每個"}
+{"delta": " n 只真"}
+{"delta": "正展開一次"}
+{"delta": "，其餘直接"}
+{"delta": "查表。\n//"}
+{"delta": " 公式：呼"}
+{"delta": "叫次數 ="}
+{"delta": " 2n -"}
+{"delta": " 1（n"}
+{"delta": " = 6 →"}
+{"delta": " 11"}
+{"delta": " 次）。看呼"}
+{"delta": "叫樹：左"}
+{"delta": "邊一路"}
+{"delta": "往下算，"}
+{"delta": "右邊全"}
+{"delta": "是查表葉"}
+{"delta": "節點。\n#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\n\nstd"}
+{"delta": "::vector<int>"}
+{"delta": " memo(7,"}
+{"delta": " -1);  "}
+{"delta": " // memo[n]"}
+{"delta": " ＝ fib(n"}
+{"delta": ")，-1 "}
+{"delta": "＝ 還"}
+{"delta": "沒算過"}
+{"delta": "\n\nint fib(int"}
+{"delta": " n) {\n   "}
+{"delta": " int result;        "}
+{"delta": " //@ @guide"}
+{"delta": " [遞"}
+{"delta": "迴入口#"}
+{"delta": "blue] n={"}
+{"delta": "n} @tt"}
+{"delta": "s [step-in"}
+{"delta": "] 進入"}
+{"delta": " fib，目前 n"}
+{"delta": " 是 {n}"}
+{"delta": " | @2 ["}
+{"delta": "next] 再"}
+{"delta": "次進入 fib"}
+{"delta": "，n={n"}
+{"delta": "} @layout sidebar"}
+{"delta": ":50 open"}
+{"delta": ":callgraph,"}
+{"delta": "container\n    if"}
+{"delta": " (n <= "}
+{"delta": "1) {      "}
+{"delta": " //@ @guide"}
+{"delta": " [終止條"}
+{"delta": "件#red]"}
+{"delta": " n={n}"}
+{"delta": " @tts ["}
+{"delta": "next] n "}
+{"delta": "等於 0"}
+{"delta": " 或 1"}
+{"delta": " 嗎？目前"}
+{"delta": " n 是 {n"}
+{"delta": "} | @2"}
+{"delta": " [continue]"}
+{"delta": " 已熟"}
+{"delta": "悉，跳過"}
+{"delta": " @layout sidebar:"}
+{"delta": "40 open:"}
+{"delta": "callgraph\n       "}
+{"delta": " result = n;"}
+{"delta": "     //@ @"}
+{"delta": "guide [base case"}
+{"delta": "#green] result"}
+{"delta": "={n} @"}
+{"delta": "tts [next"}
+{"delta": "] base"}
+{"delta": " case，直接回"}
+{"delta": "傳 n={"}
+{"delta": "n} @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:callgraph"}
+{"delta": "\n        return result"}
+{"delta": ";  //@"}
+{"delta": " @guide 回"}
+{"delta": "傳 {result"}
+{"delta": "} ← base case"}
+{"delta": " (n≤1"}
+{"delta": ") @tts"}
+{"delta": " [next] "}
+{"delta": "回傳 {"}
+{"delta": "result} @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:callgraph"}
+{"delta": "\n    }\n   "}
+{"delta": " if (memo"}
+{"delta": "[n] >= "}
+{"delta": "0) { //"}
+{"delta": "@ @guide ["}
+{"delta": "查表命中"}
+{"delta": "#purple]"}
+{"delta": " memo[{n}]"}
+{"delta": "={memo[n"}
+{"delta": "]} @tts"}
+{"delta": " [next]"}
+{"delta": " 查表，m"}
+{"delta": "emo[{n}]"}
+{"delta": " 已經算"}
+{"delta": "過了嗎"}
+{"delta": "？目前是 {"}
+{"delta": "memo[n]}"}
+{"delta": " | @2 ["}
+{"delta": "continue]"}
+{"delta": " 命中，"}
+{"delta": "直接查表，"}
+{"delta": "跳過 @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:callgraph"}
+{"delta": "\n        result ="}
+{"delta": " memo[n]; //"}
+{"delta": "@ @guide ["}
+{"delta": "查表命中"}
+{"delta": "#purple]"}
+{"delta": " result={memo"}
+{"delta": "[n]} @tt"}
+{"delta": "s [next]"}
+{"delta": " 直接從 memo"}
+{"delta": " 取值，"}
+{"delta": "result={memo"}
+{"delta": "[n]} @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:callgraph"}
+{"delta": "\n        return result"}
+{"delta": ";  //@"}
+{"delta": " @guide 回"}
+{"delta": "傳 {result"}
+{"delta": "} ← 直接"}
+{"delta": "查記憶"}
+{"delta": "表 @tts"}
+{"delta": " [next] "}
+{"delta": "回傳 {"}
+{"delta": "result} @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:callgraph"}
+{"delta": "\n    }\n   "}
+{"delta": " int a = fib"}
+{"delta": "(n - 1"}
+{"delta": "); //@ @"}
+{"delta": "guide [左子"}
+{"delta": "問題#blue]"}
+{"delta": " n={n}"}
+{"delta": " @tts ["}
+{"delta": "step-in] "}
+{"delta": "先算左"}
+{"delta": "邊的子問題"}
+{"delta": " fib({n-"}
+{"delta": "1}) | @"}
+{"delta": "2 [next]"}
+{"delta": " 左邊"}
+{"delta": "子問題 fib({"}
+{"delta": "n-1})"}
+{"delta": " @layout sidebar:"}
+{"delta": "50 open:"}
+{"delta": "callgraph,container"}
+{"delta": "\n    int b"}
+{"delta": " = fib(n -"}
+{"delta": " 2); //"}
+{"delta": "@ @guide ["}
+{"delta": "右子問題#"}
+{"delta": "blue] n={"}
+{"delta": "n} @tt"}
+{"delta": "s [step-in"}
+{"delta": "] 再算"}
+{"delta": "右邊的"}
+{"delta": "子問題 fib({"}
+{"delta": "n-2})"}
+{"delta": " | @2 ["}
+{"delta": "next] 右"}
+{"delta": "邊子問題 fib"}
+{"delta": "({n-2"}
+{"delta": "}) @layout sidebar"}
+{"delta": ":50 open"}
+{"delta": ":callgraph,"}
+{"delta": "container\n    result"}
+{"delta": " = a + b"}
+{"delta": ";     //@"}
+{"delta": " @guide [合"}
+{"delta": "併結果]"}
+{"delta": " result={a}+"}
+{"delta": "{b}={"}
+{"delta": "result} @tt"}
+{"delta": "s [next]"}
+{"delta": " 左邊"}
+{"delta": " {a} 加"}
+{"delta": "右邊 {"}
+{"delta": "b}，結果是"}
+{"delta": " {result} @"}
+{"delta": "layout sidebar:4"}
+{"delta": "0 open:call"}
+{"delta": "graph\n    memo"}
+{"delta": "[n] = result"}
+{"delta": ";   //@"}
+{"delta": " @guide ["}
+{"delta": "寫回 memo]"}
+{"delta": " memo[{n}]"}
+{"delta": "={result} @"}
+{"delta": "tts [next"}
+{"delta": "] 把結果"}
+{"delta": "寫進 memo"}
+{"delta": "[{n}]={"}
+{"delta": "result} @layout"}
+{"delta": " sidebar:40"}
+{"delta": " open:container\n"}
+{"delta": "    return result;"}
+{"delta": "      //@ @"}
+{"delta": "guide 回"}
+{"delta": "傳 {result}"}
+{"delta": " ← {a}"}
+{"delta": " + {b}"}
+{"delta": " @tts ["}
+{"delta": "next"}
+{"delta": "] 回"}
+{"delta": "傳 {result}"}
+{"delta": " @layout sidebar:"}
+{"delta": "40 open:"}
+{"delta": "callgraph\n}\n"}
+{"delta": "int main() {\n"}
+{"delta": "    int total ="}
+{"delta": " fib(6);"}
+{"delta": " //@ @guide"}
+{"delta": " [main"}
+{"delta": " 呼叫#blue"}
+{"delta": "] n=6"}
+{"delta": " @tts ["}
+{"delta": "next] 從"}
+{"delta": " main"}
+{"delta": " 呼叫 fib"}
+{"delta": "(6) |"}
+{"delta": " @2 [next"}
+{"delta": "] 遞"}
+{"delta": "迴全部結"}
+{"delta": "束，回到"}
+{"delta": " main，fib("}
+{"delta": "6)={total"}
+{"delta": "} @layout sidebar"}
+{"delta": ":50 open"}
+{"delta": ":callgraph\n"}
+{"delta": "    std::cout"}
+{"delta": " << total << std"}
+{"delta": "::endl; //"}
+{"delta": "@ @guide ["}
+{"delta": "輸出結果"}
+{"delta": "] total={total"}
+{"delta": "} @tts"}
+{"delta": " [next] 最終"}
+{"delta": "答案是 {total"}
+{"delta": "} @layout sidebar"}
+{"delta": ":40 open"}
+{"delta": ":callgraph\n"}
+{"delta": "    return 0"}
+{"delta": ";           //@"}
+{"delta": " @guide [程"}
+{"delta": "式結束]"}
+{"delta": " @tts ["}
+{"delta": "continue] 程"}
+{"delta": "式結束 @"}
+{"delta": "layout sidebar:4"}
+{"delta": "0 open:call"}
+{"delta": "graph\n}"}
+{"done": true, "code": "// 教案：費氏數列 top-down（遞迴 + 記憶化）——fib(6) 只會呼叫 11 次\n// 沒有記憶時 fib(6) 要呼叫 25 次；有 memo 之後每個 n 只真正展開一次，其餘直接查表。\n// 公式：呼叫次數 = 2n - 1（n = 6 → 11 次）。看呼叫樹：左邊一路往下算，右邊全是查表葉節點。\n#include <iostream>\n#include <vector>\n\nstd::vector<int> memo(7, -1);   // memo[n] ＝ fib(n)，-1 ＝ 還沒算過\n\nint fib(int n) {\n    int result;         //@ @guide [遞迴入口#blue] n={n} @tts [step-in] 進入 fib，目前 n 是 {n} | @2 [next] 再次進入 fib，n={n} @layout sidebar:50 open:callgraph,container\n    if (n <= 1) {       //@ @guide [終止條件#red] n={n} @tts [next] n 等於 0 或 1 嗎？目前 n 是 {n} | @2 [continue] 已熟悉，跳過 @layout sidebar:40 open:callgraph\n        result = n;     //@ @guide [base case#green] result={n} @tts [next] base case，直接回傳 n={n} @layout sidebar:40 open:callgraph\n        return result;  //@ @guide 回傳 {result} ← base case (n≤1) @tts [next] 回傳 {result} @layout sidebar:40 open:callgraph\n    }\n    if (memo[n] >= 0) { //@ @guide [查表命中#purple] memo[{n}]={memo[n]} @tts [next] 查表，memo[{n}] 已經算過了嗎？目前是 {memo[n]} | @2 [continue] 命中，直接查表，跳過 @layout sidebar:40 open:callgraph\n        result = memo[n]; //@ @guide [查表命中#purple] result={memo[n]} @tts [next] 直接從 memo 取值，result={memo[n]} @layout sidebar:40 open:callgraph\n        return result;  //@ @guide 回傳 {result} ← 直接查記憶表 @tts [next] 回傳 {result} @layout sidebar:40 open:callgraph\n    }\n    int a = fib(n - 1); //@ @guide [左子問題#blue] n={n} @tts [step-in] 先算左邊的子問題 fib({n-1}) | @2 [next] 左邊子問題 fib({n-1}) @layout sidebar:50 open:callgraph,container\n    int b = fib(n - 2); //@ @guide [右子問題#blue] n={n} @tts [step-in] 再算右邊的子問題 fib({n-2}) | @2 [next] 右邊子問題 fib({n-2}) @layout sidebar:50 open:callgraph,container\n    result = a + b;     //@ @guide [合併結果] result={a}+{b}={result} @tts [next] 左邊 {a} 加右邊 {b}，結果是 {result} @layout sidebar:40 open:callgraph\n    memo[n] = result;   //@ @guide [寫回 memo] memo[{n}]={result} @tts [next] 把結果寫進 memo[{n}]={result} @layout sidebar:40 open:container\n    return result;      //@ @guide 回傳 {result} ← {a} + {b} @tts [next] 回傳 {result} @layout sidebar:40 open:callgraph\n}\nint main() {\n    int total = fib(6); //@ @guide [main 呼叫#blue] n=6 @tts [next] 從 main 呼叫 fib(6) | @2 [next] 遞迴全部結束，回到 main，fib(6)={total} @layout sidebar:50 open:callgraph\n    std::cout << total << std::endl; //@ @guide [輸出結果] total={total} @tts [next] 最終答案是 {total} @layout sidebar:40 open:callgraph\n    return 0;           //@ @guide [程式結束] @tts [continue] 程式結束 @layout sidebar:40 open:callgraph\n}", "warnings": [], "repaired": true, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": [{"line": 10, "why": "遞迴函式 fib 的入口"}]}

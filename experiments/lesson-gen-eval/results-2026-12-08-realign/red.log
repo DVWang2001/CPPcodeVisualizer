@@ -1,0 +1,12 @@
+== red start 2026-12-08T05:08:10+00:00
+live StartedAt: 2026-12-08T04:18:39.138498745Z
+worktree at caebfefc, status: ''
+images built in 104 s
+red.txt: rc=0 in 4 s | 5 failed, 49 passed in 2.31s
+== failing tests (expected: the 5 new ones)
+FAILED tests/test_lesson_gen.py::test_realign_puts_the_header_comments_back_above_a_moved_include
+FAILED tests/test_lesson_gen.py::test_realign_restores_a_rewritten_comment_line
+FAILED tests/test_lesson_gen.py::test_realign_leaves_changed_code_for_code_unchanged_to_reject
+FAILED tests/test_lesson_gen.py::test_realign_does_not_touch_an_output_that_already_passes
+FAILED tests/test_generate_lesson_flow.py::test_include_moved_above_the_header_comment_is_put_back_without_a_repair_round
+EXIT=0 2026-12-08T05:10:00+00:00

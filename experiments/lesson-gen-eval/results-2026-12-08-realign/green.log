@@ -1,0 +1,14 @@
+== green start 2026-12-08T05:10:43+00:00
+live StartedAt: 2026-12-08T04:18:39.138498745Z
+green.txt: rc=0 in 3 s | 54 passed in 2.28s
+py-base.txt: rc=0 in 81 s | 1 failed, 477 passed in 80.79s (0:01:20)
+py-new.txt: rc=0 in 81 s | 1 failed, 482 passed in 79.71s (0:01:19)
+FAILED lines: base 1, new 1
+== only with the change:
+== replay of the saved rejected outputs with the new lesson_gen.py
+replay rc=0 | rejected runs replayed: 18; no longer rejected: 9
+== gate: 6 lessons x 1 through /api/generate_lesson (live image + the changed lesson_gen.py and http_routes.py)
+done 6
+gate rc=0 in 26 s
+live StartedAt: 2026-12-08T04:18:39.138498745Z
+EXIT=0 2026-12-08T05:13:56+00:00

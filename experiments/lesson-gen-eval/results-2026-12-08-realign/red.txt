@@ -1,0 +1,68 @@
+........................FFFF..............F...........                   [100%]
+=================================== FAILURES ===================================
+_______ test_realign_puts_the_header_comments_back_above_a_moved_include _______
+
+    def test_realign_puts_the_header_comments_back_above_a_moved_include():
+>       fixed, n = lesson_gen.realign_comment_lines(_HEADER_SRC, _INCLUDE_MOVED_UP)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'gdbgui.server.lesson_gen' has no attribute 'realign_comment_lines'
+
+tests/test_lesson_gen.py:215: AttributeError
+________________ test_realign_restores_a_rewritten_comment_line ________________
+
+    def test_realign_restores_a_rewritten_comment_line():
+        out = (_HEADER_SRC.replace("// 說明二", "// 說明二（模型改寫）")
+               .replace("return 0;", "return 0;  //@ @tts [continue] 結束"))
+>       fixed, n = lesson_gen.realign_comment_lines(_HEADER_SRC, out)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'gdbgui.server.lesson_gen' has no attribute 'realign_comment_lines'
+
+tests/test_lesson_gen.py:226: AttributeError
+________ test_realign_leaves_changed_code_for_code_unchanged_to_reject _________
+
+    def test_realign_leaves_changed_code_for_code_unchanged_to_reject():
+        # 實測 string 題：模型把 left++; 與 right--; 併成一行。這是改了程式碼，不是註解，原樣交回。
+        src = "int a = 1;\nint b = 2;\n"
+        out = "int a = 1; int b = 2;"
+>       assert lesson_gen.realign_comment_lines(src, out) == (out, 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'gdbgui.server.lesson_gen' has no attribute 'realign_comment_lines'
+
+tests/test_lesson_gen.py:235: AttributeError
+__________ test_realign_does_not_touch_an_output_that_already_passes ___________
+
+    def test_realign_does_not_touch_an_output_that_already_passes():
+        # 已經通過 code_unchanged 的輸出一字不改，連註解行上的 //@ 也留著。
+        src = "// 說明\nint main() {\n}\n"
+        out = "// 說明  //@ @guide 標題\nint main() {  //@ @tts [continue] 完\n}"
+>       assert lesson_gen.realign_comment_lines(src, out) == (out, 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'gdbgui.server.lesson_gen' has no attribute 'realign_comment_lines'
+
+tests/test_lesson_gen.py:242: AttributeError
+_ test_include_moved_above_the_header_comment_is_put_back_without_a_repair_round _
+
+flask_app = <Flask 'gdbgui.server.app'>
+upstream = ([], [{'model': 'nvidia/nemotron-3.5-super-vl-120b-a12b', 'messages': [{'role': 'system', 'content': '你是 CPPcodeVisual...ude <iostream>\n請修正這些問題後，重新輸出完整的 C++ 原始碼（只輸出程式碼，其餘規則不變，原始碼每一行都要保留）。'}], 'max_tokens': 16384, 'temperature': 0.3, ...}])
+
+    def test_include_moved_above_the_header_comment_is_put_back_without_a_repair_round(flask_app, upstream):
+        # 實測（遞迴題）：模型把 #include 搬到說明註解前面。程式碼行的內容與順序都沒變，伺服器以原始碼為準排回。
+        scripted, payloads = upstream
+        scripted.append("#include <iostream>\n// 說明\n" + GOOD.split("\n", 1)[1])
+        done = _last(_generate(flask_app, source="// 說明\n" + SRC))
+>       assert done.get("done"), done
+E       AssertionError: {'error': '模型修改了第 1 行的程式碼，已拒絕：
+E         原：// 說明
+E         改：#include <iostream>'}
+E       assert None
+E        +  where None = <built-in method get of dict object at 0x7c477f804300>('done')
+E        +    where <built-in method get of dict object at 0x7c477f804300> = {'error': '模型修改了第 1 行的程式碼，已拒絕：\n原：// 說明\n改：#include <iostream>'}.get
+
+tests/test_generate_lesson_flow.py:166: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_lesson_gen.py::test_realign_puts_the_header_comments_back_above_a_moved_include
+FAILED tests/test_lesson_gen.py::test_realign_restores_a_rewritten_comment_line
+FAILED tests/test_lesson_gen.py::test_realign_leaves_changed_code_for_code_unchanged_to_reject
+FAILED tests/test_lesson_gen.py::test_realign_does_not_touch_an_output_that_already_passes
+FAILED tests/test_generate_lesson_flow.py::test_include_moved_above_the_header_comment_is_put_back_without_a_repair_round
+5 failed, 49 passed in 2.31s

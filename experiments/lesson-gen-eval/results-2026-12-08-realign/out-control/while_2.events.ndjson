@@ -1,0 +1,296 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\nusing"}
+{"delta": " namespace std;\n\nint"}
+{"delta": " main() {\n   "}
+{"delta": " int n = "}
+{"delta": "6;         //"}
+{"delta": "@ @guide ["}
+{"delta": "初始化]"}
+{"delta": " n={n}"}
+{"delta": " @tts ["}
+{"delta": "next] 我"}
+{"delta": "們從"}
+{"delta": " n={"}
+{"delta": "n} "}
+{"delta": "開始，這是"}
+{"delta": "哥"}
+{"delta": "德巴"}
+{"delta": "赫猜想（"}
+{"delta": "柯拉"}
+{"delta": "茲猜想）"}
+{"delta": "的起始值"}
+{"delta": " @layout sidebar:"}
+{"delta": "50 open:"}
+{"delta": "container close:loc"}
+{"delta": "als\n    vector"}
+{"delta": "<int> sequence;"}
+{"delta": "  "}
+{"delta": " //@ @guide"}
+{"delta": " {"}
+{"delta": "sequence} @tt"}
+{"delta": "s [next]"}
+{"delta": " 建立一"}
+{"delta": "個空向"}
+{"delta": "量 sequence"}
+{"delta": "，用"}
+{"delta": "來記錄每"}
+{"delta": "一步的數"}
+{"delta": "字 @layout sidebar"}
+{"delta": ":55"}
+{"delta": " open:container\n"}
+{"delta": "    sequence.push_back"}
+{"delta": "(n); "}
+{"delta": " //@ @guide"}
+{"delta": " {sequence} @"}
+{"delta": "tts [next"}
+{"delta": "] 把起"}
+{"delta": "始值"}
+{"delta": " {n} 放"}
+{"delta": "進 sequence，這"}
+{"delta": "是序"}
+{"delta": "列的第一個"}
+{"delta": "數字 @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "    while (n"}
+{"delta": " != 1)"}
+{"delta": " {       "}
+{"delta": " //@ @guide"}
+{"delta": " {sequence"}
+{"delta": "} @tts"}
+{"delta": " [next] "}
+{"delta": "進入迴"}
+{"delta": "圈，只要"}
+{"delta": " n 不等於"}
+{"delta": " 1 "}
+{"delta": "就繼續"}
+{"delta": " | @2 ["}
+{"delta": "next] 這"}
+{"delta": "一圈"}
+{"delta": "結"}
+{"delta": "束了，"}
+{"delta": "檢查 n 是"}
+{"delta": "否還不"}
+{"delta": "等於 1"}
+{"delta": "\n"}
+{"delta": "        if (n"}
+{"delta": " % 2 =="}
+{"delta": " 0) {"}
+{"delta": "   //@ @"}
+{"delta": "guide {n}"}
+{"delta": " @tts ["}
+{"delta": "next] 判"}
+{"delta": "斷 n 是"}
+{"delta": "偶"}
+{"delta": "數"}
+{"delta": "還是奇數"}
+{"delta": "，目前"}
+{"delta": " n={n}"}
+{"delta": " | @2 ["}
+{"delta": "next] 判"}
+{"delta": "斷 n={"}
+{"delta": "n}，看"}
+{"delta": "它"}
+{"delta": "是偶數"}
+{"delta": "還是奇數"}
+{"delta": "\n            n ="}
+{"delta": " n / 2"}
+{"delta": ";      //@"}
+{"delta": " @guide {n"}
+{"delta": "} @tts"}
+{"delta": " [next] n"}
+{"delta": " 是偶數，"}
+{"delta": "除以 2"}
+{"delta": "，n "}
+{"delta": "變成 {"}
+{"delta": "n} @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "        } else {\n"}
+{"delta": "            n = "}
+{"delta": "3 * n +"}
+{"delta": " 1; "}
+{"delta": " //@ @guide"}
+{"delta": " {n} @"}
+{"delta": "tts [next"}
+{"delta": "] n 是奇"}
+{"delta": "數，"}
+{"delta": "乘以 3"}
+{"delta": " 再加 "}
+{"delta": "1，n "}
+{"delta": "變成 {"}
+{"delta": "n} @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "        }\n        sequence"}
+{"delta": ".push_back(n);"}
+{"delta": "  //@ @"}
+{"delta": "guide {sequence}"}
+{"delta": " @tts ["}
+{"delta": "next] 把"}
+{"delta": "新的 n={"}
+{"delta": "n} 加到"}
+{"delta": " sequence "}
+{"delta": "尾端 @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "    }\n    return"}
+{"delta": " 0;          "}
+{"delta": " //@ @guide"}
+{"delta": " {sequence} @"}
+{"delta": "tts [next"}
+{"delta": "] n"}
+{"delta": " 已經等於"}
+{"delta": " 1，"}
+{"delta": "迴圈結束"}
+{"delta": "，序"}
+{"delta": "列完"}
+{"delta": "整：{sequence"}
+{"delta": "} @layout sidebar"}
+{"delta": ":60 open"}
+{"delta": ":container\n"}
+{"delta": "}"}
+{"status": "檢查發現 2 個問題，自動修正一輪…"}
+{"reset": true}
+{"delta": "#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\nusing"}
+{"delta": " namespace std;\n\nint"}
+{"delta": " main() {\n   "}
+{"delta": " int n = "}
+{"delta": "6;         //"}
+{"delta": "@ @guide ["}
+{"delta": "初始化]"}
+{"delta": " n={n}"}
+{"delta": " @tts ["}
+{"delta": "next] 我"}
+{"delta": "們從 n={"}
+{"delta": "n} 開始"}
+{"delta": "，這是"}
+{"delta": "柯拉茲"}
+{"delta": "猜想的起"}
+{"delta": "始值 @layout"}
+{"delta": " sidebar:50"}
+{"delta": " open:container close"}
+{"delta": ":locals\n"}
+{"delta": "    vector<int>"}
+{"delta": " sequence;   //"}
+{"delta": "@ @guide {"}
+{"delta": "sequence} @tt"}
+{"delta": "s [next]"}
+{"delta": " 建立一"}
+{"delta": "個空向量"}
+{"delta": " sequence，用來"}
+{"delta": "記錄每一"}
+{"delta": "步的數字"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container\n    sequence"}
+{"delta": ".push_back(n);"}
+{"delta": "  //@ @"}
+{"delta": "guide {sequence}"}
+{"delta": " @tts ["}
+{"delta": "next] 把"}
+{"delta": "起始值 {"}
+{"delta": "n} 放進"}
+{"delta": " sequence，這是"}
+{"delta": "序列的第一"}
+{"delta": "個數字 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n    while ("}
+{"delta": "n != 1"}
+{"delta": ") {        //"}
+{"delta": "@ @guide {"}
+{"delta": "sequence} @tt"}
+{"delta": "s [next]"}
+{"delta": " 進入"}
+{"delta": "迴圈，只要"}
+{"delta": " n 不等於"}
+{"delta": " 1 就"}
+{"delta": "繼續 |"}
+{"delta": " @2 [next"}
+{"delta": "] 這一"}
+{"delta": "圈結束了"}
+{"delta": "，檢查"}
+{"delta": " n 是否"}
+{"delta": "還不等於"}
+{"delta": " 1\n       "}
+{"delta": " if (n %"}
+{"delta": " 2 == "}
+{"delta": "0) {  "}
+{"delta": " //@ @guide"}
+{"delta": " {n} @"}
+{"delta": "tts [next"}
+{"delta": "] 判"}
+{"delta": "斷 n 是偶"}
+{"delta": "數還是"}
+{"delta": "奇數，目前"}
+{"delta": " n={n}"}
+{"delta": " | @2 ["}
+{"delta": "next] 判"}
+{"delta": "斷 n={"}
+{"delta": "n}，看它"}
+{"delta": "是偶數"}
+{"delta": "還是奇數"}
+{"delta": "\n           "}
+{"delta": " n = n /"}
+{"delta": " 2;     "}
+{"delta": " //@ @guide"}
+{"delta": " {n} @"}
+{"delta": "tts [next"}
+{"delta": "] n 是偶"}
+{"delta": "數，除以"}
+{"delta": " 2，n"}
+{"delta": " 變成"}
+{"delta": " {n} @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n        } else"}
+{"delta": " {            //@"}
+{"delta": " @tts ["}
+{"delta": "next] 進"}
+{"delta": "入奇數分"}
+{"delta": "支\n            n"}
+{"delta": " = 3 *"}
+{"delta": " n + 1"}
+{"delta": ";  //@"}
+{"delta": " @guide {n"}
+{"delta": "} @tts"}
+{"delta": " [next] n"}
+{"delta": " 是奇數，"}
+{"delta": "乘以 "}
+{"delta": "3 再加"}
+{"delta": " 1，n"}
+{"delta": " 變成"}
+{"delta": " {n} @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n        }\n"}
+{"delta": "        sequence.push_back"}
+{"delta": "(n);  //"}
+{"delta": "@ @guide {"}
+{"delta": "sequence} @tt"}
+{"delta": "s [next]"}
+{"delta": " 把新的"}
+{"delta": " n={n}"}
+{"delta": " 加到 sequence "}
+{"delta": "尾端 @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "    }\n    return"}
+{"delta": " 0;          "}
+{"delta": " //@ @guide"}
+{"delta": " {sequence} @"}
+{"delta": "tts [continue"}
+{"delta": "] n"}
+{"delta": " 已經等於"}
+{"delta": " 1，"}
+{"delta": "迴圈結束"}
+{"delta": "，序列完"}
+{"delta": "整：{sequence"}
+{"delta": "} @layout sidebar"}
+{"delta": ":60 open"}
+{"delta": ":container\n}"}
+{"done": true, "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 6;         //@ @guide [初始化] n={n} @tts [next] 我們從 n={n} 開始，這是柯拉茲猜想的起始值 @layout sidebar:50 open:container close:locals\n    vector<int> sequence;   //@ @guide {sequence} @tts [next] 建立一個空向量 sequence，用來記錄每一步的數字 @layout sidebar:55 open:container\n    sequence.push_back(n);  //@ @guide {sequence} @tts [next] 把起始值 {n} 放進 sequence，這是序列的第一個數字 @layout sidebar:55 open:container\n    while (n != 1) {        //@ @guide {sequence} @tts [next] 進入迴圈，只要 n 不等於 1 就繼續 | @2 [next] 這一圈結束了，檢查 n 是否還不等於 1\n        if (n % 2 == 0) {   //@ @guide {n} @tts [next] 判斷 n 是偶數還是奇數，目前 n={n} | @2 [next] 判斷 n={n}，看它是偶數還是奇數\n            n = n / 2;      //@ @guide {n} @tts [next] n 是偶數，除以 2，n 變成 {n} @layout sidebar:55 open:container\n        } else {            //@ @tts [next] 進入奇數分支\n            n = 3 * n + 1;  //@ @guide {n} @tts [next] n 是奇數，乘以 3 再加 1，n 變成 {n} @layout sidebar:55 open:container\n        }\n        sequence.push_back(n);  //@ @guide {sequence} @tts [next] 把新的 n={n} 加到 sequence 尾端 @layout sidebar:55 open:container\n    }\n    return 0;           //@ @guide {sequence} @tts [continue] n 已經等於 1，迴圈結束，序列完整：{sequence} @layout sidebar:60 open:container\n}", "warnings": [], "repaired": true, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": []}

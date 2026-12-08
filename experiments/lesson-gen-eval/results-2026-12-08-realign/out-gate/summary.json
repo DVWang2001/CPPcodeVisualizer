@@ -1,0 +1,63 @@
+{
+ "runs": 6,
+ "returned_a_lesson": 6,
+ "errors": {},
+ "gates_pass": 6,
+ "gates_pass_rate": 1.0,
+ "first_pass_clean": 3,
+ "needed_repair": 3,
+ "with_warnings": 4,
+ "prose_guides_dropped_total": 4,
+ "runs_with_prose_dropped": 2,
+ "S_mean_all": 83.3,
+ "S_mean_of_gate_passers": 83.3,
+ "S_stdev_all": 16.0,
+ "seconds_mean": 9,
+ "by_run": {
+  "for_1": {
+   "S": 90,
+   "repair": false,
+   "warn": [
+    "沒有呼叫圖的程式，已移除 2 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "while_1": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "vector_1": {
+   "S": 50,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "dp_1": {
+   "S": 100,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 3 行 // 註解或空行，已放回原位",
+    "沒有呼叫圖的程式，已移除 2 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "recursion_1": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "string_1": {
+   "S": 80,
+   "repair": true,
+   "warn": [
+    "已自動移除第 7 行註解裡的 {left}（該行還沒賦值，會顯示垃圾值）"
+   ],
+   "gates_failed": []
+  }
+ }
+}

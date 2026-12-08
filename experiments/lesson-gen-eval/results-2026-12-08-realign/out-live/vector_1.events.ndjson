@@ -1,0 +1,200 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\n#include"}
+{"delta": " <algorithm>\nusing"}
+{"delta": " namespace std;\n\nvoid"}
+{"delta": " bubbleSort(vector<int"}
+{"delta": ">& arr) {\n"}
+{"delta": "    int n ="}
+{"delta": " arr.size();        "}
+{"delta": " //@ @guide"}
+{"delta": " [初始化"}
+{"delta": "#blue] n"}
+{"delta": "={n"}
+{"delta": "} @tts"}
+{"delta": " [next] "}
+{"delta": "先把"}
+{"delta": "陣列長度"}
+{"delta": "存進 n"}
+{"delta": "，目前"}
+{"delta": " n={n}"}
+{"delta": " @layout sidebar:"}
+{"delta": "50 open:"}
+{"delta": "container close"}
+{"delta": ":locals\n"}
+{"delta": "    for (int"}
+{"delta": " i = 0"}
+{"delta": "; i < n"}
+{"delta": "; i++) {"}
+{"delta": "  "}
+{"delta": " //@ @guide"}
+{"delta": " [外層"}
+{"delta": "迴圈#"}
+{"delta": "blue] i={"}
+{"delta": "i} @tt"}
+{"delta": "s [next]"}
+{"delta": " 開始第 {"}
+{"delta": "i}"}
+{"delta": " 輪，"}
+{"delta": "每輪"}
+{"delta": "把"}
+{"delta": "最大的數推"}
+{"delta": "到最右"}
+{"delta": "邊 | @2"}
+{"delta": " [next] "}
+{"delta": "這一輪結"}
+{"delta": "束，"}
+{"delta": "看還有"}
+{"delta": "沒有下"}
+{"delta": "一輪\n       "}
+{"delta": " for (int j"}
+{"delta": " = 0;"}
+{"delta": " j < n -"}
+{"delta": " i - 1"}
+{"delta": "; j++) {"}
+{"delta": "   //@ @"}
+{"delta": "guide [內"}
+{"delta": "層迴圈"}
+{"delta": "#blue] j"}
+{"delta": "={j} @"}
+{"delta": "tts [next"}
+{"delta": "] 開始內"}
+{"delta": "層"}
+{"delta": "迴圈，目前"}
+{"delta": "比"}
+{"delta": "較到"}
+{"delta": "第 {"}
+{"delta": "j} 個"}
+{"delta": "位置 | @"}
+{"delta": "2 [next]"}
+{"delta": " 這一輪"}
+{"delta": "內"}
+{"delta": "層結"}
+{"delta": "束，看"}
+{"delta": "還有沒"}
+{"delta": "有下一輪"}
+{"delta": "\n            if ("}
+{"delta": "arr[j] >"}
+{"delta": " arr[j + "}
+{"delta": "1]) { "}
+{"delta": " //@ @guide"}
+{"delta": " {"}
+{"delta": "arr[j]:"}
+{"delta": "orange} {arr"}
+{"delta": "[j +"}
+{"delta": " 1]:lime"}
+{"delta": "} @"}
+{"delta": "tts [next"}
+{"delta": "] 比較"}
+{"delta": "相鄰兩"}
+{"delta": "格：前面"}
+{"delta": " {"}
+{"delta": "arr[j]}"}
+{"delta": " 跟後面 {"}
+{"delta": "arr[j +"}
+{"delta": " 1]} |"}
+{"delta": " @2"}
+{"delta": " [next] "}
+{"delta": "這次比"}
+{"delta": "較結"}
+{"delta": "束，看"}
+{"delta": "還有沒"}
+{"delta": "有下一組"}
+{"delta": "\n                swap"}
+{"delta": "(arr[j], arr"}
+{"delta": "[j + 1"}
+{"delta": "]);  "}
+{"delta": " //@ @guide"}
+{"delta": " {arr}"}
+{"delta": " @tt"}
+{"delta": "s [next]"}
+{"delta": " 前"}
+{"delta": "面比後面"}
+{"delta": "大，交"}
+{"delta": "換這"}
+{"delta": "兩個數"}
+{"delta": "字 | @2"}
+{"delta": " [next] "}
+{"delta": "這次不需要"}
+{"delta": "交換，"}
+{"delta": "繼續往"}
+{"delta": "右走"}
+{"delta": "\n            }\n"}
+{"delta": "        }\n    }\n"}
+{"delta": "}\n\nint main()"}
+{"delta": " {\n    vector<int"}
+{"delta": "> arr = {"}
+{"delta": "3, 1"}
+{"delta": ", 2};"}
+{"delta": "   "}
+{"delta": " //@ @guide"}
+{"delta": " {arr} @"}
+{"delta": "tts [next"}
+{"delta": "] 準備要"}
+{"delta": "排序的"}
+{"delta": "陣列，目前"}
+{"delta": "內容是 {"}
+{"delta": "arr} @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container close"}
+{"delta": ":locals\n"}
+{"delta": "    bubbleSort(arr"}
+{"delta": ");    //@"}
+{"delta": " @guide {"}
+{"delta": "arr} @tt"}
+{"delta": "s [step"}
+{"delta": "-in] 開始"}
+{"delta": "執行"}
+{"delta": "泡沫排"}
+{"delta": "序，"}
+{"delta": "讓我們進"}
+{"delta": "入函式"}
+{"delta": "看看 | @"}
+{"delta": "2 [next]"}
+{"delta": " 排序結"}
+{"delta": "束，回到"}
+{"delta": " main\n    cout"}
+{"delta": " << \"排序"}
+{"delta": "後：\";  "}
+{"delta": " //@ @guide"}
+{"delta": " {arr} @"}
+{"delta": "tts [next"}
+{"delta": "]"}
+{"delta": " 排序完成"}
+{"delta": "，準"}
+{"delta": "備輸出"}
+{"delta": "結果\n    for"}
+{"delta": " (int x :"}
+{"delta": " arr) cout <"}
+{"delta": "< x << \" \";"}
+{"delta": "   //@ @"}
+{"delta": "guide {arr}"}
+{"delta": " @tts ["}
+{"delta": "next] 逐"}
+{"delta": "個"}
+{"delta": "輸出陣"}
+{"delta": "列裡的"}
+{"delta": "數字\n   "}
+{"delta": " cout << endl;"}
+{"delta": "   //@ @"}
+{"delta": "guide {arr}"}
+{"delta": " @tts ["}
+{"delta": "next] 換"}
+{"delta": "行，"}
+{"delta": "排"}
+{"delta": "序結果"}
+{"delta": "輸出完"}
+{"delta": "畢\n    return"}
+{"delta": " 0;  "}
+{"delta": " //@ @guide"}
+{"delta": " {arr} @"}
+{"delta": "tts [continue"}
+{"delta": "] 程式"}
+{"delta": "結束，最終"}
+{"delta": "陣列內"}
+{"delta": "容是 {arr"}
+{"delta": "}"}
+{"delta": " @layout sidebar:"}
+{"delta": "60 open:"}
+{"delta": "container\n}"}
+{"done": true, "code": "// 教案：泡沫排序（Bubble Sort）—— 相鄰兩個比一比，比錯順序就交換\n//\n// 核心動作只有一個：從左走到右，每次看相鄰兩格，前面比後面大就交換。\n// 走完一輪，最大的數字一定會被「推」到最右邊；走 n 輪整個陣列就排好了。\n// 陣列故意用 3 個數字，走一輪半就能看完一次交換、一次不交換、排序完成。\n#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nvoid bubbleSort(vector<int>& arr) {\n    int n = arr.size();         //@ @guide [初始化#blue] n={n} @tts [next] 先把陣列長度存進 n，目前 n={n} @layout sidebar:50 open:container close:locals\n    for (int i = 0; i < n; i++) {   //@ @guide [外層迴圈#blue] i={i} @tts [next] 開始第 {i} 輪，每輪把最大的數推到最右邊 | @2 [next] 這一輪結束，看還有沒有下一輪\n        for (int j = 0; j < n - i - 1; j++) {   //@ @guide [內層迴圈#blue] j={j} @tts [next] 開始內層迴圈，目前比較到第 {j} 個位置 | @2 [next] 這一輪內層結束，看還有沒有下一輪\n            if (arr[j] > arr[j + 1]) {  //@ @guide {arr[j]:orange} {arr[j + 1]:lime} @tts [next] 比較相鄰兩格：前面 {arr[j]} 跟後面 {arr[j + 1]} | @2 [next] 這次比較結束，看還有沒有下一組\n                swap(arr[j], arr[j + 1]);   //@ @guide {arr} @tts [next] 前面比後面大，交換這兩個數字 | @2 [next] 這次不需要交換，繼續往右走\n            }\n        }\n    }\n}\n\nint main() {\n    vector<int> arr = {3, 1, 2};    //@ @guide {arr} @tts [next] 準備要排序的陣列，目前內容是 {arr} @layout sidebar:55 open:container close:locals\n    bubbleSort(arr);    //@ @guide {arr} @tts [step-in] 開始執行泡沫排序，讓我們進入函式看看 | @2 [next] 排序結束，回到 main\n    cout << \"排序後：\";   //@ @guide {arr} @tts [next] 排序完成，準備輸出結果\n    for (int x : arr) cout << x << \" \";   //@ @guide {arr} @tts [next] 逐個輸出陣列裡的數字\n    cout << endl;   //@ @guide {arr} @tts [next] 換行，排序結果輸出完畢\n    return 0;   //@ @guide {arr} @tts [continue] 程式結束，最終陣列內容是 {arr} @layout sidebar:60 open:container\n}", "warnings": ["模型刪掉了 5 行 // 註解或空行，已放回原位"], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 5, "breakpoints": []}

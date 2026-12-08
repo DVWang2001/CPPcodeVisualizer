@@ -1,0 +1,134 @@
+{
+ "runs": 18,
+ "returned_a_lesson": 18,
+ "errors": {},
+ "gates_pass": 18,
+ "gates_pass_rate": 1.0,
+ "first_pass_clean": 9,
+ "needed_repair": 9,
+ "with_warnings": 4,
+ "prose_guides_dropped_total": 0,
+ "runs_with_prose_dropped": 0,
+ "S_mean_all": 77.6,
+ "S_mean_of_gate_passers": 77.6,
+ "S_stdev_all": 9.9,
+ "seconds_mean": 8,
+ "by_run": {
+  "for_1": {
+   "S": 80,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "for_2": {
+   "S": 80,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "for_3": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_1": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_2": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_3": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "recursion_1": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "recursion_3": {
+   "S": 80,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "recursion_2": {
+   "S": 80,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "vector_1": {
+   "S": 62,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "vector_2": {
+   "S": 62,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "vector_3": {
+   "S": 62,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "dp_2": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "dp_3": {
+   "S": 80,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 3 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "dp_1": {
+   "S": 80,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "string_1": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "string_2": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "string_3": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  }
+ }
+}
