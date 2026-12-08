@@ -1,0 +1,8 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+collected 30 items
+
+tests/test_lesson_gen.py ..............................                  [100%]
+
+============================== 30 passed in 0.13s ==============================

@@ -1,0 +1,69 @@
+{
+ "variant": "npr",
+ "task": "vector",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1685,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-ee3ab65d-ff9d-46a7-88d3-6502894552e9\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"container\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704139,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-ee3ab65d-ff9d-46a7-88d3-6502894552e9\",\"choices\":[],\"created\":1796704139,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28150,\"completion_tokens\":777,\"total_tokens\":28927,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：泡沫排序（Bubble Sort）—— 相鄰兩個比一比，比錯順序就交換\n改：#include <iostream>"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[13, 14]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 92%，漏：[20]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 24 行），已拒絕"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1847,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-15d3ec2e-7cc2-4265-a74a-ac3e47d0bc6b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"container\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704147,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-15d3ec2e-7cc2-4265-a74a-ac3e47d0bc6b\",\"choices\":[],\"created\":1796704147,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":29039,\"completion_tokens\":924,\"total_tokens\":29963,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 17
+}

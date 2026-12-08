@@ -1,0 +1,53 @@
+{
+ "variant": "baseline",
+ "task": "recursion",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 47250,
+  "content_chars": 0,
+  "finish": "length",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-b393ca54-d90c-4ebf-8f16-5c7c0dfbb64e\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" `\"},\"finish_reason\":\"length\",\"logprobs\":null}],\"created\":1796703732,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-b393ca54-d90c-4ebf-8f16-5c7c0dfbb64e\",\"choices\":[],\"created\":1796703732,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27886,\"completion_tokens\":16384,\"total_tokens\":44270,\"prompt_tokens_details\":{\"cached_tokens\":",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 0 行），已拒絕"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": null,
+    "note": "不適用（不是自動播放教案）"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 0
+ },
+ "seconds": 126
+}

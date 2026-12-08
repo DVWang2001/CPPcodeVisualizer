@@ -1,0 +1,69 @@
+{
+ "variant": "npr",
+ "task": "recursion",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2352,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-3ca7b6bf-ebeb-4716-b378-d9d84d3fc409\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704130,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-3ca7b6bf-ebeb-4716-b378-d9d84d3fc409\",\"choices\":[],\"created\":1796704130,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28139,\"completion_tokens\":985,\"total_tokens\":29124,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：費氏數列 top-down（遞迴 + 記憶化）——fib(6) 只會呼叫 11 次\n改：#include <iostream>"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 88%，漏：[7, 24]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2513,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-8dc3c9db-8855-4729-bfd1-d6d520c0b9e6\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704144,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-8dc3c9db-8855-4729-bfd1-d6d520c0b9e6\",\"choices\":[],\"created\":1796704144,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":29236,\"completion_tokens\":1116,\"total_tokens\":30352,\"prompt_tokens_details\":{\"cached_tokens\":2",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 21
+}

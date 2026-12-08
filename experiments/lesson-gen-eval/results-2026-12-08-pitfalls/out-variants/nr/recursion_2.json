@@ -1,0 +1,70 @@
+{
+ "variant": "nr",
+ "task": "recursion",
+ "rep": 2,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2280,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-df240774-f3b9-479a-98bc-71b7a3b2f894\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"container\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704094,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-df240774-f3b9-479a-98bc-71b7a3b2f894\",\"choices\":[],\"created\":1796704094,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27886,\"completion_tokens\":1036,\"total_tokens\":28922,\"prompt_tokens_details\":{\"cached_tokens\":2",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 88%，漏：[4, 21]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕",
+   "G3": "9:這是停駐點卻沒有 @tts：result = n;; 13:這是停駐點卻沒有 @tts：result = memo[n];"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2542,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-0fcfbfe2-dea7-4f2d-80cf-bd2c87fce264\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704103,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-0fcfbfe2-dea7-4f2d-80cf-bd2c87fce264\",\"choices\":[],\"created\":1796704103,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":29083,\"completion_tokens\":1133,\"total_tokens\":30216,\"prompt_tokens_details\":{\"cached_tokens\":2",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 19
+}

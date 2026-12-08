@@ -1,0 +1,53 @@
+{
+ "variant": "nothink",
+ "task": "recursion",
+ "rep": 2,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2875,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-81a4bc48-5212-41f7-9eee-93003f4548e3\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796703989,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-81a4bc48-5212-41f7-9eee-93003f4548e3\",\"choices\":[],\"created\":1796703989,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27886,\"completion_tokens\":1242,\"total_tokens\":29128,\"prompt_tokens_details\":{\"cached_tokens\":2",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 26 行），已拒絕"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[11, 15]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 94%，漏：[4]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "seconds": 12
+}

@@ -1,0 +1,69 @@
+{
+ "variant": "nr",
+ "task": "dp",
+ "rep": 2,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1124,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-3c03cde5-4750-420a-836b-bf2eb66e4b62\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704116,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-3c03cde5-4750-420a-836b-bf2eb66e4b62\",\"choices\":[],\"created\":1796704116,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27822,\"completion_tokens\":508,\"total_tokens\":28330,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：DP 課 ②——兩層迴圈把一張表填滿\n改：#include <iostream>"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[9, 10]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 0
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G1": "模型改變了行數（原 18 行、輸出 15 行），已拒絕"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1240,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-6a51f012-5711-4d0d-95a9-a098b9cb20b3\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"container\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704120,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-6a51f012-5711-4d0d-95a9-a098b9cb20b3\",\"choices\":[],\"created\":1796704120,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28442,\"completion_tokens\":617,\"total_tokens\":29059,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 9
+}

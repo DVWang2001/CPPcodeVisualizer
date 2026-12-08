@@ -1,0 +1,53 @@
+{
+ "variant": "np",
+ "task": "for",
+ "rep": 2,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 935,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-970e5b68-6844-4976-b61d-dfc3599f26cb\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704046,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-970e5b68-6844-4976-b61d-dfc3599f26cb\",\"choices\":[],\"created\":1796704046,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27928,\"completion_tokens\":439,\"total_tokens\":28367,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G4": "15:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[8]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 88%，漏：[16]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 0
+ },
+ "seconds": 4
+}

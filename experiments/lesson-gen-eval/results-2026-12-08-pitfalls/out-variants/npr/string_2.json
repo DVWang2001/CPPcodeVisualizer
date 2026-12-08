@@ -1,0 +1,67 @@
+{
+ "variant": "npr",
+ "task": "string",
+ "rep": 2,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2513,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-384e438b-2fc9-4b0f-8ceb-b009f9c466ab\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704163,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-384e438b-2fc9-4b0f-8ceb-b009f9c466ab\",\"choices\":[],\"created\":1796704163,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27977,\"completion_tokens\":1076,\"total_tokens\":29053,\"prompt_tokens_details\":{\"cached_tokens\":2",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[21]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": 1,
+    "note": "讀資料的行有旁白：[22]"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 92%，漏：[18]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 70
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G1": "模型改變了行數（原 27 行、輸出 28 行），已拒絕"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2340,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-535bbae8-fcc2-433d-827e-ee819673ba0f\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704179,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-535bbae8-fcc2-433d-827e-ee819673ba0f\",\"choices\":[],\"created\":1796704179,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":29165,\"completion_tokens\":999,\"total_tokens\":30164,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 23
+}

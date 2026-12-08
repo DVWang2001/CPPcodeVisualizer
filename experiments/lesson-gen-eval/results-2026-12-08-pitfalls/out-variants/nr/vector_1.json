@@ -1,0 +1,69 @@
+{
+ "variant": "nr",
+ "task": "vector",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1846,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-0ee253ec-a651-4ee9-80a6-f59cbbe82b5e\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"als\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704103,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-0ee253ec-a651-4ee9-80a6-f59cbbe82b5e\",\"choices\":[],\"created\":1796704103,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27897,\"completion_tokens\":816,\"total_tokens\":28713,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：泡沫排序（Bubble Sort）—— 相鄰兩個比一比，比錯順序就交換\n改：#include <iostream>"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[13, 14]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 92%，漏：[20]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 0
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G1": "模型改變了行數（原 29 行、輸出 24 行），已拒絕"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 2008,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-86587906-dd83-42be-8541-d7b8e6e183db\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"als\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704109,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-86587906-dd83-42be-8541-d7b8e6e183db\",\"choices\":[],\"created\":1796704109,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28825,\"completion_tokens\":963,\"total_tokens\":29788,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 13
+}

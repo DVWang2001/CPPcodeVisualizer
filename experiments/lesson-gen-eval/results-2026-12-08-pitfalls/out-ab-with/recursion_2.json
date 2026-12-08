@@ -1,0 +1,10 @@
+{
+ "task": "recursion",
+ "rep": 2,
+ "seconds": 26,
+ "http": 200,
+ "saw_repair": true,
+ "prose_guides_dropped": null,
+ "comments_restored": null,
+ "error": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：費氏數列 top-down（遞迴 + 記憶化）——fib(6) 只會呼叫 11 次\n改：#include <iostream>"
+}

@@ -1,0 +1,179 @@
+{"delta": "#include"}
+{"delta": " <iostream>\n#include"}
+{"delta": " <vector>\nusing"}
+{"delta": " namespace std;\n\nint"}
+{"delta": " main() {\n   "}
+{"delta": " int n = "}
+{"delta": "6;         //"}
+{"delta": "@ @guide ["}
+{"delta": "初始化]"}
+{"delta": " n={n}"}
+{"delta": " @tts ["}
+{"delta": "next] 我"}
+{"delta": "們先"}
+{"delta": "把"}
+{"delta": " n 設為"}
+{"delta": " 6，這"}
+{"delta": "就是"}
+{"delta": "要"}
+{"delta": "開始的數"}
+{"delta": "字 @layout sidebar"}
+{"delta": ":5"}
+{"delta": "0 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n    vector<int"}
+{"delta": "> sequence; "}
+{"delta": " //@ @guide"}
+{"delta": " {"}
+{"delta": "sequence} @tt"}
+{"delta": "s [next]"}
+{"delta": " 建立一"}
+{"delta": "個空向"}
+{"delta": "量，用"}
+{"delta": "來記錄每"}
+{"delta": "一步"}
+{"delta": "的數字 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": " close"}
+{"delta": ":locals\n"}
+{"delta": "    sequence.push_back"}
+{"delta": "(n); //"}
+{"delta": "@ @guide {"}
+{"delta": "sequence} @tt"}
+{"delta": "s [next]"}
+{"delta": " 把起始"}
+{"delta": "的 {"}
+{"delta": "n} 放進"}
+{"delta": "序列"}
+{"delta": "裡 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n    while ("}
+{"delta": "n != 1"}
+{"delta": ") {   //"}
+{"delta": "@ @guide ["}
+{"delta": "迴圈條件"}
+{"delta": "] n={n"}
+{"delta": "} @tts"}
+{"delta": " [next] "}
+{"delta": "只要"}
+{"delta": " n "}
+{"delta": "還不等"}
+{"delta": "於 1，"}
+{"delta": "就繼續"}
+{"delta": "下一步"}
+{"delta": " | @2 ["}
+{"delta": "next] 這"}
+{"delta": "一"}
+{"delta": "輪結"}
+{"delta": "束了，"}
+{"delta": "檢查 n={"}
+{"delta": "n} "}
+{"delta": "是不是"}
+{"delta": "還不"}
+{"delta": "等於 1"}
+{"delta": " @layout sidebar:"}
+{"delta": "50 open:"}
+{"delta": "container close:loc"}
+{"delta": "als\n        if"}
+{"delta": " (n % "}
+{"delta": "2 == 0"}
+{"delta": ") { "}
+{"delta": " //@ @guide"}
+{"delta": " [判斷"}
+{"delta": "] n={n"}
+{"delta": "} @tts"}
+{"delta": " [next]"}
+{"delta": " 檢查 n"}
+{"delta": "={n} "}
+{"delta": "是不是偶"}
+{"delta": "數 | @2"}
+{"delta": " [next]"}
+{"delta": " 再"}
+{"delta": "檢查一次，"}
+{"delta": "n={n}"}
+{"delta": " @layout sidebar:"}
+{"delta": "5"}
+{"delta": "0 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n            n ="}
+{"delta": " n / 2"}
+{"delta": ";     //@"}
+{"delta": " @guide n"}
+{"delta": "={n} @"}
+{"delta": "tts [next"}
+{"delta": "] n 是偶"}
+{"delta": "數，除"}
+{"delta": "以 2，"}
+{"delta": "變成 {"}
+{"delta": "n} @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container close"}
+{"delta": ":locals\n"}
+{"delta": "        } else {"}
+{"delta": "        "}
+{"delta": " //@ @guide"}
+{"delta": " [否"}
+{"delta": "分"}
+{"delta": "支] n"}
+{"delta": "={n} @"}
+{"delta": "tts [next"}
+{"delta": "] n 是奇"}
+{"delta": "數，"}
+{"delta": "換另"}
+{"delta": "一條路 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "0 open:container"}
+{"delta": " close:locals"}
+{"delta": "\n            n ="}
+{"delta": " 3 * n"}
+{"delta": " + 1;"}
+{"delta": " //@ @guide"}
+{"delta": " n={n}"}
+{"delta": " @tts ["}
+{"delta": "next] n"}
+{"delta": " 是奇數，"}
+{"delta": "算"}
+{"delta": " 3"}
+{"delta": " 倍 n 加"}
+{"delta": " 1，"}
+{"delta": "變成 {n"}
+{"delta": "} @layout sidebar"}
+{"delta": ":55 open"}
+{"delta": ":container close:"}
+{"delta": "locals\n       "}
+{"delta": " }\n        sequence.push"}
+{"delta": "_back(n); //"}
+{"delta": "@ @guide {"}
+{"delta": "sequence} @tt"}
+{"delta": "s [next]"}
+{"delta": " 把這一"}
+{"delta": "步算"}
+{"delta": "出來"}
+{"delta": "的 {n}"}
+{"delta": " 記錄進"}
+{"delta": "序列 @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container close"}
+{"delta": ":locals\n"}
+{"delta": "    }\n    return"}
+{"delta": " 0;         "}
+{"delta": " //@ @guide"}
+{"delta": " [結束]"}
+{"delta": " 序列={"}
+{"delta": "sequence} @tt"}
+{"delta": "s [continue]"}
+{"delta": " n"}
+{"delta": " 已經變"}
+{"delta": "成 1，"}
+{"delta": "迴圈結"}
+{"delta": "束，最終"}
+{"delta": "序"}
+{"delta": "列是 {sequence"}
+{"delta": "} @layout sidebar"}
+{"delta": ":60 open"}
+{"delta": ":container close:"}
+{"delta": "locals\n}"}
+{"done": true, "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 6;         //@ @guide [初始化] n={n} @tts [next] 我們先把 n 設為 6，這就是要開始的數字 @layout sidebar:50 open:container close:locals\n    vector<int> sequence;  //@ @guide {sequence} @tts [next] 建立一個空向量，用來記錄每一步的數字 @layout sidebar:55 open:container close:locals\n    sequence.push_back(n); //@ @guide {sequence} @tts [next] 把起始的 {n} 放進序列裡 @layout sidebar:55 open:container close:locals\n    while (n != 1) {   //@ @guide [迴圈條件] n={n} @tts [next] 只要 n 還不等於 1，就繼續下一步 | @2 [next] 這一輪結束了，檢查 n={n} 是不是還不等於 1 @layout sidebar:50 open:container close:locals\n        if (n % 2 == 0) {  //@ @guide [判斷] n={n} @tts [next] 檢查 n={n} 是不是偶數 | @2 [next] 再檢查一次，n={n} @layout sidebar:50 open:container close:locals\n            n = n / 2;     //@ @guide n={n} @tts [next] n 是偶數，除以 2，變成 {n} @layout sidebar:55 open:container close:locals\n        } else {         //@ @guide [否分支] n={n} @tts [next] n 是奇數，換另一條路 @layout sidebar:50 open:container close:locals\n            n = 3 * n + 1; //@ @guide n={n} @tts [next] n 是奇數，算 3 倍 n 加 1，變成 {n} @layout sidebar:55 open:container close:locals\n        }\n        sequence.push_back(n); //@ @guide {sequence} @tts [next] 把這一步算出來的 {n} 記錄進序列 @layout sidebar:55 open:container close:locals\n    }\n    return 0;          //@ @guide [結束] 序列={sequence} @tts [continue] n 已經變成 1，迴圈結束，最終序列是 {sequence} @layout sidebar:60 open:container close:locals\n}", "warnings": [], "repaired": false, "prose_guides_dropped": 0, "comments_restored": 0, "breakpoints": []}

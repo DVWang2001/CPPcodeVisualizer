@@ -1,0 +1,47 @@
+{
+ "task": "string",
+ "rep": 2,
+ "seconds": 6,
+ "http": 200,
+ "saw_repair": false,
+ "prose_guides_dropped": 0,
+ "comments_restored": 0,
+ "repaired": false,
+ "warnings": [],
+ "breakpoints": [],
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[21]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": 1,
+    "note": "讀資料的行有旁白：[22]"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 1,
+    "note": "覆蓋 92%，漏：[18]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 70
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "runs": 18,
+ "returned_a_lesson": 16,
+ "errors": {
+  "recursion_1": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：費氏數列 top-down（遞迴 + 記憶化）——fib(6) 只會呼叫 11 次\n改：#include <iostream>",
+  "recursion_3": "模型修改了第 1 行的程式碼，已拒絕：\n原：// 教案：費氏數列 top-down（遞迴 + 記憶化）——fib(6) 只會呼叫 11 次\n改：#include <iostream>"
+ },
+ "gates_pass": 16,
+ "gates_pass_rate": 0.89,
+ "first_pass_clean": 14,
+ "needed_repair": 2,
+ "with_warnings": 9,
+ "prose_guides_dropped_total": 9,
+ "runs_with_prose_dropped": 5,
+ "S_mean_all": 81.1,
+ "S_mean_of_gate_passers": 81.1,
+ "S_stdev_all": 13.5,
+ "seconds_mean": 8,
+ "by_run": {
+  "for_2": {
+   "S": 90,
+   "repair": false,
+   "warn": [
+    "沒有呼叫圖的程式，已移除 2 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "for_3": {
+   "S": 90,
+   "repair": false,
+   "warn": [
+    "沒有呼叫圖的程式，已移除 1 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "for_1": {
+   "S": 80,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_1": {
+   "S": 90,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_2": {
+   "S": 90,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "while_3": {
+   "S": 90,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "recursion_1": {
+   "S": null,
+   "repair": true,
+   "warn": null,
+   "gates_failed": null
+  },
+  "recursion_2": {
+   "S": 90,
+   "repair": true,
+   "warn": [],
+   "gates_failed": []
+  },
+  "recursion_3": {
+   "S": null,
+   "repair": true,
+   "warn": null,
+   "gates_failed": null
+  },
+  "vector_1": {
+   "S": 50,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "vector_3": {
+   "S": 62,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "vector_2": {
+   "S": 75,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 5 行 // 註解或空行，已放回原位"
+   ],
+   "gates_failed": []
+  },
+  "dp_3": {
+   "S": 100,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 3 行 // 註解或空行，已放回原位",
+    "沒有呼叫圖的程式，已移除 2 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "dp_1": {
+   "S": 80,
+   "repair": false,
+   "warn": [
+    "模型刪掉了 3 行 // 註解或空行，已放回原位",
+    "沒有呼叫圖的程式，已移除 2 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "dp_2": {
+   "S": 100,
+   "repair": false,
+   "warn": [
+    "沒有呼叫圖的程式，已移除 2 行純敘述的 @guide（敘述請放 @tts）"
+   ],
+   "gates_failed": []
+  },
+  "string_3": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "string_1": {
+   "S": 70,
+   "repair": false,
+   "warn": [],
+   "gates_failed": []
+  },
+  "string_2": {
+   "S": 70,
+   "repair": true,
+   "warn": [
+    "已自動移除第 7 行註解裡的 {left}（該行還沒賦值，會顯示垃圾值）"
+   ],
+   "gates_failed": []
+  }
+ }
+}

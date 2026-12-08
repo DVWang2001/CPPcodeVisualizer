@@ -1,0 +1,51 @@
+{
+ "variant": "baseline",
+ "task": "string",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 41702,
+  "content_chars": 1938,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-808e24bf-7f84-426b-bbbc-84d9954a3844\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"40\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796703953,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-808e24bf-7f84-426b-bbbc-84d9954a3844\",\"choices\":[],\"created\":1796703953,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27724,\"completion_tokens\":14615,\"total_tokens\":42339,\"prompt_tokens_details\":{\"cached_tokens\":",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[21]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": 1,
+    "note": "讀資料的行有旁白：[22]"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": null,
+    "note": "不適用（有 main 以外的函式，guide 文字標籤給呼叫圖用）"
+   }
+  },
+  "S_percent": 80
+ },
+ "seconds": 106
+}

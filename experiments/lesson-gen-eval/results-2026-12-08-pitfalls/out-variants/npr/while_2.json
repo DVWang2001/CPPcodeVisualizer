@@ -1,0 +1,68 @@
+{
+ "variant": "npr",
+ "task": "while",
+ "rep": 2,
+ "stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1157,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-248f04a2-bd5f-47a0-89b0-fab82a5670cc\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704128,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-248f04a2-bd5f-47a0-89b0-fab82a5670cc\",\"choices\":[],\"created\":1796704128,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27938,\"completion_tokens\":512,\"total_tokens\":28450,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {},
+  "gates_passed": true,
+  "S": {
+   "S1": {
+    "score": 1,
+    "note": "標在不會停的行：[7, 12]"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 90
+ },
+ "first_pass": {
+  "S_percent": 0,
+  "gates_failed": {
+   "G3": "12:這是停駐點卻沒有 @tts：} else {",
+   "G4": "17:最後一個停駐點必須以 [continue] 收尾，否則程式停在半路"
+  }
+ },
+ "repair_stats": {
+  "reasoning_chars": 0,
+  "content_chars": 1229,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-0864e4cd-a150-4a7d-ab53-147858ddcef8\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796704132,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-0864e4cd-a150-4a7d-ab53-147858ddcef8\",\"choices\":[],\"created\":1796704132,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":28588,\"completion_tokens\":542,\"total_tokens\":29130,\"prompt_tokens_details\":{\"cached_tokens\":26",
+   "data: [DONE]"
+  ]
+ },
+ "seconds": 8
+}

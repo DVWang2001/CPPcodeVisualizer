@@ -1,0 +1,162 @@
+{"delta": "//"}
+{"delta": " 教案：DP"}
+{"delta": " 課 ②"}
+{"delta": "——兩層"}
+{"delta": "迴圈把"}
+{"delta": "一張表"}
+{"delta": "填滿\n"}
+{"delta": "// 跟第"}
+{"delta": " ① 課"}
+{"delta": "比只多一"}
+{"delta": "件事：格"}
+{"delta": "子從一列"}
+{"delta": "變成一"}
+{"delta": "張表，所以"}
+{"delta": "編號要兩個"}
+{"delta": "（列 i、"}
+{"delta": "行 w）。\n//"}
+{"delta": " 這張表"}
+{"delta": "的大小（"}
+{"delta": "4 列 "}
+{"delta": "7 行）和"}
+{"delta": "第 ③"}
+{"delta": " 課的背包"}
+{"delta": "表一模一"}
+{"delta": "樣，中"}
+{"delta": "間的公式"}
+{"delta": "故意寫"}
+{"delta": "得很笨"}
+{"delta": "。\n#include <iostream"}
+{"delta": ">\n#include <vector"}
+{"delta": ">\n\nint main()"}
+{"delta": " {\n    std::"}
+{"delta": "vector<std::vector"}
+{"delta": "<int>> table("}
+{"delta": "4, std::"}
+{"delta": "vector<int>(7"}
+{"delta": ", 0));"}
+{"delta": "  //@ @"}
+{"delta": "guide {"}
+{"delta": "table} @tt"}
+{"delta": "s [next]"}
+{"delta": " 先建一"}
+{"delta": "張 4 "}
+{"delta": "列 7 行"}
+{"delta": "的表，全部"}
+{"delta": "填 "}
+{"delta": "0 @layout sidebar"}
+{"delta": ":55"}
+{"delta": " open:container\n"}
+{"delta": "    for (int"}
+{"delta": " i = 1"}
+{"delta": "; i <= "}
+{"delta": "3; ++i"}
+{"delta": ") {  //"}
+{"delta": "@ @guide 外"}
+{"delta": "層迴"}
+{"delta": "圈：一"}
+{"delta": "列一列往"}
+{"delta": "下填 @"}
+{"delta": "tts [next"}
+{"delta": "] 開始一"}
+{"delta": "列一列"}
+{"delta": "填 |"}
+{"delta": " @2 [next"}
+{"delta": "] 這一"}
+{"delta": "列填完"}
+{"delta": "了，看"}
+{"delta": "還有沒"}
+{"delta": "有下一列"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container\n        for"}
+{"delta": " (int w ="}
+{"delta": " 0; w"}
+{"delta": " <= 6;"}
+{"delta": " ++w) {"}
+{"delta": "  //@ @"}
+{"delta": "guide 內"}
+{"delta": "層迴圈"}
+{"delta": "：這"}
+{"delta": "一列從"}
+{"delta": "左到右"}
+{"delta": "填 @tts"}
+{"delta": " [next] "}
+{"delta": "開始填這"}
+{"delta": "一列 |"}
+{"delta": " @2 [next"}
+{"delta": "] 這一"}
+{"delta": "格填完"}
+{"delta": "了，看"}
+{"delta": "還有沒"}
+{"delta": "有下一格"}
+{"delta": " @layout sidebar:"}
+{"delta": "55 open:"}
+{"delta": "container\n            int"}
+{"delta": " value = i *"}
+{"delta": " 10 +"}
+{"delta": " w;  //"}
+{"delta": "@ @guide {"}
+{"delta": "value} @tt"}
+{"delta": "s [next]"}
+{"delta": " 這一格"}
+{"delta": "的值是 i"}
+{"delta": " "}
+{"delta": "乘 1"}
+{"delta": "0"}
+{"delta": " 再加 w @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n            table[i"}
+{"delta": "][w] ="}
+{"delta": " value;  //"}
+{"delta": "@ @guide {"}
+{"delta": "table[i][w"}
+{"delta": "]:lightblue}"}
+{"delta": " @tts ["}
+{"delta": "next] 把"}
+{"delta": "這"}
+{"delta": "個值寫"}
+{"delta": "進第 {i"}
+{"delta": "} 列第"}
+{"delta": " {w} "}
+{"delta": "格 @layout sidebar"}
+{"delta": ":55 open"}
+{"delta": ":container pop:"}
+{"delta": "table:"}
+{"delta": "lightblue\n       "}
+{"delta": " }\n    }\n   "}
+{"delta": " int corner = table"}
+{"delta": "[3][6"}
+{"delta": "];  //@"}
+{"delta": " @guide {cor"}
+{"delta": "ner} @tt"}
+{"delta": "s [next]"}
+{"delta": " 最後"}
+{"delta": "把右下角"}
+{"delta": "那一格拿"}
+{"delta": "出來 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n    std::"}
+{"delta": "cout << corner <"}
+{"delta": "< \"\\n\"; "}
+{"delta": " //@ @guide"}
+{"delta": " {corner}"}
+{"delta": " @tts ["}
+{"delta": "next]"}
+{"delta": " 把答案"}
+{"delta": "印出來 @"}
+{"delta": "layout sidebar:5"}
+{"delta": "5 open:container"}
+{"delta": "\n    return "}
+{"delta": "0;  //"}
+{"delta": "@ @guide"}
+{"delta": " @tts ["}
+{"delta": "continue"}
+{"delta": "] 程式"}
+{"delta": "結束 @layout"}
+{"delta": " sidebar:55"}
+{"delta": " open:container\n"}
+{"delta": "}"}
+{"done": true, "code": "// 教案：DP 課 ②——兩層迴圈把一張表填滿\n// 跟第 ① 課比只多一件事：格子從一列變成一張表，所以編號要兩個（列 i、行 w）。\n// 這張表的大小（4 列 7 行）和第 ③ 課的背包表一模一樣，中間的公式故意寫得很笨。\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<std::vector<int>> table(4, std::vector<int>(7, 0));  //@ @guide {table} @tts [next] 先建一張 4 列 7 行的表，全部填 0 @layout sidebar:55 open:container\n    for (int i = 1; i <= 3; ++i) {  //@ @tts [next] 開始一列一列填 | @2 [next] 這一列填完了，看還有沒有下一列 @layout sidebar:55 open:container\n        for (int w = 0; w <= 6; ++w) {  //@ @tts [next] 開始填這一列 | @2 [next] 這一格填完了，看還有沒有下一格 @layout sidebar:55 open:container\n            int value = i * 10 + w;  //@ @guide {value} @tts [next] 這一格的值是 i 乘 10 再加 w @layout sidebar:55 open:container\n            table[i][w] = value;  //@ @guide {table[i][w]:lightblue} @tts [next] 把這個值寫進第 {i} 列第 {w} 格 @layout sidebar:55 open:container pop:table:lightblue\n        }\n    }\n    int corner = table[3][6];  //@ @guide {corner} @tts [next] 最後把右下角那一格拿出來 @layout sidebar:55 open:container\n    std::cout << corner << \"\\n\";  //@ @guide {corner} @tts [next] 把答案印出來 @layout sidebar:55 open:container\n    return 0;  //@ @tts [continue] 程式結束 @layout sidebar:55 open:container\n}", "warnings": ["沒有呼叫圖的程式，已移除 3 行純敘述的 @guide（敘述請放 @tts）"], "repaired": false, "prose_guides_dropped": 3, "comments_restored": 0, "breakpoints": []}

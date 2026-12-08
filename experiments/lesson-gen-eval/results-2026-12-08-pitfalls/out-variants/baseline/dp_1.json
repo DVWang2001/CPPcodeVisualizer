@@ -1,0 +1,53 @@
+{
+ "variant": "baseline",
+ "task": "dp",
+ "rep": 1,
+ "stats": {
+  "reasoning_chars": 24541,
+  "content_chars": 1324,
+  "finish": "stop",
+  "tail": [
+   "data: {\"id\":\"chatcmpl-895a0fd4-b9f9-40e4-9696-876ae9ce157b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"watch_table\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1796703883,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"id\":\"chatcmpl-895a0fd4-b9f9-40e4-9696-876ae9ce157b\",\"choices\":[],\"created\":1796703883,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion.chunk\",\"usage\":{\"prompt_tokens\":27822,\"completion_tokens\":9538,\"total_tokens\":37360,\"prompt_tokens_details\":{\"cached_tokens\":2",
+   "data: [DONE]"
+  ]
+ },
+ "score": {
+  "gates_failed": {
+   "G1": "模型修改了第 3 行的程式碼，已拒絕：\n原：// 這張表的大小（4 列 7 行）和第 ③ 課的背包表一模一樣，中間的公式故意寫得很笨。\n改：// 這張表的大小（4 列 7 行）和第 ③ 課的背包表一樣，中間的公式故意寫得很笨。"
+  },
+  "gates_passed": false,
+  "S": {
+   "S1": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S2": {
+    "score": 2,
+    "note": "ok"
+   },
+   "S3": {
+    "score": 0,
+    "note": "for 行引用自己的迴圈變數：[9, 10]"
+   },
+   "S4": {
+    "score": null,
+    "note": "不適用（沒有讀資料）"
+   },
+   "S5": {
+    "score": null,
+    "note": "不適用（沒有遞迴）"
+   },
+   "S6": {
+    "score": 2,
+    "note": "覆蓋 100%，漏：[]"
+   },
+   "S7": {
+    "score": 2,
+    "note": "ok"
+   }
+  },
+  "S_percent": 0
+ },
+ "seconds": 69
+}

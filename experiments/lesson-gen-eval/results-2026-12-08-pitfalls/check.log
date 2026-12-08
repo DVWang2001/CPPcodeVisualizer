@@ -1,0 +1,16 @@
+== check start 2026-12-08T01:05:09+00:00
+online: 0
+live StartedAt: 2026-12-07T23:44:12.809987091Z
+worktree at e0ad526d, status: ''
+images built in 85 s
+py-base.txt: rc=0 in 81 s | 1 failed, 474 passed in 79.55s (0:01:19)
+py-new.txt: rc=0 in 80 s | 1 failed, 477 passed in 79.17s (0:01:19)
+FAILED lines: base 1, new 1
+== only with the change:
+== tests/test_lesson_gen.py with the change, verbose:
+  ============================== 30 passed in 0.13s ==============================
+== gate: 6 lessons x 1 through /api/generate_lesson (live image + the changed lesson_gen.py)
+done 6
+gate rc=0 in 26 s
+live StartedAt: 2026-12-07T23:44:12.809987091Z
+EXIT=0 2026-12-08T01:09:42+00:00
