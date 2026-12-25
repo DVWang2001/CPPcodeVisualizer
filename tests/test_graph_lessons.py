@@ -18,6 +18,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 import check_lesson
+from gdbgui.server.live_quiz import validate_quiz_bundle
 
 LESSON = Path(__file__).parents[1] / "examples" / "lessons" / "圖論_Dijkstra最短路徑"
 CPP = LESSON / "dijkstra.cpp"
@@ -34,16 +35,33 @@ def line_fields(number):
 
 
 def test_bundle_matches_its_source():
+    """repo 的 bundle 跟正式站教案庫第 15 號（作者 rosa）的內容一致：
+    舊式 1.0 bundle、中斷點在出題行第 46 行、帶課堂填表題。"""
     bundle = json.loads(BUNDLE.read_text(encoding="utf-8"))
 
-    assert set(bundle) == {"version", "fullname_to_render", "source_code", "breakpoints", "program_input"}
-    assert bundle["version"] == "2.0"
-    assert bundle["fullname_to_render"] == ""
+    assert set(bundle) == {"version", "fullname_to_render", "project_name", "source_code",
+                           "breakpoints", "program_input", "quiz"}
+    assert bundle["version"] == "1.0"
+    assert bundle["project_name"] == "圖論_Dijkstra最短路徑"
     assert bundle["program_input"] == ""
     assert bundle["source_code"] == source()
-    assert len(bundle["breakpoints"]) == 1
-    line = int(bundle["breakpoints"][0]["line"])
-    assert source().split("\n")[line - 1] == "int main() {"
+    assert [int(b["line"]) for b in bundle["breakpoints"]] == [46]
+
+
+def test_bundle_carries_the_table_quiz_on_the_right_line():
+    """填表題在第 46 行出題、抓的是 table 容器；改教案讓行號位移，題目就出不來。"""
+    bundle = json.loads(BUNDLE.read_text(encoding="utf-8"))
+    quiz = validate_quiz_bundle(bundle)
+
+    assert [q["kind"] for q in quiz["questions"]] == ["table"]
+    question = quiz["questions"][0]
+    assert question["table_spec"] == {"var_hint": "table", "max_cells": 40}
+    trigger = question["trigger"]
+    assert trigger["line"] == 46
+    line = source().split("\n")[trigger["line"] - 1]
+    assert trigger["anchor"]["line_text"] in line
+    # 出題行的 guide 必須抓得到 {table}，填表題才拿得到表（見 AUTHORING_GUIDE 與 LiveQuizPanel）
+    assert "{table}" in line_fields(46)["guide"]
 
 
 def test_source_computes_the_hand_checked_answer():

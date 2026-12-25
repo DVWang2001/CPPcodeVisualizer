@@ -1,12 +1,38 @@
 {
-  "version": "2.0",
-  "fullname_to_render": "",
-  "source_code": "// 教案：Dijkstra 最短路徑（逐輪填表）\n// 圖是無向加權圖，六個節點。學生要填的是「每一輪確定一個節點之後，各點的暫定距離」——\n// 也就是課本上那張 Dijkstra 表。考的是過程，不是只有最後答案。\n#include <iostream>\n#include <vector>\n\nint main() {\n    const int N = 6;\n    const int INF = 99;  // 刻意用 99 而不是 INT_MAX：表格裡要看得懂\n\n    // 無向圖的鄰接矩陣。0 表示沒有邊。\n    //        0   1   2   3   4   5\n    std::vector<std::vector<int>> w = {\n        {  0,  7,  9,  0,  0, 14},\n        {  7,  0, 10, 15,  0,  0},\n        {  9, 10,  0, 11,  0,  2},\n        {  0, 15, 11,  0,  6,  0},\n        {  0,  0,  0,  6,  0,  9},\n        { 14,  0,  2,  0,  9,  0},\n    };\n\n    std::vector<int> dist(N, INF);\n    std::vector<int> done(N, 0);\n    dist[0] = 0;\n\n    // 每確定一個節點就存一列，最後就是「輪數 × 節點」的 Dijkstra 表\n    std::vector<std::vector<int>> table;\n\n    for (int step = 0; step < N; ++step) {\n        int u = -1; //@ @guide 第 {step} 輪：要從還沒確定的點裡挑距離最小的\\n{w}\\n{dist}\\n{done} @tts [next] 每一輪先挑出目前最近的點 @layout open:container graph:w,dist,done,99\n        for (int v = 0; v < N; ++v) {\n            if (!done[v] && (u == -1 || dist[v] < dist[u])) u = v;\n        }\n        done[u] = 1; //@ @guide 這一輪確定的是節點 {u}，它的最短距離就是 {dist[u]}，之後不會再變\\n{dist[u]:lightblue}\\n{w}\\n{dist}\\n{done} @tts [next] 這個點的距離從現在起定案\n\n        for (int v = 0; v < N; ++v) { //@ @guide 用剛確定的 {u} 去鬆弛它的鄰居\\n{w}\\n{dist}\\n{done} @tts [next] 看看繞過這個點會不會更近\n            if (w[u][v] != 0 && !done[v] && dist[u] + w[u][v] < dist[v]) {\n                dist[v] = dist[u] + w[u][v]; //@ @guide 找到更短的路：到 {v} 改成 {dist[v]}\\n{w[u][v]:red}\\n{w}\\n{dist}\\n{done} @tts [next] 更新這一格\n            }\n        }\n        table.push_back(dist); //@ @guide 第 {step} 輪結束，把這一列存進表：{dist}\\n{w}\\n{done} @tts [next] 記下這一輪的結果 | @2 [next] 繼續下一輪\n    }\n\n    std::cout << \"0 到各點的最短距離：\";\n    for (int v = 0; v < N; ++v) std::cout << dist[v] << \" \";\n    std::cout << \"\\n\"; //@ @guide 六輪都結束了，完整的 Dijkstra 表是 {table} @tts [next] 請在手機填出整張表 @layout sidebar:52 open:container\n    return 0;\n}\n",
   "breakpoints": [
     {
-      "line": "7",
-      "is_normal_breakpoint": true
+      "is_normal_breakpoint": true,
+      "line": "46"
     }
   ],
-  "program_input": ""
+  "fullname_to_render": "/workspace/dijkstra.cpp",
+  "program_input": "",
+  "project_name": "圖論_Dijkstra最短路徑",
+  "quiz": {
+    "questions": [
+      {
+        "explanation": "每一輪先挑出未確定點中距離最小的那個並定案，再用它鬆弛鄰居。第 3 輪之後不再有任何改變——所有可達點都已定案。",
+        "id": "dij1",
+        "kind": "table",
+        "prompt": "請依投影幕上的鄰接矩陣 w，填出 Dijkstra 逐輪表。起點是節點 0，INF 用 99 表示。列 = 第幾輪（0..5），欄 = 節點編號（0..5）：每一輪確定一個節點之後，各節點的暫定距離。",
+        "table_spec": {
+          "max_cells": 40,
+          "var_hint": "table"
+        },
+        "trigger": {
+          "anchor": {
+            "after_text": "return 0;",
+            "before_text": "for (int v = 0; v < N; ++v) std::cout << dist[v] << \" \";",
+            "line_text": "std::cout << \"\\n\";"
+          },
+          "kind": "source_line",
+          "line": 46,
+          "source_file": "dijkstra.cpp"
+        }
+      }
+    ],
+    "schema_version": 1
+  },
+  "source_code": "// 教案：Dijkstra 最短路徑（逐輪填表）\n// 圖是無向加權圖，六個節點。學生要填的是「每一輪確定一個節點之後，各點的暫定距離」——\n// 也就是課本上那張 Dijkstra 表。考的是過程，不是只有最後答案。\n#include <iostream>\n#include <vector>\n\nint main() {\n    const int N = 6;\n    const int INF = 99;  // 刻意用 99 而不是 INT_MAX：表格裡要看得懂\n\n    // 無向圖的鄰接矩陣。0 表示沒有邊。\n    //        0   1   2   3   4   5\n    std::vector<std::vector<int>> w = {\n        {  0,  7,  9,  0,  0, 14},\n        {  7,  0, 10, 15,  0,  0},\n        {  9, 10,  0, 11,  0,  2},\n        {  0, 15, 11,  0,  6,  0},\n        {  0,  0,  0,  6,  0,  9},\n        { 14,  0,  2,  0,  9,  0},\n    };\n\n    std::vector<int> dist(N, INF);\n    std::vector<int> done(N, 0);\n    dist[0] = 0;\n\n    // 每確定一個節點就存一列，最後就是「輪數 × 節點」的 Dijkstra 表\n    std::vector<std::vector<int>> table;\n\n    for (int step = 0; step < N; ++step) {\n        int u = -1; //@ @guide 第 {step} 輪：要從還沒確定的點裡挑距離最小的\\n{w}\\n{dist}\\n{done} @tts [next] 每一輪先挑出目前最近的點 @layout open:container graph:w,dist,done,99\n        for (int v = 0; v < N; ++v) {\n            if (!done[v] && (u == -1 || dist[v] < dist[u])) u = v;\n        }\n        done[u] = 1; //@ @guide 這一輪確定的是節點 {u}，它的最短距離就是 {dist[u]}，之後不會再變\\n{dist[u]:lightblue}\\n{w}\\n{dist}\\n{done} @tts [next] 這個點的距離從現在起定案\n\n        for (int v = 0; v < N; ++v) { //@ @guide 用剛確定的 {u} 去鬆弛它的鄰居\\n{w}\\n{dist}\\n{done} @tts [next] 看看繞過這個點會不會更近\n            if (w[u][v] != 0 && !done[v] && dist[u] + w[u][v] < dist[v]) {\n                dist[v] = dist[u] + w[u][v]; //@ @guide 找到更短的路：到 {v} 改成 {dist[v]}\\n{w[u][v]:red}\\n{w}\\n{dist}\\n{done} @tts [next] 更新這一格\n            }\n        }\n        table.push_back(dist); //@ @guide 第 {step} 輪結束，把這一列存進表：{dist}\\n{w}\\n{done} @tts [next] 記下這一輪的結果 | @2 [next] 繼續下一輪\n    }\n\n    std::cout << \"0 到各點的最短距離：\";\n    for (int v = 0; v < N; ++v) std::cout << dist[v] << \" \";\n    std::cout << \"\\n\"; //@ @guide 六輪都結束了，完整的 Dijkstra 表是 {table} @tts [next] 請在手機填出整張表 @layout sidebar:52 open:container\n    return 0;\n}\n",
+  "version": "1.0"
 }
