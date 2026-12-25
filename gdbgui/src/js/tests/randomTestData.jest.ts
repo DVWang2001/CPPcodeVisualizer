@@ -86,4 +86,20 @@ describe("// @random script", () => {
       expect(out.split("\n")[0]).toMatch(/^\d+ \d+$/);
     }
   });
+
+  test("Dijkstra lesson: edge count, then 9 lines of 'a b weight' with weight in 1..15", () => {
+    const fs = require("fs"), path = require("path");
+    const file = path.resolve(__dirname, "../../../../examples/lessons/圖論_Dijkstra最短路徑/dijkstra.cpp");
+    const source = fs.readFileSync(file, "utf8");
+    for (const edge of [0, 0.999]) {
+      const lines = runRandomScript(source, () => edge)!.trim().split("\n");
+      expect(lines[0]).toBe("9");
+      expect(lines).toHaveLength(10);
+      for (const l of lines.slice(1)) {
+        const [a, b, c] = l.split(" ").map(Number);
+        expect(a).not.toBe(b);
+        expect(c).toBe(edge === 0 ? 1 : 15);
+      }
+    }
+  });
 });

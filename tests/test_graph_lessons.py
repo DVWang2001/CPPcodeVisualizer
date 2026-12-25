@@ -2,7 +2,7 @@
 
 守的是改教案時最容易默默弄壞、編輯器裡又看不出來的事：
   1. bundle 的 source_code 和 .cpp 不同步。
-  2. 程式算出來的答案變了。
+  2. 程式算出來的答案變了；🎲 隨機測資產生的圖程式讀不進來或算錯。
   3. 開圖模式的 @layout token、紅邊與外框的高亮 token 被刪掉——圖就不畫或不亮，沒有任何錯誤訊息。
   4. 某個停駐點漏掉自動播放指令（AUTHORING_GUIDE §1.3）。
 """
@@ -25,6 +25,10 @@ CPP = LESSON / "dijkstra.cpp"
 BUNDLE = LESSON / "dijkstra.json"
 
 
+# 課本那張圖：9 條邊，答案 0 7 9 20 20 11。bundle 的預設測資就是它。
+DEFAULT_INPUT = "9\n0 1 7\n0 2 9\n0 5 14\n1 2 10\n1 3 15\n2 3 11\n2 5 2\n3 4 6\n4 5 9\n"
+
+
 def source():
     return CPP.read_text(encoding="utf-8")
 
@@ -43,7 +47,7 @@ def test_bundle_matches_its_source():
                            "breakpoints", "program_input", "quiz"}
     assert bundle["version"] == "1.0"
     assert bundle["project_name"] == "圖論_Dijkstra最短路徑"
-    assert bundle["program_input"] == ""
+    assert bundle["program_input"] == DEFAULT_INPUT
     assert bundle["source_code"] == source()
     assert sorted(int(b["line"]) for b in bundle["breakpoints"]) == [8, 46]
 
@@ -62,6 +66,10 @@ def test_bundle_carries_the_table_quiz_on_the_right_line():
     assert trigger["anchor"]["line_text"] in line
     # 出題行的 guide 必須抓得到 {table}，填表題才拿得到表（見 AUTHORING_GUIDE 與 LiveQuizPanel）
     assert "{table}" in line_fields(46)["guide"]
+    # 測資會被 🎲 換掉：題目要指向畫面上的測資、講清楚平手規則，解說不能寫死某一組測資的結論
+    assert "測資" in question["prompt"] and "編號小" in question["prompt"]
+    assert "鄰接矩陣 w" not in question["prompt"]
+    assert "第 3 輪" not in question.get("explanation", "")
 
 
 def test_source_computes_the_hand_checked_answer():
@@ -73,7 +81,7 @@ def test_source_computes_the_hand_checked_answer():
             text=True,
         )
         assert compiled.returncode == 0, compiled.stderr
-        result = subprocess.run([str(binary)], capture_output=True, check=True)
+        result = subprocess.run([str(binary)], input=DEFAULT_INPUT.encode(), capture_output=True, check=True)
 
     assert result.stdout.decode("utf-8").replace("\r\n", "\n") == "0 到各點的最短距離：0 7 9 20 20 11 \n"
 
@@ -184,7 +192,7 @@ def test_every_written_tts_segment_starts_with_an_autoplay_command():
             seen += 1
             bare = re.sub(r"^\s*@\d+\s*", "", segment.strip())
             assert check_lesson.AUTOPLAY.match(bare), f"第 {number} 行：{bare}"
-    assert seen == 28
+    assert seen == 30
 
 
 def test_first_round_is_explained_then_jumps_to_the_quiz():
@@ -204,3 +212,70 @@ def test_quiz_line_hides_the_answer():
     layout = line_fields(46)["layout"]
     assert "open:live_quiz" in layout
     assert "close:container" in layout
+
+
+def random_script():
+    """檔尾的 // @random 指令，依序 (名稱或 print, 內容)。"""
+    out = []
+    for line in source().split("\n"):
+        m = re.match(r"^\s*//\s*@random\s+(.*?)\s*$", line)
+        if m:
+            out.append(m.group(1).split())
+    return out
+
+
+def run_random_script(rng):
+    """只實作這一課用到的兩種指令（名稱 = N | lo..hi、print），跟 randomTestData.ts 同語意。"""
+    env, out = {}, ""
+    for t in random_script():
+        if len(t) == 3 and t[1] == "=":
+            lo, _, hi = t[2].partition("..")
+            env[t[0]] = rng.randint(int(lo), int(hi)) if hi else int(lo)
+        else:
+            assert t[0] == "print", t
+            out += " ".join(str(env[x]) if x in env else str(int(x)) for x in t[1:]) + "\n"
+    return out
+
+
+def reference_dijkstra(text):
+    numbers = list(map(int, text.split()))
+    m, rest = numbers[0], numbers[1:]
+    w = [[0] * 6 for _ in range(6)]
+    for k in range(m):
+        a, b, c = rest[3 * k: 3 * k + 3]
+        w[a][b] = w[b][a] = c
+    dist, done = [99] * 6, [False] * 6
+    dist[0] = 0
+    for _ in range(6):
+        u = min((v for v in range(6) if not done[v]), key=lambda v: (dist[v], v))
+        done[u] = True
+        for v in range(6):
+            if w[u][v] and not done[v] and dist[u] + w[u][v] < dist[v]:
+                dist[v] = dist[u] + w[u][v]
+    return dist
+
+
+def test_random_script_keeps_the_textbook_graph_shape():
+    """🎲 只換邊長、不換形狀：圖的排版與講解（六個點、從 0 出發、圖連通）都不用跟著變。"""
+    import random
+    edges = lambda text: [tuple(map(int, l.split()[:2])) for l in text.strip().split("\n")[1:]]
+    generated = run_random_script(random.Random(1))
+    assert edges(generated) == edges(DEFAULT_INPUT)
+    assert generated.split("\n")[0] == "9"
+
+
+def test_random_inputs_are_computed_correctly_and_stay_below_inf():
+    """隨機邊長跑 20 組：程式的答案要跟參考實作一樣，而且沒有任何距離撞到代表「沒走到」的 99。"""
+    import random
+    rng = random.Random(20261225)
+    with tempfile.TemporaryDirectory() as workdir:
+        binary = Path(workdir) / "dijkstra"
+        compiled = subprocess.run(["g++", "-std=c++17", "-O0", str(CPP), "-o", str(binary)],
+                                  capture_output=True, text=True)
+        assert compiled.returncode == 0, compiled.stderr
+        for _ in range(20):
+            text = run_random_script(rng)
+            result = subprocess.run([str(binary)], input=text.encode(), capture_output=True, check=True)
+            got = list(map(int, result.stdout.decode("utf-8").split("：")[1].split()))
+            assert got == reference_dijkstra(text), text
+            assert max(got) < 99, text
