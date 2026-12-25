@@ -14,7 +14,8 @@ import { stepState, nextStep, prevStep } from "./tutorialSteps";
 import "../../static/css/tutorial.css";
 import "../../static/css/ide-theme.css";
 
-type Project = { id: string; title: string; goal: string; file: string; steps?: string[]; tip?: string };
+/** editable：這一課程式碼也能改（自由練習）；沒寫就只能改 `//@` 註解。 */
+type Project = { id: string; title: string; goal: string; file: string; steps?: string[]; tip?: string; editable?: boolean };
 type Feature = { id: string; title: string; projects: Project[] };
 
 // v2：舊版（開啟一課就算完成）留下的紀錄不適用，新規則是「做完最後一步才算完成」。
@@ -121,6 +122,8 @@ export default function TutorialShell() {
     fetch("/static/tutorial/" + p.file)
       .then(r => r.json())
       .then(bundle => {
+        // 先設好再套程式：套進去的那次內容變更就要照這一課的規則走（見 attachTutorialGuard）。
+        (window as any).gdbgui_tutorial_editable = p.editable === true;
         (window as any).gdbgui_apply_bundle?.(bundle);
         const f = features.find(x => x.projects.some(q => q.id === p.id));
         window.dispatchEvent(new CustomEvent("tutorial-lesson", { detail: { feature: f ? f.title : "", title: p.title } }));

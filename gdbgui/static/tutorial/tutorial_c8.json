@@ -1,0 +1,12 @@
+{
+  "version": "2.0",
+  "fullname_to_render": "tutorial_c8.cpp",
+  "source_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {   //@ @layout open:container\n    vector<vector<int>> w = {{0, 2, 6, 0, 0}, {2, 0, 3, 5, 0}, {6, 3, 0, 0, 7}, {0, 5, 0, 0, 1}, {0, 0, 7, 1, 0}};   //@ @guide {w} @tts [next] 一張五個點的路線圖，從零走到四 @layout graph:w,dist,done,99 graphpos:w:0=0,50;1=30,15;2=30,85;3=70,15;4=100,50\n    vector<int> dist = {0, 2, 5, 7, 8};   //@ @guide {w} {dist} @tts [next] 每個點旁邊標上從零出發的最短距離\n    vector<int> done = {1, 1, 1, 1, 1};   //@ @guide {w} {dist} {done} {w[3][4]:red} @tts [next] 全部確定了，最後一段是三到四\n    cout << dist[4] << endl;   //@ @guide {w} {dist} {done} @tts [next] 到四最短是八\n    return 0;   //@ @tts [continue] 程式結束\n}\n",
+  "breakpoints": [
+    {
+      "line": "6",
+      "is_normal_breakpoint": true
+    }
+  ],
+  "program_input": ""
+}

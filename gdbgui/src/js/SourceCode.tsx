@@ -17,7 +17,7 @@ import GdbApi from "./GdbApi";
 import { parseAnnotations, parseLineAnnotation, upsertLineAnnotation } from "./sourceAnnotations";
 import { nearestRunnableLine, isRunnableLine, decideEnter, Visit } from "./runToLine";
 import { lineVisitCount } from "./localEngine";
-import { skeletonOf, isCommentOnlyEdit, selectionTouchesCode, snapColumn } from "./tutorialGuard";
+import { attachTutorialGuard } from "./tutorialGuard";
 import { normalizeBundle } from "./bundleAdapter";
 import { toFrontendBreakpoints } from "./lessonGen";
 import { dropOutOfRange, shiftBreakpoints } from "./breakpointShift";
@@ -189,49 +189,14 @@ class SourceCode extends React.Component<{}, State> {
   };
 
   /**
-   * 教學頁：程式碼不能改，只能改 `//@` 註解（見 tutorialGuard.ts）。
-   * 兩層：游標碰到程式碼時編輯器自動唯讀（打字沒反應）；再加一道保險，
-   * 任何改到程式碼的內容變更（貼上、拖放、undo…）一律還原到上一個合法狀態。
+   * 教學頁：程式碼不能改，只能改 `//@` 註解（見 tutorialGuard.ts 的 attachTutorialGuard）。
+   * chapters.json 標了 `editable` 的課（自由練習），TutorialShell 會把
+   * window.gdbgui_tutorial_editable 設成 true，這時程式碼也能改。
    * 換課（程式整份換掉）時基準要重設，見 gdbgui_apply_bundle。
    */
   _resetTutorialBase: (() => void) | null = null;
   _installTutorialGuard = (editor: any) => {
-    const model = editor.getModel();
-    let base: string[] | null = skeletonOf(editor.getValue());
-    let lastGood: string = editor.getValue();
-    let lastSel: any = editor.getSelections();
-    let reverting = false;
-    this._resetTutorialBase = () => { base = null; };
-    editor.onDidChangeModelContent(() => {
-      if (reverting) return;
-      const text: string = editor.getValue();
-      if (base === null) { base = skeletonOf(text); lastGood = text; return; }
-      if (isCommentOnlyEdit(base, text)) { lastGood = text; return; }
-      reverting = true;
-      try {
-        // executeEdits 在唯讀時會直接失敗；用 model 層的 pushEditOperations 才一定做得到。
-        model.pushEditOperations([], [{ range: model.getFullModelRange(), text: lastGood }], () => null);
-        if (lastSel) editor.setSelections(lastSel);
-      } finally {
-        reverting = false;
-      }
-    });
-    // 光標不要停在程式碼裡（反正不能改）：移到同一行的行尾。行不變，所以點一行再按 Enter 照舊。
-    // 滑鼠只在放開時才移，這樣拖曳選取（想複製程式碼）不會被打斷；方向鍵移進去就立刻移出。
-    const snapCaret = () => {
-      const sel = editor.getSelection();
-      if (!sel || !sel.isEmpty()) return;
-      const line: string = model.getLineContent(sel.positionLineNumber);
-      const col = snapColumn(line, sel.positionColumn);
-      if (col !== sel.positionColumn) editor.setPosition({ lineNumber: sel.positionLineNumber, column: col });
-    };
-    editor.onMouseUp(() => snapCaret());
-    editor.onDidChangeCursorSelection((e: any) => {
-      if (e && e.source === "keyboard") snapCaret();
-      if (!reverting) lastSel = editor.getSelections();
-      const touches = selectionTouchesCode(model.getLinesContent(), editor.getSelections() || []);
-      editor.updateOptions({ readOnly: touches, readOnlyMessage: { value: "教學頁的程式碼不能改，只能改 //@ 註解" } });
-    });
+    this._resetTutorialBase = attachTutorialGuard(editor, () => (window as any).gdbgui_tutorial_editable === true);
   };
 
   _visit: Visit | null = null;

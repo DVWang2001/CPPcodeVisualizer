@@ -1,5 +1,5 @@
 /**
- * 教學頁：程式碼不能改，只能改 `//@` 註解。
+ * 教學頁：程式碼不能改，只能改 `//@` 註解（自由練習那一課例外，見 attachTutorialGuard）。
  * 「程式碼」＝每一行第一個 `//` 之前的部分（去掉行尾空白）；`//` 之後都算註解，可以自由編輯。
  * 純函式，方便測試；SourceCode.tsx 負責接到 Monaco 上。
  */
@@ -65,4 +65,59 @@ export function selectionTouchesCode(lines: string[], sels: Sel[]): boolean {
     }
     return false;
   });
+}
+
+/**
+ * 把守門接到 Monaco 編輯器上（SourceCode.tsx 在教學頁掛載時呼叫）。兩層：
+ * 游標碰到程式碼時編輯器自動唯讀（打字沒反應）；再加一道保險，任何改到程式碼的
+ * 內容變更（貼上、拖放、undo…）一律還原到上一個合法狀態。
+ * isEditable() 回傳 true 時（chapters.json 標了 `editable` 的課，例如自由練習）
+ * 兩層都放開：程式碼和註解都能改，光標也不會被推到行尾。每次變更時才問，
+ * 所以換課不用重新掛。回傳的函式在換課（程式整份換掉）時呼叫，讓下一次內容變更當作新的基準。
+ */
+export function attachTutorialGuard(editor: any, isEditable: () => boolean): () => void {
+  const model = editor.getModel();
+  let base: string[] | null = skeletonOf(editor.getValue());
+  let lastGood: string = editor.getValue();
+  let lastSel: any = editor.getSelections();
+  let reverting = false;
+  editor.onDidChangeModelContent(() => {
+    if (reverting) return;
+    const text: string = editor.getValue();
+    if (isEditable()) {
+      // 自由練習：什麼都能改。基準跟著走，之後若換回鎖住的課，換課時會重設。
+      base = skeletonOf(text);
+      lastGood = text;
+      editor.updateOptions({ readOnly: false });
+      return;
+    }
+    if (base === null) { base = skeletonOf(text); lastGood = text; return; }
+    if (isCommentOnlyEdit(base, text)) { lastGood = text; return; }
+    reverting = true;
+    try {
+      // executeEdits 在唯讀時會直接失敗；用 model 層的 pushEditOperations 才一定做得到。
+      model.pushEditOperations([], [{ range: model.getFullModelRange(), text: lastGood }], () => null);
+      if (lastSel) editor.setSelections(lastSel);
+    } finally {
+      reverting = false;
+    }
+  });
+  // 光標不要停在程式碼裡（反正不能改）：移到同一行的行尾。行不變，所以點一行再按 Enter 照舊。
+  // 滑鼠只在放開時才移，這樣拖曳選取（想複製程式碼）不會被打斷；方向鍵移進去就立刻移出。
+  const snapCaret = () => {
+    if (isEditable()) return;
+    const sel = editor.getSelection();
+    if (!sel || !sel.isEmpty()) return;
+    const line: string = model.getLineContent(sel.positionLineNumber);
+    const col = snapColumn(line, sel.positionColumn);
+    if (col !== sel.positionColumn) editor.setPosition({ lineNumber: sel.positionLineNumber, column: col });
+  };
+  editor.onMouseUp(() => snapCaret());
+  editor.onDidChangeCursorSelection((e: any) => {
+    if (e && e.source === "keyboard") snapCaret();
+    if (!reverting) lastSel = editor.getSelections();
+    const touches = !isEditable() && selectionTouchesCode(model.getLinesContent(), editor.getSelections() || []);
+    editor.updateOptions({ readOnly: touches, readOnlyMessage: { value: "教學頁的程式碼不能改，只能改 //@ 註解" } });
+  });
+  return () => { base = null; };
 }

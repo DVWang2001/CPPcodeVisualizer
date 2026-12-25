@@ -4,6 +4,7 @@
   * 每個「會被執行」的行都必須帶 //@（否則自動播放會在那一行停住），
     刻意跳過的行（被 [continue] 跳過、類別成員宣告…）要寫 /*skip*/ 標記；
   * `bare=True` 的課（綜合實作）不檢查。
+`editable=True` 的課在 chapters.json 標 `"editable": true`，教學頁上程式碼也能改（其他課只能改 //@）。
 輸出：<OUT>/tutorial_<id>.json（v2 bundle）與 <OUT>/chapters.json。
 """
 import json, os, re, sys
@@ -80,8 +81,9 @@ def simple(body, includes="", layout="open:visualizer"):
 L = []
 
 
-def lesson(pid, feat, title, goal, steps, tip, src, bp=None, bare=False):
-    L.append(dict(id=pid, feat=feat, title=title, goal=goal, steps=steps, tip=tip, src=src, bp=bp, bare=bare))
+def lesson(pid, feat, title, goal, steps, tip, src, bp=None, bare=False, editable=False):
+    L.append(dict(id=pid, feat=feat, title=title, goal=goal, steps=steps, tip=tip, src=src, bp=bp, bare=bare,
+                  editable=editable))
 
 
 # ================================================================ guide：迴圈行為
@@ -355,6 +357,23 @@ lesson("c7", "container", "容器：鄰接矩陣畫成圖",
            "    cout << dist[1] << endl;   //@ @guide {w} {dist} {done} @tts [next] 到一的最短距離是三\n"
            "    return 0;   //@ @tts [continue] 程式結束\n",
            includes="#include <vector>\n", layout="open:container"))
+lesson("c8", "container", "容器：自己排點的位置",
+       "圖的點預設自動排。想排成課本上的樣子，在 `graph:` 後面加 `graphpos:w:0=x,y;1=x,y;…`，"
+       "x、y 是 0 到 100 的百分比，`0,0` 是左上角。",
+       ["按上方的 **從頭**，看起點零排在最左邊、終點四排在最右邊，跟課本上的路線圖一樣。",
+        "把 `4=100,50` 改成 `4=50,100`，再按 **從頭**，看點四搬到最下面。",
+        "把整段 `graphpos:…` 刪掉，再按 **從頭**，比較自動排出來的樣子。"],
+       "每個點都要給位置，中間不能有空格；少給一個或寫錯，整段就不算，照自動排版畫。點超過 10 個時，"
+       "自動排版容易擠在一起，圖下方會提示改用 `graphpos:`。",
+       simple(
+           "    vector<vector<int>> w = {{0, 2, 6, 0, 0}, {2, 0, 3, 5, 0}, {6, 3, 0, 0, 7}, {0, 5, 0, 0, 1}, {0, 0, 7, 1, 0}};"
+           "   //@ @guide {w} @tts [next] 一張五個點的路線圖，從零走到四 "
+           "@layout graph:w,dist,done,99 graphpos:w:0=0,50;1=30,15;2=30,85;3=70,15;4=100,50\n"
+           "    vector<int> dist = {0, 2, 5, 7, 8};   //@ @guide {w} {dist} @tts [next] 每個點旁邊標上從零出發的最短距離\n"
+           "    vector<int> done = {1, 1, 1, 1, 1};   //@ @guide {w} {dist} {done} {w[3][4]:red} @tts [next] 全部確定了，最後一段是三到四\n"
+           "    cout << dist[4] << endl;   //@ @guide {w} {dist} {done} @tts [next] 到四最短是八\n"
+           "    return 0;   //@ @tts [continue] 程式結束\n",
+           includes="#include <vector>\n", layout="open:container"))
 
 # ================================================================ 呼叫圖
 lesson("r1", "callgraph", "呼叫圖：遞迴與標籤",
@@ -421,11 +440,14 @@ lesson("u2", "uml", "UML：呼叫成員函式",
        "}\n")
 
 # ================================================================ 綜合實作
-lesson("h1", "final", "綜合：自己加註解",
-       "這份程式沒有任何 `//@`。請你自己加上 guide、tts、layout，做成一課會自己講的教案。",
+lesson("h1", "final", "綜合：自由練習",
+       "這一課沒有限制：程式碼和 `//@` 註解都能改。先替這份程式加上 guide、tts、layout，"
+       "再改改程式，做成一課會自己講的教案。",
        ["在 `sum += i` 那行行尾寫 `//@ @guide {sum} @tts [next] sum 現在是 {sum}`，按 **Enter** 看效果。",
         "在每個會被執行的行都加上 `@tts [next]`，最後一行用 `[continue]`。",
-        "在第一行加上 `@layout open:visualizer`，再按 **從頭**，看它能不能從頭播到尾。"],
+        "在第一行加上 `@layout open:visualizer`，再按 **從頭**，看它能不能從頭播到尾。",
+        "改程式：把 `i <= 3` 改成 `i <= 5`，再按 **從頭**，看旁白念出的 sum 跟著變。"],
+       "這一課 **Enter** 仍是「跑到這一行」；要換行請按 **Shift+Enter**。"
        "改得不順時，回頭看「tts 自動播放」那一課，它是一份完整的範例。",
        INC + "using namespace std;\n\n"
        "int main() {\n"
@@ -436,7 +458,7 @@ lesson("h1", "final", "綜合：自己加註解",
        "    cout << sum << endl;\n"
        "    return 0;\n"
        "}\n",
-       bare=True)
+       bare=True, editable=True)
 
 NAMES = [
     ("guide", "guide：迴圈行為"),
@@ -482,8 +504,10 @@ for ls in L:
     fn = "tutorial_%s.json" % ls["id"]
     with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
         json.dump(bundle, f, ensure_ascii=False, indent=2)
-    feats.setdefault(ls["feat"], []).append(
-        {"id": ls["id"], "title": ls["title"], "goal": ls["goal"], "steps": ls["steps"], "tip": ls["tip"], "file": fn})
+    project = {"id": ls["id"], "title": ls["title"], "goal": ls["goal"], "steps": ls["steps"], "tip": ls["tip"], "file": fn}
+    if ls["editable"]:
+        project["editable"] = True
+    feats.setdefault(ls["feat"], []).append(project)
 
 chapters = {"features": [{"id": k, "title": t, "projects": feats[k]} for k, t in NAMES if k in feats]}
 with open(os.path.join(OUT, "chapters.json"), "w", encoding="utf-8") as f:
