@@ -132,13 +132,45 @@ def test_original_guide_tokens_are_kept(number, tokens):
         assert token in guide
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "既有教案本來就不符合：第 8–9、13–19、22–24、29、31–32、37、44–45 行沒有 @tts，"
-    "第 46 行不是以 [continue] 收尾。旁白要由教案作者補，補完後拿掉這個標記。"
-))
 def test_lesson_passes_the_static_checker():
-    problems, _ = check_lesson.check(source())
+    problems, _ = check_lesson.check(source(), breakpoints={46})
     assert problems == [], "; ".join(f"dijkstra.cpp:{n}  {m}" for n, m in problems)
+
+
+def test_class_type_declarations_have_tts():
+    """`std::vector<...> table;` 沒有初值，check_lesson 當它不是停駐點，但它會呼叫建構子，
+    引擎實測會停在這一行（2026-12-25 預覽站：自動播放停在第 27 行不動）。"""
+    for number, line in enumerate(source().split("\n"), start=1):
+        code = line.split("//", 1)[0]
+        if re.match(r"^\s+std::\w+(<.*>)?\s+\w+;\s*$", code):
+            assert check_lesson.fields(line) and check_lesson.fields(line).get("tts"), f"第 {number} 行沒有 @tts"
+
+
+def test_quiz_anchor_still_resolves_to_line_46():
+    """旁白加在出題行的前後行，題目靠前後行的文字定位（quizTrigger.ts 先去掉 //@ 再比）。
+    這裡用同樣的規則確認全檔只有第 46 行對得上。"""
+    bundle = json.loads(BUNDLE.read_text(encoding="utf-8"))
+    anchor = bundle["quiz"]["questions"][0]["trigger"]["anchor"]
+
+    def norm(line):
+        i = line.find("//@")
+        return re.sub(r"\s+", " ", (line if i < 0 else line[:i]).strip())
+
+    lines = [norm(line) for line in source().split("\n")]
+    hits = [i + 1 for i in range(len(lines))
+            if lines[i]
+            and lines[i] == norm(anchor["line_text"])
+            and (lines[i - 1] if i > 0 else "") == norm(anchor["before_text"])
+            and (lines[i + 1] if i + 1 < len(lines) else "") == norm(anchor["after_text"])]
+    assert hits == [46]
+
+
+def test_only_the_first_visit_of_repeated_loop_lines_speaks():
+    """迴圈裡每輪都會停的行，只有第一次念，之後用 @2 [next] 靜音往下走，否則自動播放要念幾十次。"""
+    for number in (29, 31, 32, 37, 45):
+        segments = [s.strip() for s in line_fields(number)["tts"].split("|")]
+        assert len(segments) == 2, number
+        assert segments[1] == "@2 [next]", number
 
 
 def test_every_written_tts_segment_starts_with_an_autoplay_command():
@@ -152,4 +184,4 @@ def test_every_written_tts_segment_starts_with_an_autoplay_command():
             seen += 1
             bare = re.sub(r"^\s*@\d+\s*", "", segment.strip())
             assert check_lesson.AUTOPLAY.match(bare), f"第 {number} 行：{bare}"
-    assert seen == 7
+    assert seen == 32
