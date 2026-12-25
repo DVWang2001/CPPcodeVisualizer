@@ -26,6 +26,7 @@ import LineAnnotationPanel, { LinePanelDraft } from "./LineAnnotationPanel";
 import { lineIdentifiers } from "./lineIdentifiers";
 import { parseForHeader, segRange } from "./forHeader";
 import { parsePullToken, parseCrossPullToken } from "./pullAnim";
+import { parseGraphPosToken, parseGraphToken } from "./graphModel";
 import LessonGenPanel from "./LessonGenPanel";
 import LessonCommitDialog from "./LessonCommitDialog";
 import LessonHistoryDialog from "./LessonHistoryDialog";
@@ -1237,6 +1238,18 @@ class SourceCode extends React.Component<{}, State> {
             setBstMode(containerName.trim(), true);
           });
         }
+      } else if (key === "graph") {
+        // graph:矩陣[,距離[,確定與否[,INF]]] → 把鄰接矩陣畫成圖
+        const graphConfig = parseGraphToken(val);
+        const setGraphMode = (window as any).gdbgui_set_graph_mode;
+        if (!graphConfig) console.warn("[applyLayout] graph: 格式錯誤，忽略：", token);
+        else if (setGraphMode) setGraphMode(graphConfig, true);
+      } else if (key === "graphpos") {
+        // graphpos:矩陣:0=x,y;1=x,y;… → 作者指定節點位置（0–100 的百分比）
+        const graphPos = parseGraphPosToken(val);
+        const setGraphPositions = (window as any).gdbgui_set_graph_positions;
+        if (!graphPos) console.warn("[applyLayout] graphpos: 格式錯誤，忽略：", token);
+        else if (setGraphPositions) setGraphPositions(graphPos.matrix, graphPos.positions);
       } else if (key === "pair") {
         // pair:nameA,nameB[,nameC] → 讓這 2~3 個容器並排顯示，方便比較兩個資料結構
         // （例如走方格教案的 dp 表跟原始地圖）

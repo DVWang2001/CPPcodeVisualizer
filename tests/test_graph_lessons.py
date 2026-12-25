@@ -1,0 +1,137 @@
+"""圖模式教案（Dijkstra 最短路徑）的守門測試。
+
+守的是改教案時最容易默默弄壞、編輯器裡又看不出來的事：
+  1. bundle 的 source_code 和 .cpp 不同步。
+  2. 程式算出來的答案變了。
+  3. 開圖模式的 @layout token、紅邊與外框的高亮 token 被刪掉——圖就不畫或不亮，沒有任何錯誤訊息。
+  4. 某個停駐點漏掉自動播放指令（AUTHORING_GUIDE §1.3）。
+"""
+
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
+import check_lesson
+
+LESSON = Path(__file__).parents[1] / "examples" / "lessons" / "圖論_Dijkstra最短路徑"
+CPP = LESSON / "dijkstra.cpp"
+BUNDLE = LESSON / "dijkstra.json"
+
+
+def source():
+    return CPP.read_text(encoding="utf-8")
+
+
+def line_fields(number):
+    """第 number 行（從 1 起算）的 //@ 欄位。"""
+    return check_lesson.fields(source().split("\n")[number - 1])
+
+
+def test_bundle_matches_its_source():
+    bundle = json.loads(BUNDLE.read_text(encoding="utf-8"))
+
+    assert set(bundle) == {"version", "fullname_to_render", "source_code", "breakpoints", "program_input"}
+    assert bundle["version"] == "2.0"
+    assert bundle["fullname_to_render"] == ""
+    assert bundle["program_input"] == ""
+    assert bundle["source_code"] == source()
+    assert len(bundle["breakpoints"]) == 1
+    line = int(bundle["breakpoints"][0]["line"])
+    assert source().split("\n")[line - 1] == "int main() {"
+
+
+def test_source_computes_the_hand_checked_answer():
+    with tempfile.TemporaryDirectory() as workdir:
+        binary = Path(workdir) / "dijkstra"
+        compiled = subprocess.run(
+            ["g++", "-std=c++17", "-O0", "-g", str(CPP), "-o", str(binary)],
+            capture_output=True,
+            text=True,
+        )
+        assert compiled.returncode == 0, compiled.stderr
+        result = subprocess.run([str(binary)], capture_output=True, check=True)
+
+    assert result.stdout.decode("utf-8").replace("\r\n", "\n") == "0 到各點的最短距離：0 7 9 20 20 11 \n"
+
+
+def test_lesson_turns_on_graph_mode_for_variables_that_exist():
+    layouts = [f["layout"] for f in map(check_lesson.fields, source().split("\n")) if f and "layout" in f]
+    tokens = [t for layout in layouts for t in layout.split() if t.startswith("graph:")]
+    assert tokens == ["graph:w,dist,done,99"]
+
+    matrix, dist, done, inf = tokens[0][len("graph:"):].split(",")
+    code = "\n".join(line.split("//", 1)[0] for line in source().split("\n"))
+    assert re.search(rf"std::vector<std::vector<int>>\s+{matrix}\b", code)
+    assert re.search(rf"std::vector<int>\s+{dist}\b", code)
+    assert re.search(rf"std::vector<int>\s+{done}\b", code)
+    # token 裡的 INF 要跟程式用的同一個數字，否則 ∞ 會顯示成 99
+    assert re.search(rf"\bINF\s*=\s*{inf}\s*;", code)
+
+
+def test_graph_containers_are_not_vector_bool():
+    """面板讀不到 vector<bool>：節點不會變藍，還會拖住同一行的其他高亮（紅邊不出現）。"""
+    code = "\n".join(line.split("//", 1)[0] for line in source().split("\n"))
+    token = re.search(r"@layout[^@\n]*\bgraph:(\S+)", source())
+    assert token
+    names = token.group(1).split(",")[:3]
+    assert len(names) == 3
+    for name in names:
+        assert not re.search(rf"vector\s*<\s*bool\s*>\s*&?\s*{re.escape(name)}\b", code), name
+
+
+def test_highlight_tokens_stay_on_the_lines_that_need_them():
+    lines = source().split("\n")
+    assert "dist[v] = dist[u] + w[u][v];" in lines[37]
+    assert "{w[u][v]:" in line_fields(38)["guide"]
+    assert "done[u] = 1;" in lines[33]
+    assert "{dist[u]:" in line_fields(34)["guide"]
+
+
+@pytest.mark.parametrize("number", [30, 34, 36, 38, 41])
+def test_every_loop_stop_fetches_the_three_containers(number):
+    guide = line_fields(number)["guide"]
+    for name in ("w", "dist", "done"):
+        assert "{" + name + "}" in guide
+
+
+@pytest.mark.parametrize("number, tokens", [
+    (30, ["{step}"]),
+    (34, ["{u}", "{dist[u]}"]),
+    (36, ["{u}"]),
+    (38, ["{v}", "{dist[v]}"]),
+    (41, ["{step}", "{dist}"]),
+    (46, ["{table}"]),
+])
+def test_original_guide_tokens_are_kept(number, tokens):
+    guide = line_fields(number)["guide"]
+    for token in tokens:
+        assert token in guide
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "既有教案本來就不符合：第 8–9、13–19、22–24、29、31–32、37、44–45 行沒有 @tts，"
+    "第 46 行不是以 [continue] 收尾。旁白要由教案作者補，補完後拿掉這個標記。"
+))
+def test_lesson_passes_the_static_checker():
+    problems, _ = check_lesson.check(source())
+    assert problems == [], "; ".join(f"dijkstra.cpp:{n}  {m}" for n, m in problems)
+
+
+def test_every_written_tts_segment_starts_with_an_autoplay_command():
+    """已經寫了 @tts 的行，每一段都要能自動往下播。"""
+    seen = 0
+    for number, line in enumerate(source().split("\n"), start=1):
+        found = check_lesson.fields(line)
+        if not found or not found.get("tts"):
+            continue
+        for segment in found["tts"].split("|"):
+            seen += 1
+            bare = re.sub(r"^\s*@\d+\s*", "", segment.strip())
+            assert check_lesson.AUTOPLAY.match(bare), f"第 {number} 行：{bare}"
+    assert seen == 7

@@ -336,6 +336,25 @@ lesson("c6", "container", "容器：標出索引與交換",
            "    cout << a[0] << endl;   //@ @guide {a} @tts [next] 最小的跑到最前面了\n"
            "    return 0;   //@ @tts [continue] 程式結束\n",
            includes="#include <vector>\n#include <algorithm>\n", layout="open:container"))
+lesson("c7", "container", "容器：鄰接矩陣畫成圖",
+       "二維的 `vector` 如果是鄰接矩陣，寫 `graph:w,dist,done,99` 就畫成點和邊的圖，"
+       "距離標在點旁邊，已確定的點變藍。",
+       ["按上方的 **從頭**，看距離一格一格填上去、點一個一個變藍。",
+        "停在 `dist[1] = 3` 那一行，看紅色的邊和劃掉的舊距離。",
+        "把 `graph:w,dist,done,99` 刪掉，再按 **從頭**，比較表格的樣子。"],
+       "`{w[u][v]:red}` 把 u–v 這條邊塗紅；`done` 要用 `vector<int>`，"
+       "不能用 `vector<bool>`（面板讀不到）。想自己排點的位置，加 `graphpos:`（見作者手冊 4.6.1）。",
+       simple(
+           "    vector<vector<int>> w = {{0, 4, 1, 0}, {4, 0, 2, 5}, {1, 2, 0, 8}, {0, 5, 8, 0}};   //@ @guide {w} @tts [next] 準備一張四個點的圖，零表示沒有邊 @layout graph:w,dist,done,99\n"
+           "    vector<int> dist = {0, 99, 99, 99};   //@ @guide {w} {dist} @tts [next] 起點零的距離是零，其他還不知道\n"
+           "    vector<int> done = {1, 0, 0, 0};   //@ @guide {w} {dist} {done} @tts [next] 起點先確定下來\n"
+           "    dist[1] = 4;   //@ @guide {w} {dist} {done} {w[0][1]:red} @tts [next] 沿著零到一這條邊，到一要四\n"
+           "    dist[2] = 1;   //@ @guide {w} {dist} {done} {w[0][2]:red} @tts [next] 到二只要一\n"
+           "    done[2] = 1;   //@ @guide {w} {dist} {done} {dist[2]:lightblue} @tts [next] 二是目前最近的點，確定下來\n"
+           "    dist[1] = 3;   //@ @guide {w} {dist} {done} {w[2][1]:red} @tts [next] 從二繞到一只要三，比原本的四短\n"
+           "    cout << dist[1] << endl;   //@ @guide {w} {dist} {done} @tts [next] 到一的最短距離是三\n"
+           "    return 0;   //@ @tts [continue] 程式結束\n",
+           includes="#include <vector>\n", layout="open:container"))
 
 # ================================================================ 呼叫圖
 lesson("r1", "callgraph", "呼叫圖：遞迴與標籤",

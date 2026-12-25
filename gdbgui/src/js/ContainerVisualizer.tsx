@@ -14,6 +14,8 @@ import type { HighlightPaint } from "./highlightColors";
 import { computePullOffsets, formatPullPreview, resolveCrossPull, CrossPullToken } from "./pullAnim";
 import { delay } from "./anim";
 import { displayMode } from "./localEngine";
+import { buildGraphModel, GraphConfig, GraphPoint, observeStop, SeenValues } from "./graphModel";
+import GraphView from "./GraphView";
 
 // Register all plugins once at module load.
 // To add a new container type: create a plugin file and call registerPlugin() here.
@@ -43,6 +45,10 @@ type State = {
     mazeColorRules: Map<string, ColorRule[]>;
     mazeRuleInput: Map<string, { value: string; color: string }>;
     bstMode: Set<string>;
+    /** @layout 的 graph:w,dist,done,99 設定過的矩陣：矩陣名 → 設定（見 graphModel.ts）。 */
+    graphMode: Map<string, GraphConfig>;
+    /** 設定過、但目前切回表格的矩陣（設定留著，切換鈕才切得回圖）。 */
+    graphOff: Set<string>;
     /** @layout 的 pair:A,B（或 A,B,C）設定的一組並排容器名；null = 沒有設定。 */
     pairNames: string[] | null;
     /** @layout 的 pop:A,B 每次真的停在有這個 token 的行，對應容器的世代號就 +1
@@ -87,6 +93,68 @@ class ContainerVisualizer extends React.Component<{}, State> {
         setTimeout(() => { changed.forEach(k => active.delete(k)); this.forceUpdate(); }, 900);
     }
 
+    // 圖模式：最近看到的 dist／done，與上一次停駐時的內容（標「舊值 → 新值」用）。
+    // key 是容器名。這一行沒抓到 dist／done 時也靠這裡的值畫。
+    private graphSeen = new Map<string, SeenValues>();
+    /** @layout 的 graphpos: 指定的節點座標：矩陣名 → 座標。 */
+    private graphPositions = new Map<string, GraphPoint[]>();
+    private graphRunGen: number | undefined;
+    private graphVisits: unknown;
+
+    /** 重新執行就清空圖模式的記憶。 */
+    private resetGraphOnNewRun() {
+        // 只看執行代數不夠：本地引擎每次 Run 都重做交握，run_initial_commands 會清掉
+        // __run_generation，前後兩次可能是同一個數字；__line_visit_count 每次 Run 都是新物件。
+        const runGen: number = (global_variable as any).__run_generation || 0;
+        const visits = (global_variable as any).__line_visit_count;
+        if (runGen === this.graphRunGen && visits === this.graphVisits) return;
+        this.graphRunGen = runGen;
+        this.graphVisits = visits;
+        this.graphSeen.clear();
+        this.graphPositions.clear();
+    }
+
+    /** 記下圖模式用到的 dist／done。 */
+    private observeGraphContainers(latestContainers: Map<string, any>) {
+        this.resetGraphOnNewRun();
+        // 每停一次，那一行的計數就加 1，所以總和就是「第幾次停駐」
+        const visits: Record<string, number> = (global_variable as any).__line_visit_count || {};
+        const stop = Object.keys(visits).reduce((sum, line) => sum + visits[line], 0);
+        const names = new Set<string>();
+        this.state.graphMode.forEach(c => {
+            if (c.dist) names.add(c.dist);
+            if (c.done) names.add(c.done);
+        });
+        names.forEach(name => {
+            const values = latestContainers.get(name)?.values;
+            this.graphSeen.set(name, observeStop(this.graphSeen.get(name), stop, Array.isArray(values) ? values.slice() : undefined));
+        });
+    }
+
+    /** 這個容器現在該畫成圖的話，回傳 model；沒開圖模式或畫不出圖都是 null。 */
+    private graphModelFor(name: string, values: any[], highlights: HighlightEntry[] | undefined) {
+        const config = this.state.graphMode.get(name);
+        if (!config || this.state.graphOff.has(name)) return null;
+        const dist = config.dist ? this.graphSeen.get(config.dist) : undefined;
+        const done = config.done ? this.graphSeen.get(config.done) : undefined;
+        const allHighlights = (global_variable as any).__latest_highlights as Map<string, HighlightEntry[]> | undefined;
+        const positions = this.graphPositions.get(name);
+        if (positions && positions.length !== values.length) {
+            this.graphPositions.delete(name); // 拿掉才不會每次重畫都警告
+            console.warn(`graphpos:${name} 給了 ${positions.length} 個座標，但圖有 ${values.length} 個節點，忽略`);
+        }
+        return buildGraphModel({
+            matrix: values,
+            positions,
+            dist: dist?.values,
+            done: done?.values,
+            inf: config.inf,
+            matrixHighlights: highlights,
+            distHighlights: config.dist ? allHighlights?.get(config.dist) : undefined,
+            prevDist: dist?.prev,
+        });
+    }
+
     constructor(props: {}) {
         super(props);
         this.state = {
@@ -94,6 +162,8 @@ class ContainerVisualizer extends React.Component<{}, State> {
             mazeColorRules: new Map(),
             mazeRuleInput: new Map(),
             bstMode: new Set<string>(),
+            graphMode: new Map<string, GraphConfig>(),
+            graphOff: new Set<string>(),
             pairNames: null,
             popGen: new Map<string, number>(),
             pullState: new Map(),
@@ -294,6 +364,25 @@ class ContainerVisualizer extends React.Component<{}, State> {
                 return { mazeMode: next, mazeColorRules: nextRules };
             });
         };
+
+        // graph:w,dist,done,99 → 鄰接矩陣 w 畫成圖（見 graphModel.ts、GraphView.tsx）
+        (window as any).gdbgui_set_graph_mode = (config: GraphConfig, enabled: boolean) => {
+            this.setState(prev => {
+                const graphMode = new Map(prev.graphMode);
+                const graphOff = new Set<string>(prev.graphOff);
+                graphMode.set(config.matrix, config);
+                if (enabled) graphOff.delete(config.matrix);
+                else graphOff.add(config.matrix);
+                return { graphMode, graphOff };
+            });
+        };
+
+        // graphpos:w:0=10,20;1=… → 作者指定節點座標；沒開圖模式時先記著
+        (window as any).gdbgui_set_graph_positions = (matrix: string, positions: GraphPoint[]) => {
+            this.resetGraphOnNewRun(); // 先清上一輪的，否則下一次重畫會把剛設的一起清掉
+            this.graphPositions.set(matrix, positions);
+            this.forceUpdate();
+        };
     }
 
     /** Last run generation we cleared plugin state for. -1 = never. */
@@ -470,6 +559,15 @@ class ContainerVisualizer extends React.Component<{}, State> {
         });
     };
 
+    toggleGraphMode = (name: string) => {
+        this.setState(prev => {
+            const next = new Set<string>(prev.graphOff);
+            if (next.has(name)) next.delete(name);
+            else next.add(name);
+            return { graphOff: next };
+        });
+    };
+
     toggleBSTMode = (name: string) => {
         this.setState(prev => {
             const next = new Set<string>(prev.bstMode);
@@ -573,7 +671,11 @@ class ContainerVisualizer extends React.Component<{}, State> {
 
         // ── Plugin-delegated rendering ────────────────────────────────────────
 
-        if (is2D && isMazeMode) {
+        const graphModel = is2D ? this.graphModelFor(name, values, highlights) : null;
+        if (graphModel) {
+            // Graph mode（畫不出圖時 model 是 null，往下照舊畫表格）
+            shape = <GraphView name={name} model={graphModel} />;
+        } else if (is2D && isMazeMode) {
             // Maze mode
             shape = mazePlugin.render(name, values, this.state.mazeColorRules.get(name) || [], highlights);
         } else if (isBSTMode && ['set', 'multiset', 'map', 'multimap'].includes(type)) {
@@ -743,7 +845,10 @@ class ContainerVisualizer extends React.Component<{}, State> {
         const displayCapacity = data.capacity !== undefined ? data.capacity : len;
         const showCapacitySize = type === "vector";
         const showSizeOnly = type === "set" || type === "multiset" || type === "map" || type === "unordered_map" || type === "multimap";
-        const showMazeToggle = is2D && (type === "vector" || type === "array");
+        const showGraphToggle = is2D && this.state.graphMode.has(name);
+        const isGraphMode = showGraphToggle && !this.state.graphOff.has(name);
+        // 畫成圖時迷宮的開關沒有作用，先收起來
+        const showMazeToggle = is2D && !graphModel && (type === "vector" || type === "array");
         const showBSTToggle = type === "set" || type === "multiset" || type === "map" || type === "multimap";
 
         const chip: React.CSSProperties = { color: "var(--accent)", fontSize: "0.8em", backgroundColor: "var(--accent-soft)", padding: "2px 8px", borderRadius: "999px", fontFamily: "var(--font-mono)", fontWeight: 500 };
@@ -767,6 +872,12 @@ class ContainerVisualizer extends React.Component<{}, State> {
                         {showSizeOnly && (
                             <span style={chip}>size {len}</span>
                         )}
+                        {showGraphToggle && (
+                            <label style={toggleLabel(isGraphMode)}>
+                                <input type="checkbox" checked={isGraphMode} onChange={() => this.toggleGraphMode(name)} style={{ cursor: "pointer", accentColor: "var(--accent)" }} />
+                                圖模式
+                            </label>
+                        )}
                         {showMazeToggle && (
                             <label style={toggleLabel(isMazeMode)}>
                                 <input type="checkbox" checked={isMazeMode} onChange={() => this.toggleMazeMode(name)} style={{ cursor: "pointer", accentColor: "var(--accent)" }} />
@@ -786,7 +897,7 @@ class ContainerVisualizer extends React.Component<{}, State> {
                         {shape}
                     </div>
                 </div>
-                {isMazeMode && this.renderMazeColorEditor(name)}
+                {isMazeMode && !graphModel && this.renderMazeColorEditor(name)}
             </div>
         );
     }
@@ -798,6 +909,8 @@ class ContainerVisualizer extends React.Component<{}, State> {
         }
 
         const latestHighlights = (global_variable as any).__latest_highlights as Map<string, HighlightEntry[]> || new Map<string, HighlightEntry[]>();
+
+        this.observeGraphContainers(latestContainers);
 
         const { paired, rest } = splitForPairing(Array.from(latestContainers.keys()), this.state.pairNames);
 

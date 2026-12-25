@@ -20,25 +20,25 @@ int main() {
     };
 
     std::vector<int> dist(N, INF);
-    std::vector<bool> done(N, false);
+    std::vector<int> done(N, 0);
     dist[0] = 0;
 
     // 每確定一個節點就存一列，最後就是「輪數 × 節點」的 Dijkstra 表
     std::vector<std::vector<int>> table;
 
     for (int step = 0; step < N; ++step) {
-        int u = -1; //@ @guide 第 {step} 輪：要從還沒確定的點裡挑距離最小的 @tts [next] 每一輪先挑出目前最近的點
+        int u = -1; //@ @guide 第 {step} 輪：要從還沒確定的點裡挑距離最小的\n{w}\n{dist}\n{done} @tts [next] 每一輪先挑出目前最近的點 @layout open:container graph:w,dist,done,99
         for (int v = 0; v < N; ++v) {
             if (!done[v] && (u == -1 || dist[v] < dist[u])) u = v;
         }
-        done[u] = true; //@ @guide 這一輪確定的是節點 {u}，它的最短距離就是 {dist[u]}，之後不會再變 @tts [next] 這個點的距離從現在起定案
+        done[u] = 1; //@ @guide 這一輪確定的是節點 {u}，它的最短距離就是 {dist[u]}，之後不會再變\n{dist[u]:lightblue}\n{w}\n{dist}\n{done} @tts [next] 這個點的距離從現在起定案
 
-        for (int v = 0; v < N; ++v) { //@ @guide 用剛確定的 {u} 去鬆弛它的鄰居 @tts [next] 看看繞過這個點會不會更近
+        for (int v = 0; v < N; ++v) { //@ @guide 用剛確定的 {u} 去鬆弛它的鄰居\n{w}\n{dist}\n{done} @tts [next] 看看繞過這個點會不會更近
             if (w[u][v] != 0 && !done[v] && dist[u] + w[u][v] < dist[v]) {
-                dist[v] = dist[u] + w[u][v]; //@ @guide 找到更短的路：到 {v} 改成 {dist[v]} @tts [next] 更新這一格
+                dist[v] = dist[u] + w[u][v]; //@ @guide 找到更短的路：到 {v} 改成 {dist[v]}\n{w[u][v]:red}\n{w}\n{dist}\n{done} @tts [next] 更新這一格
             }
         }
-        table.push_back(dist); //@ @guide 第 {step} 輪結束，把這一列存進表：{dist} @tts [next] 記下這一輪的結果 | @2 [next] 繼續下一輪
+        table.push_back(dist); //@ @guide 第 {step} 輪結束，把這一列存進表：{dist}\n{w}\n{done} @tts [next] 記下這一輪的結果 | @2 [next] 繼續下一輪
     }
 
     std::cout << "0 到各點的最短距離：";

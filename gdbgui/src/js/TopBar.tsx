@@ -311,7 +311,7 @@ class TopBar extends React.Component<{}, State> {
               onClick={() => { window.location.href = "/tutorial"; }}
               data-testid="go-tutorial"
               className="btn btn-default btn-sm toolbar-btn tut-pill"
-              title="//@ 註解教學：25 課，改一行按 Enter 就看到效果">
+              title="//@ 註解教學：26 課，改一行按 Enter 就看到效果">
               <span className="glyphicon glyphicon-book" />教學
             </button>
           )}
