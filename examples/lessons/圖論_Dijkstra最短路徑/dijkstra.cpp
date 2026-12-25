@@ -38,11 +38,11 @@ int main() {
                 dist[v] = dist[u] + w[u][v]; //@ @guide 找到更短的路：到 {v} 改成 {dist[v]}\n{w[u][v]:red}\n{w}\n{dist}\n{done} @tts [next] 更新這一格
             }
         }
-        table.push_back(dist); //@ @guide 第 {step} 輪結束，把這一列存進表：{dist}\n{w}\n{done} @tts [next] 記下這一輪的結果 | @2 [next] 繼續下一輪
+        table.push_back(dist); //@ @guide 第 {step} 輪結束，把這一列存進表：{dist}\n{w}\n{done} @tts [continue] 第一輪做完，這一列記進表裡。後面五輪的做法都一樣：挑最近的點、確定它、用它更新鄰居。接下來換大家在手機上把整張表填出來
     }
 
-    std::cout << "0 到各點的最短距離："; //@ @tts [next] 六輪做完，印出起點到每個點的最短距離
-    for (int v = 0; v < N; ++v) std::cout << dist[v] << " "; //@ @tts [next] 一個一個印出來 | @2 [next]
-    std::cout << "\n"; //@ @guide 六輪都結束了，完整的 Dijkstra 表是 {table} @tts [next] 請在手機填出整張表 @layout sidebar:52 open:container
+    std::cout << "0 到各點的最短距離：";
+    for (int v = 0; v < N; ++v) std::cout << dist[v] << " ";
+    std::cout << "\n"; //@ @guide 六輪都結束了，完整的 Dijkstra 表是 {table} @tts [next] 請在手機填出整張表 @layout sidebar:52 open:live_quiz close:container
     return 0; //@ @tts [continue] 教案播放完畢
 }

@@ -36,7 +36,7 @@ def line_fields(number):
 
 def test_bundle_matches_its_source():
     """repo 的 bundle 跟正式站教案庫第 15 號（作者 rosa）的內容一致：
-    舊式 1.0 bundle、中斷點在出題行第 46 行、帶課堂填表題。"""
+    舊式 1.0 bundle、中斷點在開頭第 8 行與出題行第 46 行、帶課堂填表題。"""
     bundle = json.loads(BUNDLE.read_text(encoding="utf-8"))
 
     assert set(bundle) == {"version", "fullname_to_render", "project_name", "source_code",
@@ -45,7 +45,7 @@ def test_bundle_matches_its_source():
     assert bundle["project_name"] == "圖論_Dijkstra最短路徑"
     assert bundle["program_input"] == ""
     assert bundle["source_code"] == source()
-    assert [int(b["line"]) for b in bundle["breakpoints"]] == [46]
+    assert sorted(int(b["line"]) for b in bundle["breakpoints"]) == [8, 46]
 
 
 def test_bundle_carries_the_table_quiz_on_the_right_line():
@@ -133,7 +133,7 @@ def test_original_guide_tokens_are_kept(number, tokens):
 
 
 def test_lesson_passes_the_static_checker():
-    problems, _ = check_lesson.check(source(), breakpoints={46})
+    problems, _ = check_lesson.check(source(), breakpoints={8, 46})
     assert problems == [], "; ".join(f"dijkstra.cpp:{n}  {m}" for n, m in problems)
 
 
@@ -167,7 +167,7 @@ def test_quiz_anchor_still_resolves_to_line_46():
 
 def test_only_the_first_visit_of_repeated_loop_lines_speaks():
     """迴圈裡每輪都會停的行，只有第一次念，之後用 @2 [next] 靜音往下走，否則自動播放要念幾十次。"""
-    for number in (29, 31, 32, 37, 45):
+    for number in (29, 31, 32, 37):
         segments = [s.strip() for s in line_fields(number)["tts"].split("|")]
         assert len(segments) == 2, number
         assert segments[1] == "@2 [next]", number
@@ -184,4 +184,23 @@ def test_every_written_tts_segment_starts_with_an_autoplay_command():
             seen += 1
             bare = re.sub(r"^\s*@\d+\s*", "", segment.strip())
             assert check_lesson.AUTOPLAY.match(bare), f"第 {number} 行：{bare}"
-    assert seen == 32
+    assert seen == 28
+
+
+def test_first_round_is_explained_then_jumps_to_the_quiz():
+    """跟走方格、UVA116 的填表課一樣：第一輪講解完，第 41 行第一次停下就 [continue]，
+    直接跑到出題行第 46 行的中斷點出題；後面五輪讓學生自己填，不先播給他們看。"""
+    first = line_fields(41)["tts"].split("|")
+    assert len(first) == 1 and first[0].strip().startswith("[continue]")
+    bundle = json.loads(BUNDLE.read_text(encoding="utf-8"))
+    assert "46" in [b["line"] for b in bundle["breakpoints"]]
+    # 被跳過的第 44、45 行沒有註解：[continue] 之後到下一個中斷點之間不能有要求停駐的行
+    for number in (44, 45):
+        assert "//@" not in source().split("\n")[number - 1]
+
+
+def test_quiz_line_hides_the_answer():
+    """出題時容器面板（整張表、圖上的距離就是答案）要關掉、開課堂題目面板，同走方格第 36 行。"""
+    layout = line_fields(46)["layout"]
+    assert "open:live_quiz" in layout
+    assert "close:container" in layout
