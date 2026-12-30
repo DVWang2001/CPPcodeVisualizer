@@ -31,6 +31,32 @@ const LOCAL_SIDE_MARGIN = 0.92;
 const GLOBAL_TOP_PAD = 10;
 const GLOBAL_FIT_MARGIN = 0.92;
 
+/** 使用者調過的視角：zoom 是相對預設大小的倍率，dx/dy 是焦點位移（舞台寬高的比例，縮放前）。 */
+export interface GraphView { zoom: number; dx: number; dy: number; }
+export const DEFAULT_VIEW: GraphView = { zoom: 1, dx: 0, dy: 0 };
+export const MIN_ZOOM = 0.5;
+export const MAX_ZOOM = 3;
+
+const within = (v: any, lo: number, hi: number, fallback: number) =>
+    typeof v === "number" && isFinite(v) ? Math.round(Math.max(lo, Math.min(hi, v)) * 1000) / 1000 : fallback;
+
+export function clampView(v: any): GraphView {
+    return {
+        zoom: within(v?.zoom, MIN_ZOOM, MAX_ZOOM, 1),
+        dx: within(v?.dx, -1, 1, 0),
+        dy: within(v?.dy, -1, 1, 0),
+    };
+}
+
+/** 在預設鏡頭上疊加使用者的視角。以舞台中心縮放，所以拉滑桿時看著的地方不會跑掉。 */
+export function applyView(cam: CameraResult, view: GraphView, vw: number, vh: number): CameraResult {
+    return {
+        sc: cam.sc * view.zoom,
+        tx: vw / 2 + (cam.tx - vw / 2 + view.dx * vw) * view.zoom,
+        ty: vh / 2 + (cam.ty - vh / 2 + view.dy * vh) * view.zoom,
+    };
+}
+
 export function cameraTransform(
     mode: ViewMode,
     treeW: number,

@@ -57,6 +57,14 @@ body:not(.tutorial) #bottom {
   box-sizing: border-box;
   padding: 0 14px 14px;
 }
+/* 「布局 ▾」取消「顯示字幕黑框」：執行時收起底部，上半部補滿（LayoutMenu 切換這個 class） */
+body.caption-hidden:not(.tutorial) #bottom,
+body.caption-hidden:not(.tutorial) .splitjs_container > .gutter {
+  display: none !important;
+}
+body.caption-hidden:not(.tutorial) #middle {
+  height: 100% !important;
+}
 body:not(.tutorial) #bottom_content {
   height: 100%;
   border-radius: 20px;

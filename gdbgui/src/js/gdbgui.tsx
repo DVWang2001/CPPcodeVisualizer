@@ -147,7 +147,7 @@ class Gdbgui extends React.PureComponent {
     );
 
     // @ts-expect-error ts-migrate(2304) FIXME: Cannot find name 'Split'.
-    Split(["#middle", "#bottom"], {
+    const rows_split_obj = Split(["#middle", "#bottom"], {
       gutterSize: 8,
       cursor: "row-resize",
       direction: "vertical", // vertical makes a top and bottom pane, and a divider running horizontally
@@ -155,6 +155,7 @@ class Gdbgui extends React.PureComponent {
     });
 
     store.set("middle_panes_split_obj", middle_panes_split_obj);
+    store.set("rows_split_obj", rows_split_obj);
 
     // Fetch the latest version only if using in normal mode. If debugging, we tend to
     // refresh quite a bit, which might make too many requests to github and cause them

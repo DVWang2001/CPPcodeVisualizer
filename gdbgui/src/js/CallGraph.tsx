@@ -3,7 +3,8 @@ import { store } from "statorgfc";
 import type { CallNode, CallEdge } from "./callTree";
 import { CALL_TREE_MAX_DEPTH } from "./callTree";
 import { layoutTree, Placed, NODE_W, NODE_H } from "./callGraphLayout";
-import { cameraTransform, ViewMode } from "./cameraTransform";
+import { cameraTransform, applyView, clampView, DEFAULT_VIEW, GraphView, MIN_ZOOM, MAX_ZOOM, ViewMode } from "./cameraTransform";
+import { CallGraphLayout, callviewTokens, requestRemember } from "./lessonLayout";
 import { stageHeight, STAGE_MAX_H } from "./callGraphStage";
 import { resolveGuideSegments } from "./guideText";
 import { highlightStyle } from "./highlightColors";
@@ -27,6 +28,9 @@ type CallGraphState = {
     expressions: any[];
     hoverKey: string | null;
     viewMode: ViewMode;
+    views: Record<ViewMode, GraphView>;
+    dragging: boolean;
+    lesson_layout?: any;
     stageSize: { w: number; h: number };
     stageH: number;
     hasMeasured: boolean;
@@ -74,12 +78,61 @@ class CallGraph extends React.Component<{}, CallGraphState> {
         // very first paint jumps straight to the correct transform.
         this.state = {
             call_graph_updated: 0, locals: [], paused_on_frame: null, expressions: [], hoverKey: null,
-            viewMode: "global", stageSize: { w: 0, h: 360 }, stageH: STAGE_MAX_H,
+            viewMode: "global", views: { global: DEFAULT_VIEW, local: DEFAULT_VIEW }, dragging: false, stageSize: { w: 0, h: 360 }, stageH: STAGE_MAX_H,
             hasMeasured: false, activeH: NODE_H, risingTokens: [],
         };
         // @ts-expect-error statorgfc augmentation
-        store.connectComponentState(this, ["call_graph_updated", "locals", "paused_on_frame", "expressions"]);
+        store.connectComponentState(this, ["call_graph_updated", "locals", "paused_on_frame", "expressions", "lesson_layout"]);
     }
+
+    private appliedLayout: CallGraphLayout | undefined = undefined;
+    /** 教案存的視角換了（載入教案、按記憶）就套用；沒有存過的教案回到預設。 */
+    private applySavedView() {
+        const saved: CallGraphLayout | undefined = this.state.lesson_layout?.callgraph;
+        if (saved === this.appliedLayout) return;
+        this.appliedLayout = saved;
+        this.setState({
+            viewMode: saved ? saved.mode : "global",
+            views: { global: clampView(saved?.global), local: clampView(saved?.local) },
+        });
+    }
+
+    private setView(change: Partial<GraphView>) {
+        this.setState(s => ({ views: { ...s.views, [s.viewMode]: clampView({ ...s.views[s.viewMode], ...change }) } }));
+    }
+
+    // 拖曳舞台移動焦點。位移超過 4px 才算拖曳，否則放開時照舊是點節點跳行。
+    private drag: { x: number; y: number; view: GraphView; moved: boolean } | null = null;
+    private suppressClick = false;
+
+    private onStageDown = (e: React.MouseEvent) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        this.suppressClick = false;
+        this.drag = { x: e.clientX, y: e.clientY, view: this.state.views[this.state.viewMode], moved: false };
+        window.addEventListener("mousemove", this.onDragMove);
+        window.addEventListener("mouseup", this.endDrag);
+    };
+
+    private onDragMove = (e: MouseEvent) => {
+        const d = this.drag;
+        if (!d) return;
+        const px = e.clientX - d.x, py = e.clientY - d.y;
+        if (!d.moved && Math.abs(px) + Math.abs(py) <= 4) return;
+        if (!d.moved) { d.moved = true; this.setState({ dragging: true }); }
+        const { w, h } = this.state.stageSize;
+        this.setView({ dx: d.view.dx + px / ((w || 1) * d.view.zoom), dy: d.view.dy + py / ((h || 1) * d.view.zoom) });
+    };
+
+    private endDrag = () => {
+        window.removeEventListener("mousemove", this.onDragMove);
+        window.removeEventListener("mouseup", this.endDrag);
+        if (this.drag?.moved) {
+            this.suppressClick = true;
+            if (this._mounted) this.setState({ dragging: false });
+        }
+        this.drag = null;
+    };
 
     componentDidMount() {
         this._mounted = true;
@@ -96,6 +149,7 @@ class CallGraph extends React.Component<{}, CallGraphState> {
             if (panels) this.sidebarRO.observe(panels);
         }
         this.fitStageHeight();
+        this.applySavedView();
     }
 
     private sidebarRO: any = null;
@@ -113,6 +167,7 @@ class CallGraph extends React.Component<{}, CallGraphState> {
         this._mounted = false;
         window.removeEventListener("resize", this.measureStage);
         this.sidebarRO?.disconnect();
+        this.endDrag();
         this.riseTimers.forEach(t => { cancelAnimationFrame(t.raf); clearTimeout(t.timeout); });
         this.riseTimers.clear();
     }
@@ -121,6 +176,7 @@ class CallGraph extends React.Component<{}, CallGraphState> {
         this.measureStage();
         this.fitStageHeight();
         this.spawnRisingTokens();
+        this.applySavedView();
     }
 
     // Dedup rising tokens per SNAPSHOT (via the call_graph_updated timestamp),
@@ -349,14 +405,16 @@ class CallGraph extends React.Component<{}, CallGraphState> {
 
         const { viewMode, stageSize } = this.state;
         const showGhost = usingGhost && viewMode === "global";
-        const camera = cameraTransform(
+        const view = this.state.views[viewMode];
+        const camera = applyView(cameraTransform(
             viewMode, liveW, liveH, stageSize.w, stageSize.h,
             activeNode ? { x: activeNode.x, y: activeNode.y, w: NODE_W, h: Math.max(NODE_H, this.state.activeH) } : null
-        );
+        ), view, stageSize.w, stageSize.h);
+        const tutorial = !!(window as any).initial_data?.tutorial;
 
         return (
             <div style={{ width: "100%", padding: "6px" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "4px 10px", marginBottom: "4px" }}>
                     <div data-testid="cg-legend" style={{ display: "flex", gap: "10px", fontSize: "0.78em", color: "var(--ink-soft)" }}>
                         {LEGEND.map(l => (
                             <span key={l.word} style={{ whiteSpace: "nowrap" }}>
@@ -367,6 +425,28 @@ class CallGraph extends React.Component<{}, CallGraphState> {
                                 {l.word}
                             </span>
                         ))}
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: "6px", marginLeft: "auto", fontSize: "0.78em", color: "var(--ink-soft)" }}>
+                        <label style={{ display: "flex", alignItems: "center", gap: "4px", margin: 0, fontWeight: 400, whiteSpace: "nowrap" }}
+                            title="調整視角大小；在圖上按住滑鼠拖曳可以移動焦點">
+                            大小
+                            <input
+                                type="range" data-testid="cg-zoom" aria-label="視角大小"
+                                min={MIN_ZOOM * 100} max={MAX_ZOOM * 100} step={10}
+                                value={Math.round(view.zoom * 100)}
+                                onChange={e => this.setView({ zoom: Number(e.target.value) / 100 })}
+                                style={{ width: "90px", margin: 0 }}
+                            />
+                            <span style={{ width: "36px", textAlign: "right" }}>{Math.round(view.zoom * 100)}%</span>
+                        </label>
+                        <button type="button" className="btn btn-default btn-sm" data-testid="cg-reset"
+                            title="視角大小與焦點回到預設"
+                            onClick={() => this.setView(DEFAULT_VIEW)}>重設</button>
+                        {!tutorial && (
+                            <button type="button" className="btn btn-default btn-sm" data-testid="cg-remember"
+                                title="把全局、局部各自的大小與焦點寫進 //@ @layout 註解（再按「存到我的帳號」才會存檔）"
+                                onClick={() => requestRemember("呼叫歷史圖的視角", callviewTokens({ mode: viewMode, ...this.state.views }))}>記憶</button>
+                        )}
                     </div>
                     <div className="btn-group" role="group">
                         <button
@@ -383,7 +463,13 @@ class CallGraph extends React.Component<{}, CallGraphState> {
                 </div>
                 <div
                     ref={this.stageRef}
+                    data-testid="cg-stage"
+                    onMouseDown={this.onStageDown}
+                    onClickCapture={e => {
+                        if (this.suppressClick) { this.suppressClick = false; e.stopPropagation(); }
+                    }}
                     style={{
+                        cursor: this.state.dragging ? "grabbing" : "grab",
                         width: "100%", height: `${this.state.stageH}px`, overflow: "hidden",
                         border: "1px solid var(--line)", borderRadius: "10px",
                         background: "var(--paper)", position: "relative",
@@ -398,7 +484,7 @@ class CallGraph extends React.Component<{}, CallGraphState> {
                         // animating from that guess to the real measurement would look
                         // like an unwanted pop/zoom. Only animate once a real measurement
                         // has landed.
-                        transition: this.state.hasMeasured ? "transform 0.6s cubic-bezier(0.33,0,0.2,1)" : "none",
+                        transition: this.state.hasMeasured && !this.state.dragging ? "transform 0.6s cubic-bezier(0.33,0,0.2,1)" : "none",
                     }}>
                         <svg width={liveW} height={liveH} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
                             <defs>

@@ -7,7 +7,7 @@ import CallGraph from "../CallGraph";
 beforeAll(() => {
   // @ts-expect-error statorgfc's old declarations omit initialize.
   store.initialize(
-    { call_graph_updated: 0, locals: [], paused_on_frame: null, expressions: [] },
+    { call_graph_updated: 0, locals: [], paused_on_frame: null, expressions: [], lesson_layout: undefined },
     { immutable: false, debounce_ms: 0 }
   );
 });
@@ -118,6 +118,50 @@ describe("CallGraph — text on the current box", () => {
       ) as HTMLElement).dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     expect(box(host)).toBe("f(n=2)現在・第 2 層");
+  });
+});
+
+describe("CallGraph — adjustable view", () => {
+  const nodes = [node(1, null), node(2, 1)];
+  const q = (host: HTMLElement, id: string) => host.querySelector(`[data-testid="${id}"]`) as HTMLElement;
+  const zoomOf = (host: HTMLElement) => (q(host, "cg-zoom") as HTMLInputElement).value;
+  const mouse = (el: EventTarget, type: string, x: number, y: number) =>
+    act(() => { el.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX: x, clientY: y })); });
+  const click = (el: HTMLElement) => act(() => { el.dispatchEvent(new MouseEvent("click", { bubbles: true })); });
+  afterEach(() => { act(() => { store.set("lesson_layout", undefined); }); });
+
+  test("a saved view is applied, and 重設 returns the current mode to the default", () => {
+    const host = mount({ path: [1, 2], active: 2, nodes });
+    expect(zoomOf(host)).toBe("100");
+    act(() => {
+      store.set("lesson_layout", { callgraph: { mode: "local", global: { zoom: 1, dx: 0, dy: 0 }, local: { zoom: 2, dx: 0, dy: 0 } } });
+    });
+    expect(zoomOf(host)).toBe("200");
+    click(q(host, "cg-reset"));
+    expect(zoomOf(host)).toBe("100");
+  });
+
+  test("dragging moves the focus without triggering the node click; 記憶 stores it", () => {
+    const nav = jest.fn();
+    (window as any).gdbgui_navigate_to_error = nav;
+    const host = mount({ path: [1, 2], active: 2, nodes });
+    const box = host.querySelector('[data-invid="2"]') as HTMLElement;
+    mouse(box, "mousedown", 0, 0);
+    mouse(window, "mousemove", 30, 0);
+    mouse(window, "mouseup", 30, 0);
+    click(box);
+    expect(nav).not.toHaveBeenCalled();
+    mouse(box, "mousedown", 0, 0);
+    mouse(window, "mouseup", 0, 0);
+    click(box);
+    expect(nav).toHaveBeenCalledTimes(1);
+    const seen = jest.fn();
+    const listen = (e: Event) => seen((e as CustomEvent).detail.tokens.callview);
+    window.addEventListener("gdbgui-layout-remember", listen);
+    click(q(host, "cg-remember"));
+    window.removeEventListener("gdbgui-layout-remember", listen);
+    expect(seen.mock.calls[0][0]).toMatch(/^global=100,[1-9]/);
+    delete (window as any).gdbgui_navigate_to_error;
   });
 });
 

@@ -34,6 +34,8 @@ import QuizAuthoringDialog from "./QuizAuthoringDialog";
 import LessonSaveDialog from "./LessonSaveDialog";
 import AutosavePromptDialog from "./AutosavePromptDialog";
 import ToolbarHost from "./ToolbarHost";
+import { firstStopLine, REMEMBER_EVENT, syncLessonLayout, writeLayoutTokens } from "./lessonLayout";
+import LayoutMenu from "./LayoutMenu";
 import LiveQuizPanel from "./LiveQuizPanel";
 import { resolveContainerAutoOpenSuppression } from "./containerAutoOpenGate";
 import { cloneQuiz, QuizSpec, validateQuiz } from "./quizSchema";
@@ -280,12 +282,14 @@ class SourceCode extends React.Component<{}, State> {
     (global_variable as any).__bug = bug;
     // 右側欄（教學頁預告 layout 會開的面板）要立刻重畫，不必等到下一次 Enter／Restart。
     window.dispatchEvent(new CustomEvent("gdbgui-layout-updated"));
+    syncLessonLayout(layout);
   };
 
   componentDidMount() {
     // 側欄的即時課堂掛載點是兄弟元件畫出來的，掛載順序不保證。第一次 render 時
     // 它可能還不存在，portal 會被略過；排一次重畫把面板補上去。
     setTimeout(() => this.forceUpdate(), 0);
+    window.addEventListener(REMEMBER_EVENT, this._onRememberLayout);
 
     // @tts 裡的 [anim] 標記播到時，VisualizerHelper 呼叫這裡把延後的 pop:/pull:
     // 一次觸發（見 applyLayout 怎麼判斷要不要延後）。gdbgui_flush_pending_anim
@@ -391,9 +395,43 @@ class SourceCode extends React.Component<{}, State> {
 
   componentWillUnmount() {
     window.removeEventListener("beforeunload", this.saveAutosave);
+    window.removeEventListener(REMEMBER_EVENT, this._onRememberLayout);
     if (this._autosaveTimer) clearTimeout(this._autosaveTimer);
     this.closeLinePanel();
   }
+
+  /** 按了「記住布局」或呼叫歷史圖的「記憶」：把設定寫進 //@ @layout 註解。 */
+  _onRememberLayout = (e: Event) => {
+    const { what, tokens } = (e as CustomEvent).detail;
+    const say = (text: string, ok: boolean) => this.setState({ lessonSaveNotice: { text, ok } } as any);
+    if (this.liveQuizVersionLock) return say("課堂進行中不能修改教案。", false);
+    if (this.isReadOnlyLesson()) return say("這是別人的教案，請先「存到我的帳號」複製一份，再記住布局。", false);
+    const model = this.editorInstance?.getModel?.();
+    if (!model || !this.monaco) return say("編輯器還沒準備好，請稍後再試。", false);
+    const lines: string[] = model.getLinesContent();
+    const breakpoints = ((store.get("breakpoints") as any[]) || [])
+      .filter(b => b.enabled !== "n" && !b.is_child_breakpoint)
+      .map(b => Number(b.line));
+    const firstStop = firstStopLine(lines, breakpoints);
+    if (firstStop === null) return say("找不到 main，不知道註解要寫在哪一行。", false);
+    this.closeLinePanel();
+    const changed = writeLayoutTokens(lines, tokens, firstStop);
+    const numbers = Object.keys(changed).map(Number);
+    // 跟 saveLinePanel 一樣改 model：執行模式的編輯器是唯讀的，executeEdits 不會生效。
+    model.pushStackElement();
+    model.pushEditOperations(
+      [],
+      numbers.map(n => ({ range: new this.monaco.Range(n, 1, n, lines[n - 1].length + 1), text: changed[n] })),
+      () => null
+    );
+    model.pushStackElement();
+    say(
+      numbers.length
+        ? `已把${what}寫進第 ${numbers.join("、")} 行的 @layout 註解。再按「存到我的帳號」存檔，學生打開這份教案就會看到。`
+        : `註解裡已經是${what}，沒有需要改的地方。`,
+      true
+    );
+  };
 
   saveAutosave = () => {
     // 教學頁不碰 gdbgui_autosave：否則學習者在教學頁亂改的內容會在 /edit 變成草稿提示。
@@ -1078,10 +1116,14 @@ class SourceCode extends React.Component<{}, State> {
     const d = p.draft;
     const model = this.editorInstance.getModel();
     const oldLine = model.getLineContent(p.lineNum);
+    // 面板只編輯這五種指令；同一行其他的（graph:、pair:、rows:、callview:…）原樣留著。
+    const otherTokens = parseLineAnnotation(oldLine).layout.split(/\s+/)
+      .filter(t => t && !/^(sidebar|open|close|maze|bst):/.test(t));
     const annotation = {
       guide: d.guide || "",
       tts: this._buildTts(d.ttsSpeed, d.ttsContinue, d.ttsText),
-      layout: this._buildLayout(d.layoutSidebar, d.layoutOpen, d.layoutClose, d.layoutMaze, d.layoutBst),
+      layout: [this._buildLayout(d.layoutSidebar, d.layoutOpen, d.layoutClose, d.layoutMaze, d.layoutBst), ...otherTokens]
+        .filter(Boolean).join(" "),
       // the simple/advanced panel does not edit @bug; keep whatever the line already carries
       bug: parseLineAnnotation(oldLine).bug || "",
     };
@@ -2209,6 +2251,7 @@ class SourceCode extends React.Component<{}, State> {
                   title="把目前的程式碼與斷點存成你帳號底下的一篇教案">
                   <span className="glyphicon glyphicon-floppy-save" />存到我的帳號
                 </button>
+                <LayoutMenu disabled={this.liveQuizVersionLock} />
                 {this.currentLessonId !== null && this.currentLessonIsMine && (
                   <button
                     onClick={this.openLessonHistory}

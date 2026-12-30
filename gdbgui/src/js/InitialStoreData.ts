@@ -52,6 +52,8 @@ const initial_store_data = {
   monaco_line_height: 21, // Monaco 實際算出的 line height（px），mount 後由 SourceCode.tsx 回寫
   monaco_content_height: 400, // Monaco 編輯器可視高度（px），mount 後由 SourceCode.tsx 回寫
   edit_mode: true, // 編輯模式：顯示 Guide/TTS 輸入欄；按下 Run 自動切為 false
+  lesson_layout: undefined, // 從 //@ @layout 讀出來、整份教案共用的布局與呼叫歷史圖視角，見 lessonLayout.ts
+  caption_hidden: false, // 執行時收起底部的字幕黑框（「布局」選單），見 lessonLayout.ts
   sidebar_forced: undefined, // 這次執行中被 //@ @layout open: 點名的面板 {key: true}；每次重新執行清空，見 sidebarSelection.ts
   sidebar_selection: undefined, // 右側欄勾選的面板 {key: boolean}；undefined = 舊行為（全部可見），見 sidebarSelection.ts
 
@@ -129,6 +131,7 @@ const initial_store_data = {
 
   show_filesystem: false,
   middle_panes_split_obj: {},
+  rows_split_obj: {},
   tts_subtitle: null,
   tts_focus_var: null as string | null,
   condition_overlay: null as any,

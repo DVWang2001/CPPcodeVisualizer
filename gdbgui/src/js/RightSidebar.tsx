@@ -30,6 +30,7 @@ const DEFAULT_ON_PANELS = ["line_after"];
 import { layoutSidebar, dragDivider } from "./sidebarLayout";
 import { layoutOpenedPanels } from "./sidebarSelection";
 import { global_variable } from "./global_variable";
+import { registerHeightsCapture } from "./lessonLayout";
 import type { SidebarPanel, SidebarSizing } from "./sidebarLayout";
 
 // Global registry so applyLayout() can open/close collapsers by id
@@ -207,8 +208,8 @@ class RightSidebar extends React.Component<any, any> {
 
   constructor(props: any) {
     super(props);
-    this.state = { total_px: 0, weights: {}, open_map: {}, fixed_px: {} };
-    (store as any).connectComponentState(this, ["edit_mode", "sidebar_selection", "sidebar_forced", "monaco_line_height", "runtime_error"]);
+    this.state = { total_px: 0, weights: {}, open_map: {}, fixed: {}, base_px: 1 };
+    (store as any).connectComponentState(this, ["edit_mode", "sidebar_selection", "sidebar_forced", "monaco_line_height", "runtime_error", "lesson_layout"]);
     this.measure = this.measure.bind(this);
   }
 
@@ -225,15 +226,24 @@ class RightSidebar extends React.Component<any, any> {
   componentDidMount() {
     window.addEventListener("gdbgui-layout-updated", this.onLayoutUpdated);
     this.onLayoutUpdated();
+    this.applySavedHeights();
+    registerHeightsCapture(() => {
+      if (this.state.sidebar_selection) return this.state.weights;
+      const percent: Record<string, number> = {};
+      Object.keys(this.state.fixed).forEach(k => { percent[k] = this.state.fixed[k] * 100; });
+      return percent;
+    });
     this.measure();
     if ((window as any).ResizeObserver && this._collapsers_node) {
       this._resize_observer = new (window as any).ResizeObserver(this.measure);
       this._resize_observer.observe(this._collapsers_node);
+      if (this._collapsers_node.parentElement) this._resize_observer.observe(this._collapsers_node.parentElement);
     }
     window.addEventListener("resize", this.measure);
   }
 
   componentWillUnmount() {
+    registerHeightsCapture(null);
     window.removeEventListener("gdbgui-layout-updated", this.onLayoutUpdated);
     this._resize_observer?.disconnect();
     window.removeEventListener("resize", this.measure);
@@ -242,6 +252,20 @@ class RightSidebar extends React.Component<any, any> {
   measure() {
     const h = this._collapsers_node ? this._collapsers_node.clientHeight : 0;
     if (h !== this.state.total_px) this.setState({ total_px: h });
+    // 固定高度存的是佔整欄的比例，換一個螢幕也合用；量不到欄高時以 1 為底，等於直接存像素。
+    const base = this._collapsers_node?.parentElement?.clientHeight || 1;
+    if (base !== this.state.base_px) this.setState({ base_px: base });
+  }
+
+  _applied_heights: Record<string, number> | undefined = undefined;
+  /** @layout heights: 換了就套用；沒變時是同一個物件，不會動到使用者正在拖的高度。 */
+  applySavedHeights() {
+    const saved: Record<string, number> | undefined = this.state.lesson_layout?.heights;
+    if (saved === this._applied_heights) return;
+    this._applied_heights = saved;
+    const fixed: Record<string, number> = {};
+    Object.keys(saved || {}).forEach(k => { fixed[k] = saved![k] / 100; });
+    this.setState({ weights: { ...(saved || {}) }, fixed });
   }
 
   /** 所有面板定義；gdb mi 輸出只在 debug 模式出現。 */
@@ -323,7 +347,7 @@ class RightSidebar extends React.Component<any, any> {
   onDividerDrag = (key: string, dy: number) => {
     if (this._legacy_drag && this._legacy_drag.key === key) {
       const h = Math.max(this.sizing().min_open_px, this._legacy_drag.start + dy);
-      this.setState((prev: any) => ({ fixed_px: { ...prev.fixed_px, [key]: h } }));
+      this.setState((prev: any) => ({ fixed: { ...prev.fixed, [key]: h / prev.base_px } }));
       return;
     }
     if (!this._drag_base || !this._drag_sizing) return;
@@ -378,7 +402,9 @@ class RightSidebar extends React.Component<any, any> {
             const open = this.isOpen(d);
             const height_px = layout
               ? (open && !dropped ? layout.heights[d.key] : undefined)
-              : (legacy && open ? this.state.fixed_px[d.key] : undefined);
+              : (legacy && open && this.state.fixed[d.key] != null
+                ? Math.max(this.sizing().min_open_px, Math.round(this.state.fixed[d.key] * this.state.base_px))
+                : undefined);
             return (
               <Collapser
                 key={d.key}
@@ -410,6 +436,7 @@ class RightSidebar extends React.Component<any, any> {
   componentDidUpdate() {
     // 面板數或收合狀態變了，欄高可能要重量。
     this.measure();
+    this.applySavedHeights();
   }
 }
 export default RightSidebar;
