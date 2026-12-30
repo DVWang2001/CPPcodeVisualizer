@@ -4,6 +4,7 @@ import type { CallNode, CallEdge } from "./callTree";
 import { CALL_TREE_MAX_DEPTH } from "./callTree";
 import { layoutTree, Placed, NODE_W, NODE_H } from "./callGraphLayout";
 import { cameraTransform, ViewMode } from "./cameraTransform";
+import { stageHeight, STAGE_MAX_H } from "./callGraphStage";
 import { resolveGuideSegments } from "./guideText";
 import { highlightStyle } from "./highlightColors";
 
@@ -29,6 +30,7 @@ type CallGraphState = {
     stageSize: { w: number; h: number };
     stageH: number;
     hasMeasured: boolean;
+    activeH: number;
     risingTokens: RisingToken[];
 };
 
@@ -43,9 +45,6 @@ const LEGEND: { word: string; style: React.CSSProperties }[] = [
 ];
 
 const RISE_DURATION_MS = 700;
-// 舞台高度在這兩值之間動態調整：側欄剩多少空間就給多少，但不低於 MIN、不高於 MAX。
-const STAGE_MIN_H = 170;
-const STAGE_MAX_H = 360;
 
 function prefersReducedMotion(): boolean {
     return typeof window !== "undefined" && typeof window.matchMedia === "function"
@@ -55,6 +54,7 @@ function prefersReducedMotion(): boolean {
 
 class CallGraph extends React.Component<{}, CallGraphState> {
     stageRef = React.createRef<HTMLDivElement>();
+    activeRef = React.createRef<HTMLDivElement>();
     private _mounted = false;
     private riseTimers = new Map<number, { raf: number; timeout: any }>();
     // Positions from the most recent render (post-ghost-override), cached so
@@ -75,7 +75,7 @@ class CallGraph extends React.Component<{}, CallGraphState> {
         this.state = {
             call_graph_updated: 0, locals: [], paused_on_frame: null, expressions: [], hoverKey: null,
             viewMode: "global", stageSize: { w: 0, h: 360 }, stageH: STAGE_MAX_H,
-            hasMeasured: false, risingTokens: [],
+            hasMeasured: false, activeH: NODE_H, risingTokens: [],
         };
         // @ts-expect-error statorgfc augmentation
         store.connectComponentState(this, ["call_graph_updated", "locals", "paused_on_frame", "expressions"]);
@@ -100,16 +100,12 @@ class CallGraph extends React.Component<{}, CallGraphState> {
 
     private sidebarRO: any = null;
 
-    /** 舞台高度 = 側欄可視高度 − 側欄裡除了舞台以外的所有內容高度，夾在 MIN~MAX。
-     *  這個值跟目前舞台高度無關（舞台自己的高度先扣掉再算），所以不會自己跟自己震盪。 */
+    /** 舞台高度跟著側欄剩下的空間走，算法見 callGraphStage.ts。 */
     fitStageHeight = () => {
         const stage = this.stageRef.current;
         if (!stage || !this._mounted) return;
-        const scroller = stage.closest(".right-sidebar-content") as HTMLElement | null;
-        if (!scroller) return;
-        const others = scroller.scrollHeight - stage.offsetHeight;
-        const free = scroller.clientHeight - others;
-        const h = Math.round(Math.max(STAGE_MIN_H, Math.min(STAGE_MAX_H, free)));
+        const h = stageHeight(stage);
+        if (h === null) return;
         if (Math.abs(h - this.state.stageH) >= 2) this.setState({ stageH: h });
     };
 
@@ -183,6 +179,9 @@ class CallGraph extends React.Component<{}, CallGraphState> {
     measureStage = () => {
         const el = this.stageRef.current;
         if (!el || !this._mounted) return;
+        // The active box grows with its @guide text; local mode needs its real height to show all of it.
+        const boxH = this.activeRef.current ? this.activeRef.current.offsetHeight : 0;
+        if (boxH > 0 && boxH !== this.state.activeH) this.setState({ activeH: boxH });
         const w = el.clientWidth, h = el.clientHeight;
         if (w !== this.state.stageSize.w || h !== this.state.stageSize.h || !this.state.hasMeasured) {
             this.setState({ stageSize: { w, h }, hasMeasured: true });
@@ -203,13 +202,13 @@ class CallGraph extends React.Component<{}, CallGraphState> {
     }
 
     // Resolve the text + optional color override for one node.
-    private resolveLabel(node: CallNode, isActive: boolean): { lines: string[]; color: string | null; ret: string | null } {
+    private resolveLabel(node: CallNode, isActive: boolean, showLine: boolean): { lines: string[]; color: string | null; ret: string | null } {
         const gv = (window as any).gdbgui_global_variable || {};
         const argsStr = (node.args || [])
             .map((a: any) => `${a.name}=${this.expand(node.func, a.name, a.value)}`)
             .join(", ");
         let lines = [`${node.func}(${argsStr})`];
-        if (node.line) lines.push(`L${node.line}`);
+        if (showLine && node.line) lines.push(`L${node.line}`);
         let color: string | null = null;
 
         // Teacher-authored custom labels for the active frame's current line.
@@ -352,7 +351,7 @@ class CallGraph extends React.Component<{}, CallGraphState> {
         const showGhost = usingGhost && viewMode === "global";
         const camera = cameraTransform(
             viewMode, liveW, liveH, stageSize.w, stageSize.h,
-            activeNode ? { x: activeNode.x, y: activeNode.y, w: NODE_W, h: NODE_H } : null
+            activeNode ? { x: activeNode.x, y: activeNode.y, w: NODE_W, h: Math.max(NODE_H, this.state.activeH) } : null
         );
 
         return (
@@ -503,7 +502,7 @@ class CallGraph extends React.Component<{}, CallGraphState> {
                             // running below it. Mode-independent: local mode's onPath (direct children)
                             // is only a highlight and never means "waiting".
                             const isWaiting = activeSet.has(node.invId) && !isCurrent;
-                            const { lines, color } = this.resolveLabel(node, isCurrent);
+                            const { lines, color } = this.resolveLabel(node, isCurrent, viewMode === "global");
                             const stateWord = isCurrent ? "現在" : isWaiting ? "等下一層" : null;
                             const k = argKey(node);
                             const twins = (keyCounts.get(k) || 0) > 1;
@@ -530,6 +529,7 @@ class CallGraph extends React.Component<{}, CallGraphState> {
                             return (
                                 <div
                                     key={node.invId}
+                                    ref={isCurrent ? this.activeRef : undefined}
                                     title={lines.join("\n")}
                                     data-invid={node.invId}
                                     data-state={isCurrent ? "current" : onPath ? "active" : node.returned ? "returned" : "live"}
@@ -563,7 +563,10 @@ class CallGraph extends React.Component<{}, CallGraphState> {
                                         }}>{l}</span>
                                     ))}
                                     {stateWord && (
-                                        <span data-role="state" style={{ fontSize: "0.82em", whiteSpace: "nowrap" }}>{stateWord}</span>
+                                        <span style={{ fontSize: "0.82em", whiteSpace: "nowrap" }}>
+                                            <span data-role="state">{stateWord}</span>
+                                            {isCurrent && recDepth > 1 && `・第 ${recDepth} 層`}
+                                        </span>
                                     )}
                                     {!stateWord && node.returned && (
                                         <span data-role="state" style={{ color: "var(--ok)", fontWeight: 700, fontSize: "0.9em", whiteSpace: "nowrap" }}>
@@ -577,11 +580,6 @@ class CallGraph extends React.Component<{}, CallGraphState> {
                                             borderRadius: 8, padding: "0 5px", lineHeight: "15px",
                                         }}>
                                             ×{keyCounts.get(k)}
-                                        </span>
-                                    )}
-                                    {isCurrent && recDepth > 1 && (
-                                        <span style={{ fontSize: "0.78em", color: "var(--ink)" }}>
-                                            第 {recDepth} 層
                                         </span>
                                     )}
                                     {isCurrent && viewMode === "local" && opRaw && (

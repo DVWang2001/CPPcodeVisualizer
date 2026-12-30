@@ -21,9 +21,13 @@ export interface CameraResult {
     sc: number;
 }
 
-// Active node stays ~88px from the top of the stage in local mode (matches
-// the validated mockup); global mode pads 10px from the top when fitting.
-const LOCAL_TOP_OFFSET = 88;
+// Local mode shows the whole active box, enlarged to fill the stage but never
+// more than LOCAL_MAX_SCALE, and keeps LOCAL_CONTEXT px (tree coordinates) above
+// and below it so the caller and the callee stay partly in view.
+const LOCAL_MAX_SCALE = 1.8;
+const LOCAL_CONTEXT = 44;
+const LOCAL_SIDE_MARGIN = 0.92;
+// Global mode pads 10px from the top when fitting.
 const GLOBAL_TOP_PAD = 10;
 const GLOBAL_FIT_MARGIN = 0.92;
 
@@ -36,9 +40,13 @@ export function cameraTransform(
     activeNode: CameraBox | null
 ): CameraResult {
     if (mode === "local" && activeNode) {
-        const sc = 1;
-        const tx = vw / 2 - (activeNode.x + activeNode.w / 2);
-        const ty = LOCAL_TOP_OFFSET - activeNode.y;
+        const sc = Math.min(
+            LOCAL_MAX_SCALE,
+            vh / (activeNode.h + 2 * LOCAL_CONTEXT),
+            (vw * LOCAL_SIDE_MARGIN) / activeNode.w
+        );
+        const tx = vw / 2 - (activeNode.x + activeNode.w / 2) * sc;
+        const ty = vh / 2 - (activeNode.y + activeNode.h / 2) * sc;
         return { tx, ty, sc };
     }
     // Global mode (and local mode with no active node yet): fit the whole

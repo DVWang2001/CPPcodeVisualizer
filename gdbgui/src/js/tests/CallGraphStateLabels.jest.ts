@@ -105,6 +105,22 @@ describe("CallGraph state labels", () => {
   });
 });
 
+describe("CallGraph — text on the current box", () => {
+  const nodes = [node(1, null), node(2, 1)];
+  const box = (host: HTMLElement) => host.querySelector('[data-invid="2"]')!.textContent!;
+
+  test("the depth shares one line with 現在; local mode drops the line number", () => {
+    const host = mount({ path: [1, 2], active: 2, nodes });
+    expect(box(host)).toBe("f(n=2)L5現在・第 2 層");
+    act(() => {
+      (Array.from(host.querySelectorAll("button")).find(
+        b => b.textContent === "局部"
+      ) as HTMLElement).dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    expect(box(host)).toBe("f(n=2)現在・第 2 層");
+  });
+});
+
 describe("CallGraph — a call stack too deep to draw", () => {
   test("says how deep the stack is instead of drawing it (Threads sets __call_graph_too_deep)", () => {
     const gv = (window as any).gdbgui_global_variable;

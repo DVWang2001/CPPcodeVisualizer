@@ -15,14 +15,23 @@ test("global mode ignores an active node (whole tree still fits)", () => {
     expect(withActive).toEqual(withoutActive);
 });
 
-test("local mode centers the active node near the top, scale 1", () => {
+test("local mode enlarges the active node and centers it, up to 1.8x", () => {
     const r = cameraTransform("local", 300, 200, 600, 400, { x: 100, y: 80, w: 150, h: 50 });
-    expect(r.sc).toBe(1);
-    // tx = vw/2 - (cx + NW/2) = 300 - (100+75) = 125
-    expect(r.tx).toBeCloseTo(125, 5);
-    // ty = 88 - cy = 8
-    expect(r.ty).toBeCloseTo(8, 5);
+    expect(r.sc).toBe(1.8);
+    // the box center (175, 105) lands on the stage center (300, 200)
+    expect(175 * r.sc + r.tx).toBeCloseTo(300, 5);
+    expect(105 * r.sc + r.ty).toBeCloseTo(200, 5);
 });
+
+test.each([[710, 170, 103], [710, 170, 220], [710, 300, 90], [150, 400, 60]])(
+    "local mode never cuts the active box (stage %ix%i, box height %i)", (vw, vh, h) => {
+        const box = { x: 500, y: 300, w: 150, h };
+        const r = cameraTransform("local", 900, 700, vw, vh, box);
+        expect(box.y * r.sc + r.ty).toBeGreaterThanOrEqual(0);
+        expect((box.y + h) * r.sc + r.ty).toBeLessThanOrEqual(vh);
+        expect(box.x * r.sc + r.tx).toBeGreaterThanOrEqual(0);
+        expect((box.x + box.w) * r.sc + r.tx).toBeLessThanOrEqual(vw);
+    });
 
 test("local mode with no active node falls back to global fit", () => {
     const r = cameraTransform("local", 300, 200, 600, 400, null);
