@@ -3,6 +3,7 @@ import os
 import socket
 import webbrowser
 
+from . import live_quiz
 from .constants import DEFAULT_HOST, DEFAULT_PORT, colorize
 
 logger = logging.getLogger(__name__)
@@ -91,6 +92,7 @@ def run_server(
             print(colorize(f"View gdbgui at {protocol}{url[0]}:{url[1]}"))
         
 
+        live_quiz.start_idle_sweeper()
         print("exit gdbgui by pressing CTRL+C")
         try:
             socketio.run(

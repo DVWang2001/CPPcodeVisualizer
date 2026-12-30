@@ -35,6 +35,8 @@ type Handlers = {
   onConnection: (connected: boolean) => void;
   /** 伺服器拒絕了老師連線（場次已被伺服器結束、登入失效…）。一般斷線與傳輸層錯誤不會觸發。 */
   onRefused?: () => void;
+  /** 課堂太久沒有動靜，伺服器請老師端自己收場（統計在這個分頁裡，由這裡上傳才不會遺失）。 */
+  onIdleEnd?: () => void;
 };
 
 function csrfToken(): string {
@@ -358,6 +360,10 @@ export const endLiveSession = async (sessionId: number): Promise<LiveQuizSession
   return { ...result, aggregatesSaved };
 };
 
+/** 老師在 IDE 裡的操作也算課堂動靜；一分鐘最多報一次。 */
+const ACTIVITY_INTERVAL_MS = 60 * 1000;
+const ACTIVITY_EVENTS = ["pointerdown", "keydown", "gdbgui-line-after"];
+
 export function connectTeacherQuizSocket(sessionId: number, callbacks: Handlers): () => void {
   handlers = callbacks;
   const current: any = (io as any).connect("/lesson_quiz", {
@@ -385,7 +391,17 @@ export function connectTeacherQuizSocket(sessionId: number, callbacks: Handlers)
   current.on("relay:student-answer", live(onStudentAnswer));
   current.on("relay:presence", live(onPresence));
   current.on("relay:roster", live(onRoster));
+  current.on("relay:idle-end", live(() => { if (callbacks.onIdleEnd) callbacks.onIdleEnd(); }));
+  let lastActivity = -Infinity;
+  const onActivity = () => {
+    const now = Date.now();
+    if (now - lastActivity < ACTIVITY_INTERVAL_MS) return;
+    lastActivity = now;
+    current.emit("relay:activity", {});
+  };
+  ACTIVITY_EVENTS.forEach(name => window.addEventListener(name, onActivity, true));
   return () => {
+    ACTIVITY_EVENTS.forEach(name => window.removeEventListener(name, onActivity, true));
     current.disconnect();
     if (socket === current) {
       socket = null;

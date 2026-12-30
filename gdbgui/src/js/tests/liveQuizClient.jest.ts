@@ -459,6 +459,24 @@ test("伺服器拒絕老師連線（connect_error 且 socket 不再自動重連�
   delete (mockSocket as any).active;
 });
 
+test("老師在 IDE 的操作會回報動靜（一分鐘一次）；離開課堂後不再回報", async () => {
+  await startClass();
+  const now = jest.spyOn(Date, "now").mockReturnValue(1000000);
+  mockSocket.emit.mockClear();
+  window.dispatchEvent(new Event("keydown"));
+  window.dispatchEvent(new Event("gdbgui-line-after"));
+  expect(emitted("relay:activity")).toEqual([{}]);
+  now.mockReturnValue(1000000 + 60000);
+  window.dispatchEvent(new Event("pointerdown"));
+  expect(emitted("relay:activity")).toHaveLength(2);
+  now.mockReturnValue(1000000 + 120000);
+  disconnect!();
+  disconnect = null;
+  window.dispatchEvent(new Event("pointerdown"));
+  expect(emitted("relay:activity")).toHaveLength(2);
+  now.mockRestore();
+});
+
 test("開新一堂後，舊一堂 socket 的事件不會套到新的引擎上", async () => {
   await startClass();
   await createLiveSession(3); // 第二堂；第一堂的 socket 仍掛著 handler

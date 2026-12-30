@@ -557,6 +557,7 @@ export default function LiveQuizPanel({
           onStats: setStats,
           onRefused: () =>
             finishServerEnded("課堂已由伺服器結束（連線中斷超過 30 秒），或伺服器拒絕了老師連線。"),
+          onIdleEnd: () => endClass("課堂超過 1 小時沒有動靜，已自動結束。"),
           onConnection: value => {
             // 斷線只是暫時的（Socket.IO 會自動重連，中繼保留 30 秒寬限期），
             // 不再向伺服器查場次是否已結束：課堂狀態以這個分頁為準。
@@ -784,11 +785,14 @@ export default function LiveQuizPanel({
     finishEnded({ ...current, state: "ended", active_question: null });
   };
 
-  const end = () => {
-    if (!session) return;
+  // 用 ref 取目前的課堂：閒置收場是從 socket 回呼進來的，那時閉包裡的 session 是舊的。
+  const endClass = (notice?: string) => {
+    const current = sessionRef.current;
+    if (!current || endedRef.current) return;
     setBusy(true);
-    endLiveSession(session.id)
+    endLiveSession(current.id)
       .then(ended => {
+        if (notice) setEndedNotice(notice);
         if (ended.aggregatesSaved === false) {
           setEndedNotice("匿名題目統計沒有保存（伺服器拒絕了上傳）。請按「匯出作答」把這堂的資料存到本機；匯出後才能開新堂。");
         } else if (ended.hint_saved === false) {
@@ -806,6 +810,7 @@ export default function LiveQuizPanel({
       })
       .then(() => setBusy(false));
   };
+  const end = () => endClass();
 
   // 還沒有 session：不再顯示「開始即時課堂」啟動卡片——按「重新執行」就會
   // 自動開課並跳出全螢幕 QR（見 restartSession），這張卡片本來就多餘。

@@ -1,0 +1,38 @@
+# 正式機的藍綠部署（操作見 deploy/bluegreen.sh）。
+#
+#   主機 nginx (TLS) → 127.0.0.1:5001 → router → blue 或 green
+#
+# blue、green 輪流服務，平常只有一個在跑。更新時先啟動閒置的那個，確認正常後 router 才換過去；
+# 舊容器把手上的請求做完才停。兩個容器共用同一個資料庫 volume（SQLite WAL）。
+services:
+  blue:
+    extends: { file: docker-compose.yml, service: gdbgui }
+    build: !reset null
+    image: ${IRIS_REPO:-cppcodevisualizer-gdbgui}:blue
+    ports: !reset []
+    # 主機重開機後要自己回來；用 deploy 腳本停掉的那個不會被拉起來。
+    restart: unless-stopped
+    environment:
+      - GDBGUI_SECURE_COOKIES=${GDBGUI_SECURE_COOKIES:-}
+      - GDBGUI_QUIZ_IDLE_SECONDS=${GDBGUI_QUIZ_IDLE_SECONDS:-}
+      - GDBGUI_QUIZ_IDLE_CHECK_SECONDS=${GDBGUI_QUIZ_IDLE_CHECK_SECONDS:-}
+  green:
+    extends: { service: blue }
+    image: ${IRIS_REPO:-cppcodevisualizer-gdbgui}:green
+  router:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ROUTER_PORT:-5001}:8080"
+    volumes:
+      - ./deploy/router.conf:/etc/nginx/nginx.conf:ro
+      # 目錄掛載而不是單一檔案：腳本用 mv 換檔，單一檔案的掛載會停在舊的 inode。
+      - ${ROUTER_STATE:-./deploy/state}:/etc/nginx/state:ro
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    logging:
+      options: { max-size: 10m, max-file: "3" }
+
+volumes:
+  gdbgui-data:

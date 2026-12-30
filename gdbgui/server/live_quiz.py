@@ -85,6 +85,12 @@ def _grace_seconds_from_env(raw, default=30):
 #: 老師最後一個分頁斷線後保留的秒數；期間內重連，課堂照常。測試會 monkeypatch，
 #: e2e 用 GDBGUI_TEACHER_GRACE_SECONDS 縮短（docker-compose.test.yml）。
 TEACHER_GRACE_SECONDS = _grace_seconds_from_env(os.environ.get("GDBGUI_TEACHER_GRACE_SECONDS"))
+#: 課堂這麼久沒有任何動靜就自動結束。動靜 = 學生 hello／作答、老師出題／收卷，以及老師在
+#: IDE 裡的操作（前端送 relay:activity），所以長時間講解、沒有出題的課不會被當成閒置。
+QUIZ_IDLE_SECONDS = _grace_seconds_from_env(os.environ.get("GDBGUI_QUIZ_IDLE_SECONDS"), 3600)
+#: 閒置到期先請老師端自己收場（統計只在老師的瀏覽器裡），等這麼久沒收場才強制結束。
+QUIZ_IDLE_END_WAIT_SECONDS = 60
+QUIZ_IDLE_CHECK_SECONDS = _grace_seconds_from_env(os.environ.get("GDBGUI_QUIZ_IDLE_CHECK_SECONDS"), 60)
 MAX_STUDENT_SOCKETS_PER_SESSION = 200
 #: 單一事件 payload 以 JSON（UTF-8）編碼後的位元組上限。填表題 200 格 × 32 字約 7 KB。
 MAX_STUDENT_EVENT_BYTES = 16384
@@ -1056,6 +1062,10 @@ SIDS = {}
 #: 世代號對不上就放棄。世代號取自全域遞增計數器，不會在同一個 nonce 上重複。
 _GRACE_TIMERS = {}
 _grace_generations = itertools.count(1)
+#: join_nonce -> 最後一次有動靜的時間（_clock）。只在記憶體裡：伺服器重啟後從第一次檢查重新起算。
+_LAST_ACTIVITY = {}
+#: join_nonce -> 請老師端自己收場的時間；之後又有動靜就取消。
+_IDLE_ASKED = {}
 #: 流量限制用的時鐘；測試會 monkeypatch。
 _clock = monotonic
 
@@ -1121,6 +1131,11 @@ def _drop_student_event(sid, entry):
         _disconnect_sid(sid)
 
 
+def _touch(nonce):
+    _LAST_ACTIVITY[nonce] = _clock()
+    _IDLE_ASKED.pop(nonce, None)
+
+
 def _role_sids(nonce, role):
     return [sid for sid, entry in SIDS.items() if entry["nonce"] == nonce and entry["role"] == role]
 
@@ -1141,6 +1156,7 @@ def _relay_from_student(out_event, args):
     elif entry["device_id"] != device_id:
         return _drop_student_event(sid, entry)
     entry["bucket"]["drops"] = 0
+    _touch(entry["nonce"])
     # 固定信封：學生 payload 裡自帶的 `sid` 只會留在 data 裡，蓋不掉伺服器的值。
     _relay_emit(out_event, {"sid": sid, "data": payload}, _teacher_room(entry["nonce"]))
 
@@ -1167,6 +1183,7 @@ def _relay_to_students(args):
     payload = body.get("payload") if body is not None else None
     if not isinstance(payload, dict):
         return
+    _touch(entry["nonce"])
     _relay_emit("quiz:student-state", payload, _student_room(entry["nonce"]))
 
 
@@ -1205,6 +1222,50 @@ def relay_end(join_nonce):
     _relay_emit("quiz:student-state", {"state": "ended"}, _student_room(join_nonce))
     for sid in sids:
         _disconnect_sid(sid)
+
+
+def sweep_idle_sessions():
+    """結束超過 QUIZ_IDLE_SECONDS 沒有動靜的課堂。
+
+    資料庫裡所有 lobby 場次都查，所以伺服器重啟後沒人接手的孤兒場次也會被收掉。
+    """
+    with closing(db.connect()) as conn:
+        rows = conn.execute(
+            "SELECT id, join_nonce, owner_user_id FROM live_quiz_sessions WHERE state='lobby'"
+        ).fetchall()
+    now = _clock()
+    running = {row["join_nonce"] for row in rows}
+    for table in (_LAST_ACTIVITY, _IDLE_ASKED):
+        for nonce in [nonce for nonce in table if nonce not in running]:
+            del table[nonce]
+    for row in rows:
+        nonce = row["join_nonce"]
+        if now - _LAST_ACTIVITY.setdefault(nonce, now) < QUIZ_IDLE_SECONDS:
+            continue
+        if _role_sids(nonce, "teacher"):
+            if nonce not in _IDLE_ASKED:
+                _IDLE_ASKED[nonce] = now
+                _relay_emit("relay:idle-end", {}, _teacher_room(nonce))
+                continue
+            if now - _IDLE_ASKED[nonce] < QUIZ_IDLE_END_WAIT_SECONDS:
+                continue
+        logger.info("live quiz: ending session %s after being idle", row["id"])
+        end_session(int(row["id"]), int(row["owner_user_id"]))
+        relay_end(nonce)
+
+
+def _idle_sweeper():
+    while True:
+        _socketio.sleep(QUIZ_IDLE_CHECK_SECONDS)
+        try:
+            sweep_idle_sessions()
+        except Exception:
+            logger.exception("live quiz: idle sweep failed")
+
+
+def start_idle_sweeper():
+    """由 run_server 在真正開始服務時呼叫一次。"""
+    _socketio.start_background_task(_idle_sweeper)
 
 
 def _start_teacher_grace(join_nonce, session_id):
@@ -1330,6 +1391,12 @@ def register_socket_handlers(socketio):
     @socketio.on("student:answer", namespace=LIVE_QUIZ_NAMESPACE)
     def student_answer(*args):
         _relay_from_student("relay:student-answer", args)
+
+    @socketio.on("relay:activity", namespace=LIVE_QUIZ_NAMESPACE)
+    def relay_activity(*_args):
+        entry = _teacher_caller()
+        if entry is not None:
+            _touch(entry["nonce"])
 
     @socketio.on("relay:to-students", namespace=LIVE_QUIZ_NAMESPACE)
     def relay_to_students(*args):

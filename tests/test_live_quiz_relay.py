@@ -148,6 +148,8 @@ def relay(flask_app):
             client.disconnect(namespace=NS)
     getattr(live_quiz, "SIDS", {}).clear()
     getattr(live_quiz, "_GRACE_TIMERS", {}).clear()
+    live_quiz._LAST_ACTIVITY.clear()
+    live_quiz._IDLE_ASKED.clear()
 
 
 # ── 連線與角色 ────────────────────────────────────────────────────────────────
@@ -630,6 +632,81 @@ def test_teacher_disconnect_beyond_grace_ends_session_and_notifies_students(rela
     assert take(student, "quiz:student-state") == [{"state": "ended"}]
     assert not any(entry["nonce"] == nonce for entry in live_quiz.SIDS.values())
     assert nonce not in live_quiz._GRACE_TIMERS
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    """可以手動往前撥的時鐘。"""
+    now = {"t": 1000.0}
+    monkeypatch.setattr(live_quiz, "_clock", lambda: now["t"])
+    return now
+
+
+def test_idle_session_asks_the_teacher_first_then_is_ended(relay, clock):
+    author, created = relay.new_session()
+    session_id = created["id"]
+    teacher = relay.teacher(author, session_id)
+    student = relay.student(token_of(created))
+    live_quiz.sweep_idle_sessions()  # 第一次看到：開始計時
+    take(teacher)
+    take(student)
+
+    clock["t"] += live_quiz.QUIZ_IDLE_SECONDS - 1
+    live_quiz.sweep_idle_sessions()
+    assert take(teacher, "relay:idle-end") == []
+
+    clock["t"] += 1
+    live_quiz.sweep_idle_sessions()
+    live_quiz.sweep_idle_sessions()
+    assert take(teacher, "relay:idle-end") == [{}]  # 只問一次
+    assert session_state(session_id) == "lobby"
+
+    clock["t"] += live_quiz.QUIZ_IDLE_END_WAIT_SECONDS
+    live_quiz.sweep_idle_sessions()
+    assert session_state(session_id) == "ended"
+    assert take(student, "quiz:student-state") == [{"state": "ended"}]
+    assert not teacher.is_connected(NS)
+
+
+@pytest.mark.parametrize("who", ["teacher-ide", "teacher-broadcast", "student-answer"])
+def test_any_activity_restarts_the_idle_clock(relay, clock, who):
+    author, created = relay.new_session()
+    teacher = relay.teacher(author, created["id"])
+    student = relay.student(token_of(created))
+    live_quiz.sweep_idle_sessions()
+    clock["t"] += live_quiz.QUIZ_IDLE_SECONDS
+    live_quiz.sweep_idle_sessions()  # 已經請老師收場，這時又有動靜：取消
+    if who == "teacher-ide":
+        teacher.emit("relay:activity", {}, namespace=NS)
+    elif who == "teacher-broadcast":
+        teacher.emit("relay:to-students", {"payload": {"state": "active"}}, namespace=NS)
+    else:
+        answer(student)
+    clock["t"] += live_quiz.QUIZ_IDLE_SECONDS - 1
+    live_quiz.sweep_idle_sessions()
+    assert session_state(created["id"]) == "lobby"
+
+
+def test_student_cannot_keep_a_session_alive_with_the_teacher_event(relay, clock):
+    _author, created = relay.new_session()
+    student = relay.student(token_of(created))
+    live_quiz.sweep_idle_sessions()
+    clock["t"] += live_quiz.QUIZ_IDLE_SECONDS
+    student.emit("relay:activity", {}, namespace=NS)
+    live_quiz.sweep_idle_sessions()
+    assert session_state(created["id"]) == "ended"
+
+
+def test_orphan_session_after_a_restart_is_ended_too(relay, clock):
+    """伺服器重啟後老師沒回來：沒有 socket、沒有計時器，只剩資料庫裡的 lobby。"""
+    _author, created = relay.new_session()
+    live_quiz.sweep_idle_sessions()
+    assert session_state(created["id"]) == "lobby"
+    clock["t"] += live_quiz.QUIZ_IDLE_SECONDS
+    live_quiz.sweep_idle_sessions()
+    assert session_state(created["id"]) == "ended"
+    live_quiz.sweep_idle_sessions()
+    assert live_quiz._LAST_ACTIVITY == {}
 
 
 def test_teacher_reconnect_within_grace_keeps_session(relay, monkeypatch):
