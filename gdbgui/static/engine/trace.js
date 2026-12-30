@@ -213,7 +213,7 @@ export function decodeTrace(bytes, meta, opts = {}) {
         continue;
       }
       if (keys.length === 1 && keys[0] === "limit") {
-        if (rec.limit !== "steps" && rec.limit !== "bytes") throw new Error("bad limit record");
+        if (rec.limit !== "steps" && rec.limit !== "bytes" && rec.limit !== "depth") throw new Error("bad limit record");
         limit = rec.limit;
         break;
       }

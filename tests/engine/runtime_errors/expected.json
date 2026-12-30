@@ -24,7 +24,7 @@
   "missing_return": {"exit": "trap:illegal", "errors": [{"kind": "missing-return", "fatal": true, "line": 3, "inUser": true}]},
   "uninit_read": {"exit": "exit:0", "errors": []},
   "inf_recursion": {"exit": "stack-overflow", "errors": []},
-  "deep_recursion": {"exit": "exit:0", "stdout": "5000\n", "errors": []},
+  "deep_recursion": {"exit": "exit:0", "stdout": "1500\n", "errors": []},
   "shift_big": {"exit": "exit:0", "stdout": "2\n", "errors": [{"kind": "shift", "values": {"lhs": 1, "rhs": 33}, "fatal": false, "line": 6, "inUser": true}]},
   "float2int": {"exit": "exit:0", "stdout": "2147483647\n", "errors": [{"kind": "float-cast-overflow", "values": {"value": 10000000000}, "fatal": false, "line": 5, "inUser": true}]},
   "assert_fail": {"exit": "trap:abort", "errors": [{"kind": "assert", "values": {"expr": "x > 0", "func": "main"}, "fatal": true, "line": 5, "inUser": true}]},

@@ -5,6 +5,8 @@
 // 軌跡的語意：steps[k].vars 是停在第 k 步（那一行還沒執行）時的值，所以「寫入 x 的那一步」是 x 在下一步才變的那一步。
 // 錯誤紀錄的 col 是 UTF-8 位元組位置（clang），行裡有中文時要先換成字元位置（byteColToIndex）。
 
+import { loopDiag, limitDiag } from "./loopDiag";
+
 // tsconfig 的 lib 是 es2015，沒有 BigInt 的型別；執行環境（瀏覽器、jest）都有 BigInt。
 declare const BigInt: any;
 
@@ -37,7 +39,8 @@ export interface RtRun {
   decls?: { [fn: string]: { [name: string]: any } };
   classes?: { [cls: string]: { fields: { name: string; qualType: string }[] } };
 }
-export type RtWhich = number | "stack-overflow";
+/** "run-limit"：被引擎的步數、大小或時間上限停下，而且沒有找到可以逐圈看的迴圈 */
+export type RtWhich = number | "stack-overflow" | "run-limit";
 export type RtKind =
   | "div-by-zero"
   | "signed-overflow"
@@ -47,6 +50,9 @@ export type RtKind =
   | "null-deref"
   | "missing-return"
   | "stack-overflow"
+  | "infinite-loop"
+  | "endless-loop"
+  | "run-limit"
   | "other";
 /** 「值從哪裡來」的一項。desc 裡用反引號包住的是原始碼。 */
 export interface RtOrigin {
@@ -70,7 +76,7 @@ export interface RtDiag {
   fatal: boolean;
   title: string;
   en: string;
-  /** 編輯器要標紅的行（1 起算） */
+  /** 編輯器要標紅的行（1 起算；0 是不知道哪一行，只有 run-limit 會這樣） */
   line: number;
   /** 那一行的原始碼 */
   code: string;
@@ -116,7 +122,7 @@ export function byteColToIndex(text: string, byteCol: number): number {
 }
 
 /** 一行的程式部分：註解、字串與字元常值換成空白（長度不變，位置照用）。 */
-function codeOnly(line: string): string {
+export function codeOnly(line: string): string {
   let out = "";
   let i = 0;
   while (i < line.length) {
@@ -194,7 +200,7 @@ function escapeRe(s: string): string {
 }
 
 /** 括號配對：從 open（指向 "("、"[" 或 "{"）找到對應的右括號的位置，找不到回傳 -1。 */
-function matchClose(code: string, open: number): number {
+export function matchClose(code: string, open: number): number {
   const o = code[open];
   const c = o === "(" ? ")" : o === "[" ? "]" : "}";
   let depth = 0;
@@ -283,7 +289,7 @@ function pats(name: string): Pats {
 }
 
 /** 這一行（已去掉註解與字串）有沒有寫入變數 name；有的話回傳方式，沒有回傳 null。 */
-function writesVar(code: string, name: string): string | null {
+export function writesVar(code: string, name: string): string | null {
   const p = pats(name);
   if ((/\bcin\b/.test(code) && p.cin.test(code)) || p.read[0].test(code) || p.read[1].test(code)) return "cin";
   if (p.assign.test(code)) return "assign";
@@ -297,8 +303,8 @@ function writesVar(code: string, name: string): string | null {
 
 // ── 值的工具 ────────────────────────────────────────────────
 
-const own = (o: any, k: string) => !!o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
-const same = (a: any, b: any) => JSON.stringify(a) === JSON.stringify(b);
+export const own = (o: any, k: string) => !!o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
+export const same = (a: any, b: any) => JSON.stringify(a) === JSON.stringify(b);
 const isScalar = (v: any) => v === null || typeof v !== "object";
 
 /** 給學生看的值：數字照印，字串加引號，指標用中文。 */
@@ -375,7 +381,7 @@ const zhCount = (n: number) => (n >= 0 && n <= 10 ? ZH_NUM[n] : String(n));
 // ── 值從哪裡來 ──────────────────────────────────────────────
 
 /** diagnose 這一次用的原始碼（每一行與去掉註解字串的版本只算一次）。 */
-interface Ctx {
+export interface Ctx {
   run: RtRun;
   lines: string[];
   codes: string[];
@@ -468,7 +474,7 @@ function describe(C: Ctx, f: Found, name: string, fn: string, ctx: string): stri
 }
 
 /** 變數 name 的值從哪裡來；ctxNames 是說明「那時」要一起列出的其他變數。 */
-function makeOrigin(C: Ctx, errStep: number, name: string, label: string, red = false, ctxNames: string[] = []): RtOrigin | null {
+export function makeOrigin(C: Ctx, errStep: number, name: string, label: string, red = false, ctxNames: string[] = []): RtOrigin | null {
   const f = findWrite(C, errStep, name);
   if (!f) return null;
   const S = C.run.steps[errStep];
@@ -532,6 +538,9 @@ const FAMILY: { [k: string]: string } = {
   "null-deref": "家族 3・指標與記憶體",
   "missing-return": "家族 4・函式與流程",
   "stack-overflow": "家族 4・函式與流程",
+  "infinite-loop": "家族 4・函式與流程",
+  "endless-loop": "家族 4・函式與流程",
+  "run-limit": "家族 4・函式與流程",
   other: "其他",
 };
 
@@ -549,6 +558,8 @@ function classify(e: RtError): RtKind {
     case "array-bounds":
     case "null-deref":
     case "missing-return":
+    case "infinite-loop":
+    case "endless-loop":
       return e.kind;
     case "libcxx":
       if (/index out of bounds/.test(e.message)) return "container-index";
@@ -609,10 +620,12 @@ export function diagnose(run: RtRun, which: RtWhich): RtDiag {
   const lines = srcLines(run.source);
   const C: Ctx = { run, lines, codes: lines.map(codeOnly) };
   if (which === "stack-overflow") return stackOverflow(C);
+  if (which === "run-limit") return limitDiag(C, base("run-limit"));
   const e = run.errors[which];
   const kind = classify(e);
   const d = base(kind);
   const S = run.steps[e.step];
+  if (kind === "infinite-loop" || kind === "endless-loop") return loopDiag(C, d, e.values.loop, e.step);
   d.fatal = !!e.fatal;
   d.step = e.step;
   d.line = (kind === "missing-return" && S ? S.line : e.line) || (S ? S.line : 1);
@@ -1232,13 +1245,15 @@ function frameLabel(run: RtRun, s: RtStep): string {
 function stackOverflow(C: Ctx): RtDiag {
   const run = C.run;
   const d = base("stack-overflow");
+  // 引擎的層數上限（vg.h VG_MAX_DEPTH）先到，還是堆疊真的用完
+  const capped = !!run.exit && run.exit.limit === "depth";
   const n = run.steps.length;
   const last = n - 1;
   const S = run.steps[last];
   d.en = "stack overflow";
   d.raw = String((run.exit && run.exit.message) || "stack overflow");
   d.rawWhere = "引擎回報";
-  d.rawNote = "這種錯誤沒有錯誤紀錄，是引擎回報堆疊用完（stack-overflow）。";
+  d.rawNote = capped ? null : "這種錯誤沒有錯誤紀錄，是引擎回報堆疊用完（stack-overflow）。";
   if (!S) {
     d.title = "呼叫太多層，堆疊用完了";
     d.what = ["堆疊空間用完了。"];
@@ -1287,7 +1302,7 @@ function stackOverflow(C: Ctx): RtDiag {
   const bottom = [] as ReturnType<typeof mk>[];
   for (let x = B; x >= 1; x--) if (firstAt[x] !== undefined) bottom.push(mk(firstAt[x], x));
   if (top.length) {
-    top[0].note = "堆疊在這一層用完";
+    top[0].note = capped ? "到了上限，引擎在這一層停下" : "堆疊在這一層用完";
     top[0].red = true;
   }
   const info = run.functions ? run.functions[fn] : undefined;
@@ -1332,11 +1347,12 @@ function stackOverflow(C: Ctx): RtDiag {
       }
     }
   }
-  d.title = infinite ? "遞迴停不下來，堆疊用完了" : "呼叫太多層，堆疊用完了";
+  const levels = String(D).replace(/\B(?=(\d{3})+$)/g, ",");
+  d.title = capped ? (infinite ? "遞迴停不下來" : `呼叫超過 ${levels} 層`) : infinite ? "遞迴停不下來，堆疊用完了" : "呼叫太多層，堆疊用完了";
   const perLevel = steady ? `每層 ${p0} ${delta < 0 ? "少" : "多"} ${Math.abs(delta)}` : "";
   d.pic = { fn, depth: D, infinite, gap, top, bottom, neverHit, callText: callExpr, perLevel };
   if (infinite) {
-    d.what = [`\`${fn}\` 的每一層都再呼叫 \`${callExpr || fn + "(…)"}\`。函式裡沒有「不呼叫自己就 return」的路，所以永遠停不下來；呼叫到第 ${D} 層時，堆疊空間用完了。`];
+    d.what = [`\`${fn}\` 的每一層都再呼叫 \`${callExpr || fn + "(…)"}\`。函式裡沒有「不呼叫自己就 return」的路，所以永遠停不下來；` + (capped ? `呼叫超過 ${levels} 層，引擎把它停下。` : `呼叫到第 ${D} 層時，堆疊空間用完了。`)];
   } else {
     const nh = neverHit
       ? `停止條件 \`${neverHit.name} == ${neverHit.target}\`：${neverHit.name} 從 ${neverHit.start} 開始每層${neverHit.delta < 0 ? "少" : "多"} ${Math.abs(neverHit.delta)}（${seq
@@ -1344,9 +1360,9 @@ function stackOverflow(C: Ctx): RtDiag {
           .join("、")}……），永遠不會剛好等於 ${neverHit.target}。`
       : "";
     d.what = [
-      `呼叫到第 ${D} 層時，堆疊空間用完了。可能是下面兩種情況之一：`,
+      (capped ? `呼叫超過 ${levels} 層，引擎把它停下。` : `呼叫到第 ${D} 層時，堆疊空間用完了。`) + "可能是下面兩種情況之一：",
       `① 停止條件一直沒有成立，遞迴停不下來。${nh}`,
-      "② 遞迴其實會停，只是要走的層數超過瀏覽器引擎的堆疊上限。這不是程式的錯，是瀏覽器引擎的限制。",
+      `② 遞迴其實會停，只是要走的層數超過瀏覽器引擎的${capped ? ` ${levels} 層` : "堆疊"}上限。這不是程式的錯，是瀏覽器引擎的限制。`,
     ];
   }
   if (callerStep >= 0) {

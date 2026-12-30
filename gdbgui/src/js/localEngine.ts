@@ -9,6 +9,7 @@
  */
 import { store } from "statorgfc";
 import { parseAnnotations } from "./sourceAnnotations";
+import { withLoopStop } from "./loopDiag";
 
 // ---------------------------------------------------------------------------------------------
 // constants shared with the simulated endpoints
@@ -573,7 +574,9 @@ export function runWarnings(r: any): string[] {
     );
   }
   const reason = r.exit && r.exit.reason;
-  if (reason === "stack-overflow") {
+  if (reason === "stack-overflow" && r.exit.limit === "depth") {
+    out.push("[瀏覽器引擎] 遞迴太深，超過 2,000 層，程式已被停止；可以回放到停止前的最後一步");
+  } else if (reason === "stack-overflow") {
     out.push("[瀏覽器引擎] 遞迴太深，堆疊（stack）用完了，程式在最後一步停止（可能是無窮遞迴）；可以回放到停止前的最後一步");
   }
   if (reason === "step-limit") {
@@ -582,7 +585,7 @@ export function runWarnings(r: any): string[] {
   if (reason === "trace-limit") {
     out.push("[瀏覽器引擎] 執行紀錄超過大小上限，程式已被停止；可以回放到停止前的最後一步");
   }
-  if (reason === "timeout") out.push("[瀏覽器引擎] 程式執行超過時間上限，已被終止");
+  if (reason === "timeout") out.push("[瀏覽器引擎] 程式執行超過 5 秒，已被終止；說明見右側「執行錯誤」面板");
   if (reason === "output-limit") out.push("[瀏覽器引擎] 程式輸出超過上限，已被終止");
   return out;
 }
@@ -649,10 +652,11 @@ export function createAndUpload(
       return (_enginePromise as Promise<any>).then((engine: any) => {
         if (gen !== _generation) return cancelled();
         progress("瀏覽器引擎：正在編譯並執行程式……");
-        return engine.runProgram(code, stdin).then((r: any) => {
+        return engine.runProgram(code, stdin).then((raw: any) => {
           if (gen !== _generation) return cancelled();
-          const err = mapRunError(r);
+          const err = mapRunError(raw);
           if (err) return { status: "error", message: err.message, stderr: err.stderr || "" };
+          const r = withLoopStop(raw, code); // 停不下來的程式：在那個迴圈的第 10 圈暫停
           const gdb: LocalGdbLike = mods.localgdb.createLocalGdb({
             source: code,
             stdin,

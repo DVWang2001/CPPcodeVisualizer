@@ -96,6 +96,25 @@ describe("noteRuntimeStop", () => {
     expect(rt.diag.kind).toBe("stack-overflow");
   });
 
+  test("空轉到逾時：一開始就是結束的停點，面板照樣打開；編輯器不標錯誤行", () => {
+    runMock.mockReturnValue({ errors: [], exit: { reason: "timeout" }, steps: [], source: "int main() {\n  for (;;) {}\n}" });
+    stepMock.mockReturnValue(null);
+    noteRuntimeStop({ reason: "exited-signalled", "signal-name": "SIGKILL" });
+    expect(store.get("runtime_error")).toMatchObject({ which: "run-limit", here: false, ended: true });
+    expect(registry.runtime_errors.open).toHaveBeenCalled();
+  });
+
+  test("被步數上限停下：沒有迴圈說明過才顯示，說明過就不重複", () => {
+    const run = { errors: [] as any[], exit: { reason: "step-limit" }, steps: [{ line: 2, fn: "main", depth: 1, frame: 1, vars: {} }], source: "int main() {\n  while (1);\n}" };
+    stepMock.mockReturnValue(0);
+    runMock.mockReturnValue({ ...run, errors: [{ kind: "endless-loop" }] });
+    noteRuntimeStop({ reason: "signal-received", "signal-name": "SIGKILL", frame });
+    expect(store.get("runtime_error")).toBeNull();
+    runMock.mockReturnValue(run);
+    noteRuntimeStop({ reason: "signal-received", "signal-name": "SIGKILL", frame });
+    expect(store.get("runtime_error")).toMatchObject({ which: "run-limit", here: true });
+  });
+
   test("沒有錯誤的停點、也沒有先前的錯誤：什麼都不做", () => {
     runMock.mockReturnValue(runOf("ex_err_int_overflow"));
     stepMock.mockReturnValue(3);

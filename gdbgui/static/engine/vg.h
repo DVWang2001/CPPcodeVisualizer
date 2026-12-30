@@ -12,7 +12,7 @@
 //   n  : every variable name visible at this stop (delta encoding: only changed values are in d)
 //   d  : name -> JSON value, only for values that differ from the last record of the same (F, name)
 //   depth/frame : call depth and a unique serial per function activation (recursion-safe)
-// Limit record: {"limit":"steps"} or {"limit":"bytes"}, then exit(124).
+// Limit record: {"limit":"steps"}, {"limit":"bytes"} or {"limit":"depth"}, then exit(124).
 // Runtime-error records ({"err":...}) come from vgerr.h, included at the end of this file.
 #pragma once
 #include "vgcompat.h"
@@ -41,6 +41,10 @@
 #endif
 #ifndef VG_MAX_BYTES
 #define VG_MAX_BYTES 20000000LL
+#endif
+// Nested calls (main counts as 1). The deepest lesson uses 13; without a limit runaway recursion fills the host stack.
+#ifndef VG_MAX_DEPTH
+#define VG_MAX_DEPTH 2000LL
 #endif
 
 namespace __vg {
@@ -219,7 +223,8 @@ template <class D, class T> Var vdg(const char* name, const T& x) {
 // not survive a nested constructor call made from a LATER clause of the same initializer-list
 // pushing and popping its own frame first; a real stack does, by construction (LIFO, same as the
 // actual C++ call stack).
-struct FrameState { long long depth = 0, next = 0; std::vector<long long> stk; };
+inline void emit(const std::string& s);
+struct FrameState { long long depth = 0, next = 0; std::vector<long long> stk; bool over = false; };
 inline FrameState& frames() { static FrameState f; return f; }
 inline long long curFrame() { auto& s = frames().stk; return s.empty() ? 0 : s.back(); }
 // Address registry of the traced variables of the live frames: address -> (frame serial, name). A pointer variable's
@@ -232,7 +237,12 @@ struct Registry {
   std::map<long long, std::vector<const void*>> mine;
 };
 inline Registry& registry() { static Registry r; return r; }
-inline void pushFrame() { FrameState& f = frames(); f.stk.push_back(++f.next); ++f.depth; }
+inline void pushFrame() {
+  FrameState& f = frames();
+  f.stk.push_back(++f.next);
+  // `over`: std::exit runs the destructors of globals, whose own frames must not trigger the limit again
+  if (++f.depth > VG_MAX_DEPTH && !f.over) { f.over = true; emit("{\"limit\":\"depth\"}\n"); std::exit(124); }
+}
 inline void popFrame() {
   FrameState& f = frames();
   Registry& r = registry();

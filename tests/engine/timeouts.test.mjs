@@ -83,6 +83,30 @@ test("while(true) x++ with probes hits the 200000-step limit and keeps the trace
   assert.ok(r.steps.length > 1000);
 });
 
+test("recursion stops at 2000 nested calls; one call fewer still finishes", async () => {
+  // main is level 1, f(n) opens n + 1 more levels
+  const src = `#include <iostream>
+int f(int n) {
+    if (n == 0) return 0;
+    return f(n - 1) + 1;
+}
+int main() {
+    int n;
+    std::cin >> n;
+    std::cout << f(n);
+}
+`;
+  const ok = await eng.runProgram(src, "1998\n");
+  assert.equal(ok.ok, true, JSON.stringify(ok.errors));
+  assert.equal(ok.exit.reason, "exit", JSON.stringify(ok.exit));
+  assert.equal(ok.stdout, "1998");
+  const over = await eng.runProgram(src, "1999\n");
+  assert.equal(over.ok, true, JSON.stringify(over.errors));
+  assert.equal(over.exit.reason, "stack-overflow", JSON.stringify(over.exit));
+  assert.equal(over.exit.limit, "depth");
+  assert.equal(over.steps[over.steps.length - 1].depth, 2000);
+});
+
 test("execution timeout is clamped to 30 s and compile budget to 9.5 s", async () => {
   const { normalizeRequest } = await import("../../gdbgui/static/engine/index.js");
   const q = normalizeRequest("int main(){}", "", { execTimeoutMs: 1e9, compileTimeoutMs: 1e9 });

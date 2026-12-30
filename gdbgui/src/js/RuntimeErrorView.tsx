@@ -112,6 +112,12 @@ const CSS = `
 .rtv .rt-frame-depth{color:var(--rt-faint);font-size:11px;}
 .rtv .rt-frame-note{width:100%;color:var(--rt-danger);font-weight:700;font-size:11.5px;}
 .rtv .rt-frame-zero .rt-frame-note{color:#7a5c00;}
+.rtv .rt-turns{border-collapse:collapse;width:100%;font-size:12.5px;}
+.rtv .rt-turns th,.rtv .rt-turns td{border:1px solid var(--rt-line);padding:3px 8px;text-align:center;}
+.rtv .rt-turns th{background:var(--rt-paper);font-weight:700;}
+.rtv .rt-turn-same td{background:var(--rt-hl-soft);}
+.rtv .rt-turn-gap td{color:var(--rt-soft);}
+.rtv .rt-turn-now td{font-weight:700;border-top:2px solid var(--rt-danger);border-bottom:2px solid var(--rt-danger);}
 .rtv .rt-gap{text-align:center;color:var(--rt-soft);font-size:12px;padding:2px 0;}
 `;
 
@@ -609,6 +615,46 @@ function TowerPic({ d }: { d: RtDiag }) {
   );
 }
 
+/** 停不下來的迴圈：前三圈、現在這一圈與最後一圈的值。 */
+function TurnsPic({ d }: { d: RtDiag }) {
+  const p = d.pic;
+  const row = (key: string, cls: string, head: string, cell: (c: any) => string, state: string) => (
+    <tr key={key} className={cls} data-testid="rt-turn">
+      <td>{head}</td>
+      {p.cols.map((c: any) => (
+        <td key={c.name} className="rt-mono">{cell(c)}</td>
+      ))}
+      <td>{state}</td>
+    </tr>
+  );
+  const same = (i: number) => (p.certain && i >= p.steadyFrom ? "rt-turn-same" : "");
+  const gap = (key: string) =>
+    row(key, "rt-turn-gap", "⋮", (c) => (c.delta === 0 ? c.last : c.delta === null ? "⋮" : `每圈${c.delta < 0 ? "少" : "多"} ${Math.abs(c.delta)}${c.list ? " 個" : ""}`), "成立");
+  return (
+    <>
+      <table className="rt-turns" data-testid="rt-turns">
+        <thead>
+          <tr>
+            <th>第幾圈</th>
+            {p.cols.map((c: any) => (
+              <th key={c.name} className="rt-mono">{c.name}</th>
+            ))}
+            <th className="rt-mono">{p.cond}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[1, 2, 3].map((i) => row("t" + i, same(i), String(i), (c) => c.cells[i - 1], "成立"))}
+          {gap("g1")}
+          {row("now", (same(p.pause) + " rt-turn-now").trim(), `${p.pause}（現在）`, (c) => c.cells[p.pause - 1], "成立")}
+          {gap("g2")}
+          {row("last", same(p.pause), p.turns, (c) => c.last, "成立，被引擎停下")}
+        </tbody>
+      </table>
+      <p className="rt-cap">{p.certain ? "同色的列＝所有變數都和上一圈一模一樣" : p.cols.some((c: any) => c.delta !== 0) ? "變數一直在變，所以不能斷定停不下來" : "看得到的變數沒有變，但迴圈裡有這裡看不到的狀態，所以不能斷定"}</p>
+    </>
+  );
+}
+
 function Picture({ d, stepNow, status }: { d: RtDiag; stepNow: number | null; status: RtStatus }) {
   const p = d.pic || {};
   switch (d.kind) {
@@ -628,6 +674,9 @@ function Picture({ d, stepNow, status }: { d: RtDiag; stepNow: number | null; st
       return p.path ? <PathPic d={d} /> : null;
     case "stack-overflow":
       return p.top ? <TowerPic d={d} /> : null;
+    case "infinite-loop":
+    case "endless-loop":
+      return <TurnsPic d={d} />;
     default:
       return null;
   }
@@ -673,7 +722,12 @@ export function RuntimeErrorView(props: RuntimeErrorViewProps) {
   const d = props.diag;
   const known = d.kind !== "other";
   const status: RtStatus = props.status || "paused";
-  const [chipText, chipCls] = d.fatal ? ["程式在這裡結束", "rt-chip-stop"] : CHIP[status];
+  const looping = d.kind === "infinite-loop" || d.kind === "endless-loop";
+  const [chipText, chipCls] =
+    d.kind === "run-limit" ? ["被引擎停下", "rt-chip-stop"]
+    : d.fatal ? ["程式在這裡結束", "rt-chip-stop"]
+    : looping && status === "paused" ? [`第 ${d.pic.pause} 圈，自動播放已暫停`, "rt-chip-pause"]
+    : CHIP[status];
   return (
     <div className="rtv" data-testid="rt-view" data-kind={d.kind}>
       <div className="rt-meta">
@@ -686,7 +740,7 @@ export function RuntimeErrorView(props: RuntimeErrorViewProps) {
         {d.title}
         {d.en ? <span className="rt-en">{d.en}</span> : null}
       </h3>
-      <CodeLine d={d} />
+      {d.line > 0 ? <CodeLine d={d} /> : null}
       {known ? (
         <>
           <Section n={1} title="發生了什麼">

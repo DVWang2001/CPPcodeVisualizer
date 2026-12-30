@@ -7,6 +7,7 @@ import { store } from "statorgfc";
 import { diagnose, RtDiag, RtWhich } from "./runtimeDiag";
 import { runtimeErrorRun, currentViewStep } from "./localEngine";
 import { ensurePanelChecked } from "./sidebarSelection";
+import { limited } from "./loopDiag";
 
 export interface RuntimeErrorState {
   which: RtWhich;
@@ -29,6 +30,13 @@ function registry(): any {
   return (window as any).gdbgui_collapser_registry || {};
 }
 
+/** 空轉到逾時的執行沒有留下任何一步，程式一開始就是結束的停點。 */
+function idleRun(payload: any): boolean {
+  if (!payload || typeof payload.reason !== "string" || payload.reason.indexOf("exited") < 0) return false;
+  const run = runtimeErrorRun();
+  return !!run && !!run.exit && run.exit.reason === "timeout" && !run.steps.length;
+}
+
 /** 這個停點是哪一個錯誤；不是錯誤的停點回傳 null。 */
 function whichAt(payload: any): RtWhich | null {
   const rt = payload && payload["runtime-error"];
@@ -36,7 +44,10 @@ function whichAt(payload: any): RtWhich | null {
   if (payload && payload.reason === "signal-received") {
     const run = runtimeErrorRun();
     if (run && run.exit && run.exit.reason === "stack-overflow") return "stack-overflow";
+    // 被步數或大小上限停下：已經在某個迴圈的第 10 圈說明過就不再說一次
+    if (run && limited(run.exit) && !run.errors.some((e: any) => /-loop$/.test(e.kind))) return "run-limit";
   }
+  if (idleRun(payload)) return "run-limit";
   return null;
 }
 
@@ -63,7 +74,8 @@ export function noteRuntimeStop(payload: any): void {
     }
     cache = { run, which, diag };
   }
-  store.set("runtime_error", { which, diag, here: true, stepNow });
+  const ended = idleRun(payload);
+  store.set("runtime_error", { which, diag, here: !ended, stepNow, ...(ended ? { ended } : {}) });
   ensurePanelChecked("runtime_errors"); // 沒勾選時先勾上，否則開了也看不到
   const r = registry();
   if (r.runtime_errors && r.runtime_errors.open) r.runtime_errors.open();

@@ -159,7 +159,7 @@ int main() {
   cout << f(3) << endl;
   return 0;
 }` },
-  { id: "deep_recursion", label: "合法但很深的遞迴（5000 層）", stdin: "5000", src: H + `int f(int n) {
+  { id: "deep_recursion", label: "合法但很深的遞迴（1500 層）", stdin: "1500", src: H + `int f(int n) {
   if (n == 0) return 0;
   return f(n - 1) + 1;
 }

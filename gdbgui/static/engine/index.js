@@ -33,6 +33,7 @@ export const LIMITS = Object.freeze({
   maxStdinBytes: 1 << 20,
   stdoutBytes: 1 << 20, stderrBytes: 256 << 10, traceBytes: 24 << 20,
   maxMemoryBytes: 536870912, stackBytes: 8388608, maxSteps: 200000,
+  maxDepth: 2000, // nested calls, main included (vg.h VG_MAX_DEPTH)
 });
 
 const REQUIRED_ASSETS = ["clang.wasm", "lld.wasm", "sysroot.tar", "headers.tar"];
@@ -429,7 +430,8 @@ class Engine {
         // to result.steps. {out: null, err: null} when the host stamps could not be aligned with the trace.
         result.stepOffsets = d.stepOffsets;
         result.errors.push(...d.errors);
-        if (d.limit) result.exit = { reason: "step-limit", code: result.exit && result.exit.code, message: d.limit === "steps" ? `stopped after ${LIMITS.maxSteps} recorded steps` : "trace size limit (20 MB) reached" };
+        if (d.limit === "depth") result.exit = { reason: "stack-overflow", code: null, limit: "depth", message: `stopped at ${LIMITS.maxDepth} nested calls (recursion too deep)` };
+        else if (d.limit) result.exit = { reason: "step-limit", code: result.exit && result.exit.code, message: d.limit === "steps" ? `stopped after ${LIMITS.maxSteps} recorded steps` : "trace size limit (20 MB) reached" };
         // runtime errors (include/vgerr.h): a fatal one ended the program with exit code 134 right after its record;
         // that exit becomes the trap LocalGdb shows as a signal stop, pointing at the error (exit.runtimeError)
         result.runtimeErrors = d.runtimeErrors || [];

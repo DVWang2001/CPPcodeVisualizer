@@ -67,7 +67,7 @@ Result:
 `exit.reason`: `exit` (normal, `code` = exit status) · `timeout` · `output-limit` (`stream` =
 stdout/stderr) · `step-limit` (200 000 probe records or 20 MB of trace) · `trace-limit` (host cap) ·
 `trap` (`trap` = `abort` | `memory` | `div-zero` | `illegal` | `other`; `runtimeError` = index into `runtimeErrors`
-when a fatal runtime error ended the run) · `stack-overflow` (host call stack) ·
+when a fatal runtime error ended the run) · `stack-overflow` (more than 2000 nested calls: `exit.limit === "depth"`; or the host call stack) ·
 `forbidden-import` · `internal-error`.
 
 `errors[].kind`: `compile` (clang diagnostics of the **original** source) · `unsupported`
@@ -169,6 +169,7 @@ is never lost when the program traps or is killed):
 
 ```
 {"p":17,"line":34,"fn":"main","depth":1,"frame":1,"n":["h","w","cost","i"],"d":{"i":2}}
+{"limit":"depth"}            // written before exit(124) when a call would open level 2001 (main is level 1)
 {"limit":"steps"}            // written before exit(124) at 200000 records or 20 MB
 ```
 
